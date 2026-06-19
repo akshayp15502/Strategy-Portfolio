@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triloke × Nando's India — Creative Agency Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --peri-red: #C8102E;
+  --peri-red-dark: #9E0A20;
+  --peri-flame: #F15A24;
+  --peri-gold: #F5A623;
+  --black: #0D0D0D;
+  --off-white: #F5F0E8;
+  --warm-grey: #D6CFC4;
+  --ink: #1A1512;
+  --text-light: #F5F0E8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--off-white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 48px;
+  background: rgba(13,13,13,0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200,16,46,0.18);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  color: var(--peri-red);
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--warm-grey);
+  text-decoration: none;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--peri-red); }
+
+/* ── SECTIONS ── */
+section {
+  padding: 110px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── SECTION HEADERS ── */
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--peri-red);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--peri-red);
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 1.0;
+  margin-bottom: 52px;
+  color: var(--off-white);
+}
+.section-title em {
+  color: var(--peri-red);
+  font-style: normal;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { opacity: 0.05; transform: translateY(-50%) scale(1); }
+  50%      { opacity: 0.09; transform: translateY(-52%) scale(1.04); }
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--black);
+  padding: 0;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,16,46,0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(241,90,36,0.07) 0%, transparent 50%);
+}
+.hero-stripe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px; height: 100%;
+  background: linear-gradient(180deg, var(--peri-red) 0%, var(--peri-flame) 50%, var(--peri-gold) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 80px;
+  max-width: 1100px;
+}
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--peri-red);
+  margin-bottom: 26px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.2s forwards;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 10vw, 9rem);
+  line-height: 0.92;
+  color: var(--off-white);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.35s forwards;
+}
+.hero-title em { color: var(--peri-red); font-style: normal; }
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--warm-grey);
+  max-width: 540px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.55s forwards;
+}
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 44px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.75s forwards;
+}
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(200,16,46,0.38);
+  padding: 9px 18px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+  transition: all 0.3s;
+  cursor: default;
+}
+.pill-tag:hover {
+  border-color: rgba(200,16,46,0.75);
+  color: var(--off-white);
+  box-shadow: 0 0 12px rgba(200,16,46,0.3);
+  background: rgba(200,16,46,0.07);
+}
+.pill-tag span {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--peri-red);
+  display: inline-block;
+}
+.hero-flame {
+  position: absolute;
+  right: 80px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 13rem;
+  opacity: 0.05;
+  pointer-events: none;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+/* ── ABOUT ── */
+#about {
+  background: var(--ink);
+  padding: 80px 80px;
+  border-bottom: 1px solid rgba(200,16,46,0.12);
+}
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+.about-left h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  line-height: 1.0;
+  margin-bottom: 22px;
+  color: var(--off-white);
+}
+.about-left h2 em { color: var(--peri-red); font-style: normal; }
+.about-left p {
+  font-size: 0.95rem;
+  line-height: 1.82;
+  color: var(--warm-grey);
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+.about-stats {
+  display: flex;
+  gap: 36px;
+  margin-bottom: 28px;
+}
+.about-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--peri-red);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.about-stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+}
+.cert-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cert-badge {
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(200,16,46,0.3);
+  padding: 5px 12px;
+  color: var(--warm-grey);
+  border-radius: 2px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.cert-badge:hover {
+  border-color: rgba(200,16,46,0.65);
+  color: var(--off-white);
+  background: rgba(200,16,46,0.07);
+}
+.about-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.discipline-card {
+  background: rgba(245,240,232,0.03);
+  border: 1px solid rgba(245,240,232,0.07);
+  padding: 22px 18px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.discipline-card:hover {
+  background: rgba(200,16,46,0.06);
+  border-color: rgba(200,16,46,0.38);
+  box-shadow: 0 0 18px rgba(200,16,46,0.16);
+  transform: translateY(-2px);
+}
+.discipline-icon { font-size: 1.3rem; margin-bottom: 9px; }
+.discipline-card h5 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: var(--off-white);
+  margin-bottom: 5px;
+}
+.discipline-card p {
+  font-size: 0.76rem;
+  color: var(--warm-grey);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* ── UNDERSTAND ── */
+#understand { background: var(--ink); }
+.understand-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.understand-card {
+  background: rgba(245,240,232,0.03);
+  border: 1px solid rgba(245,240,232,0.07);
+  padding: 44px 36px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.understand-card:hover {
+  border-color: rgba(200,16,46,0.38);
+  background: rgba(200,16,46,0.04);
+  box-shadow: 0 0 28px rgba(200,16,46,0.14);
+  transform: translateY(-3px);
+}
+.understand-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--peri-red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s;
+}
+.understand-card:hover::before { transform: scaleY(1); }
+.understand-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  color: rgba(200,16,46,0.18);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.understand-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 11px;
+  color: var(--off-white);
+}
+.understand-card p {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--warm-grey);
+  font-weight: 300;
+}
+
+/* ── SWOT ── */
+#swot { background: var(--black); }
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.swot-quadrant {
+  padding: 48px 44px;
+  position: relative;
+  transition: all 0.3s;
+  cursor: default;
+}
+.swot-quadrant.s { background: rgba(200,16,46,0.07); border: 1px solid rgba(200,16,46,0.14); }
+.swot-quadrant.w { background: rgba(241,90,36,0.05); border: 1px solid rgba(241,90,36,0.11); }
+.swot-quadrant.o { background: rgba(245,166,35,0.05); border: 1px solid rgba(245,166,35,0.11); }
+.swot-quadrant.t { background: rgba(245,240,232,0.025); border: 1px solid rgba(245,240,232,0.06); }
+.swot-quadrant.s:hover { background: rgba(200,16,46,0.12); border-color: rgba(200,16,46,0.45); box-shadow: 0 0 28px rgba(200,16,46,0.17); transform: translateY(-3px); }
+.swot-quadrant.w:hover { background: rgba(241,90,36,0.1); border-color: rgba(241,90,36,0.45); box-shadow: 0 0 28px rgba(241,90,36,0.17); transform: translateY(-3px); }
+.swot-quadrant.o:hover { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.45); box-shadow: 0 0 28px rgba(245,166,35,0.17); transform: translateY(-3px); }
+.swot-quadrant.t:hover { background: rgba(245,240,232,0.05); border-color: rgba(245,240,232,0.22); transform: translateY(-3px); }
+.swot-letter {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1;
+  opacity: 0.14;
+  position: absolute;
+  top: 18px; right: 28px;
+}
+.swot-quadrant.s .swot-letter { color: var(--peri-red); }
+.swot-quadrant.w .swot-letter { color: var(--peri-flame); }
+.swot-quadrant.o .swot-letter { color: var(--peri-gold); }
+.swot-quadrant.t .swot-letter { color: var(--warm-grey); }
+.swot-tag {
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  font-weight: 500;
+  display: block;
+}
+.swot-quadrant.s .swot-tag { color: var(--peri-red); }
+.swot-quadrant.w .swot-tag { color: var(--peri-flame); }
+.swot-quadrant.o .swot-tag { color: var(--peri-gold); }
+.swot-quadrant.t .swot-tag { color: var(--warm-grey); }
+.swot-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.swot-list li {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--warm-grey);
+  font-weight: 300;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+.swot-list li::before {
+  content: '—';
+  flex-shrink: 0;
+  color: rgba(245,240,232,0.22);
+  font-size: 0.72rem;
+  margin-top: 3px;
+}
+
+/* ── GAP ── */
+#gap {
+  background: var(--peri-red);
+  color: var(--off-white);
+}
+.gap-inner { max-width: 960px; }
+.gap-inner .section-label { color: rgba(255,255,255,0.6); }
+.gap-inner .section-label::after { background: rgba(255,255,255,0.38); }
+.gap-inner .section-title { color: #fff; }
+.gap-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 52px;
+}
+.gap-card {
+  background: rgba(0,0,0,0.14);
+  border: 1px solid rgba(255,255,255,0.11);
+  padding: 36px 28px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.gap-card:hover {
+  background: rgba(0,0,0,0.26);
+  border-color: rgba(255,255,255,0.28);
+  box-shadow: 0 0 22px rgba(0,0,0,0.38);
+  transform: translateY(-4px);
+}
+.gap-card-icon { font-size: 2.2rem; margin-bottom: 18px; }
+.gap-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  margin-bottom: 11px;
+  color: #fff;
+  line-height: 1.1;
+}
+.gap-card p {
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: rgba(255,255,255,0.75);
+  font-weight: 300;
+}
+.gap-big-quote {
+  margin-top: 60px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: rgba(255,255,255,0.88);
+  border-left: 4px solid rgba(255,255,255,0.38);
+  padding-left: 28px;
+  max-width: 760px;
+}
+
+/* ── STRATEGY ── */
+#strategy { background: var(--ink); }
+.strategy-intro {
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: var(--warm-grey);
+  max-width: 680px;
+  margin-bottom: 64px;
+  font-weight: 300;
+}
+.strategy-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.pillar {
+  border: 1px solid rgba(245,240,232,0.07);
+  padding: 36px 28px;
+  background: rgba(245,240,232,0.02);
+  transition: all 0.3s;
+  cursor: default;
+}
+.pillar:hover {
+  background: rgba(200,16,46,0.07);
+  border-color: rgba(200,16,46,0.38);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 36px rgba(200,16,46,0.16);
+}
+.pillar-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  color: var(--peri-red);
+  margin-bottom: 14px;
+}
+.pillar h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  color: var(--off-white);
+}
+.pillar p {
+  font-size: 0.82rem;
+  line-height: 1.72;
+  color: var(--warm-grey);
+  font-weight: 300;
+}
+
+/* ── CAMPAIGNS ── */
+#campaigns { background: var(--black); }
+.campaign-list { display: flex; flex-direction: column; }
+.campaign-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 36px;
+  align-items: start;
+  padding: 36px 0;
+  border-bottom: 1px solid rgba(245,240,232,0.07);
+  transition: all 0.3s;
+  cursor: default;
+}
+.campaign-item:last-child { border-bottom: none; }
+.campaign-item:hover {
+  padding-left: 14px;
+  border-bottom-color: rgba(200,16,46,0.45);
+  background: rgba(200,16,46,0.025);
+  box-shadow: 0 2px 26px rgba(200,16,46,0.09);
+}
+.campaign-index {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: rgba(200,16,46,0.28);
+  line-height: 1;
+  padding-top: 4px;
+}
+.campaign-body h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.85rem;
+  color: var(--off-white);
+  margin-bottom: 8px;
+  line-height: 1.05;
+}
+.campaign-body p {
+  font-size: 0.87rem;
+  line-height: 1.72;
+  color: var(--warm-grey);
+  font-weight: 300;
+  max-width: 580px;
+}
+.campaign-type {
+  font-size: 0.62rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--peri-red);
+  border: 1px solid rgba(200,16,46,0.28);
+  padding: 6px 13px;
+  white-space: nowrap;
+  align-self: start;
+  margin-top: 6px;
+  transition: all 0.3s;
+}
+.campaign-item:hover .campaign-type {
+  border-color: rgba(200,16,46,0.65);
+  box-shadow: 0 0 9px rgba(200,16,46,0.28);
+  background: rgba(200,16,46,0.07);
+}
+
+/* ── PORTFOLIO ── */
+#portfolio { background: var(--ink); }
+.portfolio-intro {
+  font-size: 0.97rem;
+  line-height: 1.82;
+  color: var(--warm-grey);
+  max-width: 620px;
+  margin-bottom: 52px;
+  font-weight: 300;
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.portfolio-card {
+  background: rgba(245,240,232,0.03);
+  border: 1px solid rgba(245,240,232,0.07);
+  padding: 36px 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+}
+.portfolio-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--peri-red), var(--peri-flame));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s;
+}
+.portfolio-card:hover::after { transform: scaleX(1); }
+.portfolio-card:hover {
+  background: rgba(200,16,46,0.055);
+  border-color: rgba(200,16,46,0.28);
+  box-shadow: 0 0 28px rgba(200,16,46,0.13), 0 8px 28px rgba(0,0,0,0.28);
+  transform: translateY(-4px);
+}
+.portfolio-client {
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--peri-red);
+  margin-bottom: 11px;
+}
+.portfolio-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: var(--off-white);
+  line-height: 1.1;
+}
+.portfolio-card p {
+  font-size: 0.81rem;
+  line-height: 1.75;
+  color: var(--warm-grey);
+  font-weight: 300;
+  margin-bottom: 22px;
+  flex: 1;
+}
+.portfolio-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.metric-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  color: var(--peri-flame);
+  line-height: 1;
+}
+.metric-label {
+  font-size: 0.76rem;
+  color: var(--warm-grey);
+  font-weight: 300;
+}
+.portfolio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 14px;
+}
+.portfolio-tag {
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: 1px solid rgba(245,240,232,0.11);
+  color: var(--warm-grey);
+  transition: all 0.25s;
+  cursor: default;
+}
+.portfolio-tag:hover {
+  border-color: rgba(200,16,46,0.38);
+  color: var(--off-white);
+  background: rgba(200,16,46,0.06);
+}
+.portfolio-relevance {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(200,16,46,0.18);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: rgba(200,16,46,0.82);
+  font-style: italic;
+}
+
+/* Client logos strip */
+.client-logos-section {
+  margin-top: 60px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(245,240,232,0.07);
+}
+.client-logos-label {
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+  margin-bottom: 24px;
+  opacity: 0.55;
+}
+.client-logos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+.client-logo-pill {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  color: rgba(245,240,232,0.32);
+  padding: 5px 14px;
+  border: 1px solid rgba(245,240,232,0.09);
+  transition: all 0.28s;
+  cursor: default;
+}
+.client-logo-pill:hover {
+  color: rgba(245,240,232,0.82);
+  border-color: rgba(200,16,46,0.45);
+  box-shadow: 0 0 10px rgba(200,16,46,0.22);
+  background: rgba(200,16,46,0.06);
+}
+
+/* ── ROADMAP ── */
+#roadmap { background: var(--black); }
+.roadmap-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.phase {
+  padding: 44px 28px 36px;
+  border: 1px solid rgba(245,240,232,0.07);
+  background: rgba(245,240,232,0.02);
+  position: relative;
+  transition: all 0.3s;
+  cursor: default;
+}
+.phase:nth-child(1) { border-top: 3px solid var(--peri-red); }
+.phase:nth-child(2) { border-top: 3px solid var(--peri-flame); }
+.phase:nth-child(3) { border-top: 3px solid var(--peri-gold); }
+.phase:hover { background: rgba(245,240,232,0.038); transform: translateY(-4px); }
+.phase:nth-child(1):hover { box-shadow: 0 0 26px rgba(200,16,46,0.15); border-color: rgba(200,16,46,0.28); }
+.phase:nth-child(2):hover { box-shadow: 0 0 26px rgba(241,90,36,0.15); border-color: rgba(241,90,36,0.28); }
+.phase:nth-child(3):hover { box-shadow: 0 0 26px rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.28); }
+.phase-label {
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.phase:nth-child(1) .phase-label { color: var(--peri-red); }
+.phase:nth-child(2) .phase-label { color: var(--peri-flame); }
+.phase:nth-child(3) .phase-label { color: var(--peri-gold); }
+.phase h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  color: var(--off-white);
+  margin-bottom: 6px;
+}
+.phase-duration {
+  font-size: 0.72rem;
+  color: rgba(245,240,232,0.32);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+.phase-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.phase-items li {
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--warm-grey);
+  font-weight: 300;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+.phase-items li::before {
+  content: '›';
+  color: rgba(200,16,46,0.45);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.phase-scope-note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(245,240,232,0.07);
+  font-size: 0.7rem;
+  color: rgba(245,240,232,0.28);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── CHEEKY NANDO'S ── */
+#nandos {
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+}
+.nandos-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+  width: 100%;
+}
+.nandos-text .section-title { margin-bottom: 22px; }
+.nandos-body {
+  font-size: 0.97rem;
+  line-height: 1.9;
+  color: var(--warm-grey);
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+.nandos-body strong { color: var(--off-white); font-weight: 500; }
+.nandos-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.heat-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border: 1px solid rgba(245,240,232,0.07);
+  background: rgba(245,240,232,0.02);
+  transition: all 0.3s;
+  cursor: default;
+}
+.heat-item:hover {
+  background: rgba(200,16,46,0.07);
+  border-color: rgba(200,16,46,0.38);
+  padding-left: 36px;
+  box-shadow: 0 0 18px rgba(200,16,46,0.18);
+}
+.heat-level { font-size: 1.3rem; flex-shrink: 0; }
+.heat-text h5 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  color: var(--off-white);
+  margin-bottom: 3px;
+}
+.heat-text p {
+  font-size: 0.76rem;
+  color: var(--warm-grey);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* ── WHY TRILOKE ── */
+#why { background: var(--peri-red); }
+.why-inner .section-label { color: rgba(255,255,255,0.55); }
+.why-inner .section-label::after { background: rgba(255,255,255,0.32); }
+.why-inner .section-title { color: #fff; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.why-card {
+  background: rgba(0,0,0,0.11);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 36px 28px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.why-card:hover {
+  background: rgba(0,0,0,0.24);
+  border-color: rgba(255,255,255,0.24);
+  box-shadow: 0 0 22px rgba(0,0,0,0.38);
+  transform: translateY(-4px);
+}
+.why-card-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  color: rgba(255,255,255,0.13);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.why-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+.why-card p {
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+}
+.why-bottom {
+  margin-top: 60px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+.why-cta-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-style: italic;
+  color: rgba(255,255,255,0.88);
+  flex: 1;
+  line-height: 1.45;
+}
+.btn-primary {
+  display: inline-block;
+  background: #fff;
+  color: var(--peri-red);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  padding: 15px 34px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.3s;
+  border: 2px solid #fff;
+  flex-shrink: 0;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255,255,255,0.25);
+}
+
+/* ── CLOSE ── */
+#close {
+  background: var(--black);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.close-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 50% 100%, rgba(200,16,46,0.09) 0%, transparent 60%);
+}
+.close-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  padding: 80px;
+}
+.close-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--peri-red);
+  margin-bottom: 18px;
+}
+.close-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.96;
+  color: var(--off-white);
+  margin-bottom: 36px;
+}
+.close-title em { color: var(--peri-red); font-style: normal; }
+.close-sub {
+  font-size: 0.95rem;
+  color: var(--warm-grey);
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.close-cta-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+.close-cta-tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 6px;
+}
+.close-contact-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.close-contact-link {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  color: var(--peri-red);
+  text-decoration: none;
+  border: 1px solid rgba(200,16,46,0.32);
+  padding: 13px 26px;
+  transition: all 0.3s;
+}
+.close-contact-link:hover {
+  background: var(--peri-red);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(200,16,46,0.45);
+}
+.close-contact-link.primary {
+  background: var(--peri-red);
+  color: #fff;
+  border-color: var(--peri-red);
+}
+.close-contact-link.primary:hover {
+  background: var(--peri-red-dark);
+  box-shadow: 0 0 20px rgba(200,16,46,0.55);
+}
+.close-divider {
+  color: rgba(245,240,232,0.2);
+  font-size: 0.82rem;
+}
+
+/* PAGE FOOTER STAMP */
+.page-stamp {
+  position: fixed;
+  bottom: 28px;
+  right: 44px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: rgba(245,240,232,0.16);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  section { padding: 90px 36px 60px; }
+  #about { padding: 60px 36px; }
+  nav { padding: 14px 28px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 36px; }
+  .hero-flame { display: none; }
+  .about-inner,
+  .nandos-inner { grid-template-columns: 1fr; gap: 44px; }
+  .about-right { grid-template-columns: 1fr 1fr; }
+  .understand-grid,
+  .swot-grid { grid-template-columns: 1fr; }
+  .gap-cards { grid-template-columns: 1fr; }
+  .strategy-pillars { grid-template-columns: 1fr 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .roadmap-phases { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-bottom { flex-direction: column; align-items: flex-start; }
+  .campaign-item { grid-template-columns: 56px 1fr; }
+  .campaign-type { display: none; }
+  .close-contact-row { flex-direction: column; }
+  .close-content { padding: 60px 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TRILOKE</div>
+  <ul class="nav-links">
+    <li><a href="#about">Who We Are</a></li>
+    <li><a href="#understand">Context</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#gap">The Gap</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#campaigns">Campaigns</a></li>
+    <li><a href="#portfolio">Our Work</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#close">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<div class="page-stamp">TRILOKE × NANDO'S INDIA</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Triloke × Nando's India — Creative Agency Pitch</p>
+    <h1 class="hero-title">
+      LET'S<br>
+      TURN UP<br>
+      THE <em>HEAT.</em>
+    </h1>
+    <p class="hero-subtitle">
+      A full-stack creative strategy to make Nando's India undeniable — sharper, more distinctive, and dripping with cultural relevance.
+    </p>
+    <div class="hero-cta-row">
+      <div class="pill-tag"><span></span> Brand Thinking</div>
+      <div class="pill-tag"><span></span> Campaigns</div>
+      <div class="pill-tag"><span></span> Digital</div>
+    </div>
+  </div>
+  <div class="hero-flame">🔥</div>
+</section>
+
+<!-- ABOUT TRILOKE -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="section-label">00 — Who We Are</div>
+      <h2>26 YEARS.<br>MID-SIZED.<br><em>ALL IN-HOUSE.</em></h2>
+      <p>Triloke is a full-stack brand and creative agency based in Bengaluru. For 26 years we've built and grown brands across India — from category-defining consumer launches to scaled digital campaigns. Strategy, copy, design, video, and performance media — all under one roof. No outsourcing. No handoffs. One team, end-to-end.</p>
+      <div class="about-stats">
+        <div>
+          <div class="about-stat-num">26</div>
+          <div class="about-stat-label">Years</div>
+        </div>
+        <div>
+          <div class="about-stat-num">BLR</div>
+          <div class="about-stat-label">Based</div>
+        </div>
+        <div>
+          <div class="about-stat-num">50+</div>
+          <div class="about-stat-label">Active Brands</div>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-badge">Google Partner</div>
+        <div class="cert-badge">Meta Business Partner</div>
+        <div class="cert-badge">LinkedIn Certified</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="discipline-card">
+        <div class="discipline-icon">✍️</div>
+        <h5>Brand Strategy & Copy</h5>
+        <p>In-house strategists and copywriters who build brand voice from the ground up.</p>
+      </div>
+      <div class="discipline-card">
+        <div class="discipline-icon">🎨</div>
+        <h5>Creative & Design</h5>
+        <p>Full visual identity, campaign creative, packaging, and OOH — all internal.</p>
+      </div>
+      <div class="discipline-card">
+        <div class="discipline-icon">🎬</div>
+        <h5>Video Production</h5>
+        <p>Brand films, social content, and digital video produced in-house end to end.</p>
+      </div>
+      <div class="discipline-card">
+        <div class="discipline-icon">📈</div>
+        <h5>Performance & Media</h5>
+        <p>Paid media across Meta, Google, YouTube. We build the creative and run the numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNDERSTANDING THEM -->
+<section id="understand">
+  <div class="section-label">01 — Context</div>
+  <h2 class="section-title">WE'VE DONE<br>OUR <em>HOMEWORK.</em></h2>
+  <div class="understand-grid">
+    <div class="understand-card">
+      <div class="understand-num">13</div>
+      <h3>Casas in India</h3>
+      <p>Delhi, Bangalore, Gurgaon, Chandigarh — built on 15 years of presence. Now in a high-stakes expansion phase with 12 more openings planned in 2025 and a target of 100 restaurants by 2034.</p>
+    </div>
+    <div class="understand-card">
+      <div class="understand-num">150</div>
+      <h3>Planned New Restaurants</h3>
+      <p>The K Hospitality Corp JV is the biggest bet Nando's has made in India. Hyderabad is first. Mumbai is next — with 5 Casas, including Terminal 2. This is a new chapter. It needs a new voice.</p>
+    </div>
+    <div class="understand-card">
+      <div class="understand-num">40%</div>
+      <h3>Digital Budget on Influencers</h3>
+      <p>Precision-driven advertising with creator-led content is already the backbone. The brand understands digital. But it's not yet distinctive enough in the Indian cultural conversation to own the room.</p>
+    </div>
+    <div class="understand-card">
+      <div class="understand-num">2034</div>
+      <h3>The Horizon</h3>
+      <p>Nando's is playing a long game in India. The mandate isn't just acquisition — it's building a lifestyle brand that earns a permanent place in Indian culture. That's a brand-building brief, not a performance brief.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SWOT -->
+<section id="swot">
+  <div class="section-label">02 — SWOT</div>
+  <h2 class="section-title">HONEST<br><em>HEAT CHECK.</em></h2>
+  <div class="swot-grid">
+    <div class="swot-quadrant s">
+      <div class="swot-letter">S</div>
+      <span class="swot-tag">Strengths</span>
+      <ul class="swot-list">
+        <li>Globally iconic PERi-PERi positioning — no one else owns this flavour story in India</li>
+        <li>Full ownership model means consistent, unfragmented brand execution</li>
+        <li>The Casa itself is a brand touchpoint — the experience is the product</li>
+        <li>Cheeky, irreverent personality that is genuinely differentiated in QSR</li>
+        <li>Loyal core base in NCR; enthusiastic early reception in Hyderabad</li>
+        <li>No screens in Casas — a deliberate, memorable brand stance</li>
+      </ul>
+    </div>
+    <div class="swot-quadrant w">
+      <div class="swot-letter">W</div>
+      <span class="swot-tag">Weaknesses</span>
+      <ul class="swot-list">
+        <li>13 outlets — well below the media-spend threshold to compete at broadcast scale</li>
+        <li>Low brand awareness outside Delhi and Bangalore's food-savvy circles</li>
+        <li>South African cultural heritage doesn't travel automatically in Indian context</li>
+        <li>Digital content is reactive and influencer-dependent, not proactively built</li>
+        <li>PERi-PERi still largely unknown to Tier-2 audiences entering the expansion target</li>
+      </ul>
+    </div>
+    <div class="swot-quadrant o">
+      <div class="swot-letter">O</div>
+      <span class="swot-tag">Opportunities</span>
+      <ul class="swot-list">
+        <li>Mumbai debut: a high-visibility moment with media appetite already primed</li>
+        <li>Massive youth demographic craving global food experiences with cultural depth</li>
+        <li>India's QSR landscape is dominated by American chains — Nando's is the outlier</li>
+        <li>Short-form video exploding: the PERi-PERi origin story is made for native content</li>
+        <li>Indian diaspora's emotional connection to Nando's from time abroad — untapped</li>
+        <li>Lifestyle brand positioning in food is wide open; Nando's can own it</li>
+      </ul>
+    </div>
+    <div class="swot-quadrant t">
+      <div class="swot-letter">T</div>
+      <span class="swot-tag">Threats</span>
+      <ul class="swot-list">
+        <li>KFC, McDonald's, Burger King have 500–1,000+ outlets and massive media moats</li>
+        <li>Premium casual dining increasingly competitive: Smoke House Deli, Social et al.</li>
+        <li>India's regional diversity makes single-voice national campaigns genuinely hard</li>
+        <li>Economic sensitivity — Nando's price point sits above mainstream QSR</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- THE GAP -->
+<section id="gap">
+  <div class="gap-inner">
+    <div class="section-label">03 — The Gap</div>
+    <h2 class="section-title">WHERE <em>INDIA'S</em><br>FOOD SCENE<br>LEFT A SEAT<br>EMPTY.</h2>
+    <div class="gap-cards">
+      <div class="gap-card">
+        <div class="gap-card-icon">🌍</div>
+        <h4>No Global Food Brand Owns "Culture" in India</h4>
+        <p>KFC is American convenience. McDonald's is happy meals. Nobody has positioned themselves as a globally-sourced, culturally-charged dining experience with genuine heritage depth. That seat is wide open.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-icon">🌶️</div>
+        <h4>Indians Love Spice — Nobody's Told That Story</h4>
+        <p>India is the world's largest consumer of chillies. PERi-PERi landing in a country obsessed with heat should be a cultural event, not just a menu item. The origin story sells itself — nobody's selling it.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-card-icon">✈️</div>
+        <h4>The Diaspora Memory Gap</h4>
+        <p>Millions of Indians have had "a cheeky Nando's" in London, Dubai, Singapore. They're back home now. There's a powerful emotional trigger sitting untapped — the restaurant that knows you've been away.</p>
+      </div>
+    </div>
+    <blockquote class="gap-big-quote">
+      "India doesn't need another fast food brand. It needs the one that makes fast food feel like an experience worth talking about."
+    </blockquote>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="section-label">04 — Creative Strategy</div>
+  <h2 class="section-title">FOUR PILLARS.<br><em>ONE FIRE.</em></h2>
+  <p class="strategy-intro">
+    Our creative strategy is built around a single north star: making Nando's the most culturally relevant food brand in India's urban landscape. Not the biggest. The most talked about.
+  </p>
+  <div class="strategy-pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Own the Origin</h3>
+      <p>The PERi-PERi story — South Africa, the African Bird's Eye Chilli, the journey — is a gold mine. Indian audiences connect with provenance and heritage. We make this story native, visceral and shareable across every channel.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Be Boldly Indian</h3>
+      <p>Not a gora brand speaking Hindi. Genuine cultural fluency — local slang, topical wit, Bollywood callbacks, IPL moments, exam season memes. The cheeky irreverence lands harder when it's in your mother tongue.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Feed the Community</h3>
+      <p>Build offline cultural moments — not just promotions. Music. Art. Late nights. The Casa is a place, and places become legendary through moments. We design those moments into the city fabric from Mumbai to Hyderabad.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <h3>Scale Without Selling Out</h3>
+      <p>As Nando's grows from 13 to 100+, brand dilution is the real risk. We build a creative system — not just campaigns — that scales with the footprint without losing the personality that makes people choose Nando's.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+  <div class="section-label">05 — Campaign Concepts</div>
+  <h2 class="section-title">THE BIG<br><em>IDEAS.</em></h2>
+  <div class="campaign-list">
+    <div class="campaign-item">
+      <div class="campaign-index">01</div>
+      <div class="campaign-body">
+        <h3>Coming Back to the Flame</h3>
+        <p>A diaspora homecoming campaign. Every Indian who's lived abroad knows the "cheeky Nando's" ritual. Now Nando's is in Mumbai — so the ritual comes home. Short docu-style films of real people coming back, sharing their first Nando's memory. Emotional, authentic, inherently shareable.</p>
+      </div>
+      <div class="campaign-type">Brand Film / Digital</div>
+    </div>
+    <div class="campaign-item">
+      <div class="campaign-index">02</div>
+      <div class="campaign-body">
+        <h3>PERi-PERi ka Scene Hai</h3>
+        <p>Playful, culturally fluent social series turning every mundane Indian situation into a Nando's heat metaphor. Board exam results? "Peri-Peri level tension." Monsoon traffic? "Extra Hot mood." Leans into India's love of relatable content while anchoring the brand mnemonic in daily language.</p>
+      </div>
+      <div class="campaign-type">Social / Always-On</div>
+    </div>
+    <div class="campaign-item">
+      <div class="campaign-index">03</div>
+      <div class="campaign-body">
+        <h3>The Nando's Heat Map</h3>
+        <p>An interactive digital campaign activating city by city as Nando's expands. Each new city launch is marked with a "Heat Map" — culturally specific content dropping for Hyderabad, then Mumbai, then the next — treating each launch as a cultural event with OOH, local influencers, and hyper-local creative.</p>
+      </div>
+      <div class="campaign-type">Launch / OOH / Digital</div>
+    </div>
+    <div class="campaign-item">
+      <div class="campaign-index">04</div>
+      <div class="campaign-body">
+        <h3>Nando's Nights</h3>
+        <p>A quarterly cultural event series inside select Casas — featuring underground music, local artists, and late-night dining. Builds the Casa as a cultural venue, not just a restaurant. Generates earned media through exclusivity, turns loyal customers into brand ambassadors.</p>
+      </div>
+      <div class="campaign-type">Experiential / PR</div>
+    </div>
+    <div class="campaign-item">
+      <div class="campaign-index">05</div>
+      <div class="campaign-body">
+        <h3>Teach India to Say PERi-PERi</h3>
+        <p>A cheeky, self-aware campaign around the pronunciation and origin of PERi-PERi — leaning into the fact that most Indians get it wrong. UGC-led, gamified, with a bounty for the best pronunciation. Turns a knowledge gap into a cultural moment and drives brand education simultaneously.</p>
+      </div>
+      <div class="campaign-type">UGC / Social / SEO</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">06 — Proof We Get This</div>
+  <h2 class="section-title">WE'VE<br><em>DONE IT.</em></h2>
+  <p class="portfolio-intro">
+    Not hypothetically. Not for brands that look nothing like Nando's. We've launched foreign food brands in India, produced brand films that moved sales, and built creative campaigns that delivered measurable commercial results. Here are the receipts.
+  </p>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-client">Oishi — F&B Brand Launch</div>
+      <h4>We Launched a Foreign Food Brand in India. Sound Familiar?</h4>
+      <p>Oishi is a Filipino food brand that needed to find its footing in the Indian market. We handled the full creative mandate — brand positioning, campaign strategy, and OOH execution — making a completely unknown foreign brand feel like it belonged in Indian kitchens and on Indian streets.</p>
+      <div class="portfolio-metrics">
+        <div class="metric-row">
+          <div class="metric-num">300%</div>
+          <div class="metric-label">Sales lift driven by our OOH campaign</div>
+        </div>
+      </div>
+      <div class="portfolio-tags">
+        <span class="portfolio-tag">Brand Launch</span>
+        <span class="portfolio-tag">OOH Creative</span>
+        <span class="portfolio-tag">Market Entry</span>
+        <span class="portfolio-tag">Campaign Strategy</span>
+      </div>
+      <div class="portfolio-relevance">
+        → Directly relevant: foreign brand, Indian market, culture-first entry. This is the Nando's brief.
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-client">Bhima Jewellers — Brand Film</div>
+      <h4>A Brand Film That Moved Diamond Sales.</h4>
+      <p>The Bhima Superwoman campaign was a brand-building creative bet, not a performance play. We produced a brand film that connected emotionally with Indian women — and the commercial results followed. This is the model for "Coming Back to the Flame."</p>
+      <div class="portfolio-metrics">
+        <div class="metric-row">
+          <div class="metric-num">30%</div>
+          <div class="metric-label">Increase in diamond jewellery sales post-campaign</div>
+        </div>
+      </div>
+      <div class="portfolio-tags">
+        <span class="portfolio-tag">Brand Film</span>
+        <span class="portfolio-tag">Emotional Storytelling</span>
+        <span class="portfolio-tag">Consumer Brand</span>
+        <span class="portfolio-tag">Sales Impact</span>
+      </div>
+      <div class="portfolio-relevance">
+        → Proof that our brand films don't just look good — they drive footfall and sales.
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-client">The Poke.Co — F&B, Mumbai</div>
+      <h4>Mumbai Food Brand. Declining Sales. We Fixed It.</h4>
+      <p>The Poke.Co is a cloud kitchen in Mumbai — the exact city Nando's is entering next. They came to us with falling sales and a brand not breaking through. We rebuilt the creative, ran integrated Meta campaigns, and reversed the trend inside one quarter.</p>
+      <div class="portfolio-metrics">
+        <div class="metric-row">
+          <div class="metric-num">2×</div>
+          <div class="metric-label">ROAS — reversed declining sales trend</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-num">3.5M</div>
+          <div class="metric-label">Impressions across Meta campaigns</div>
+        </div>
+      </div>
+      <div class="portfolio-tags">
+        <span class="portfolio-tag">F&B Digital</span>
+        <span class="portfolio-tag">Mumbai Market</span>
+        <span class="portfolio-tag">Meta Campaigns</span>
+        <span class="portfolio-tag">Creative + Media</span>
+      </div>
+      <div class="portfolio-relevance">
+        → Mumbai F&B audience, food-forward creative, performance results. We know this market.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="client-logos-section">
+    <div class="client-logos-label">Also trusted by</div>
+    <div class="client-logos-grid">
+      <div class="client-logo-pill">Swiggy</div>
+      <div class="client-logo-pill">Tata Coffee</div>
+      <div class="client-logo-pill">Happilo</div>
+      <div class="client-logo-pill">Ferrero</div>
+      <div class="client-logo-pill">Tic Tac</div>
+      <div class="client-logo-pill">Club Mahindra</div>
+      <div class="client-logo-pill">Maruti Suzuki</div>
+      <div class="client-logo-pill">Biocon</div>
+      <div class="client-logo-pill">IPL</div>
+      <div class="client-logo-pill">Cisco</div>
+      <div class="client-logo-pill">Accenture</div>
+      <div class="client-logo-pill">DLF</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label">07 — Roadmap</div>
+  <h2 class="section-title">HOW WE<br><em>COOK THIS.</em></h2>
+  <div class="roadmap-phases">
+    <div class="phase">
+      <div class="phase-label">Phase 01 — Light the Fire</div>
+      <h3>Foundation</h3>
+      <div class="phase-duration">Months 1 – 3</div>
+      <ul class="phase-items">
+        <li>Deep brand audit — tone, visual consistency, content gaps</li>
+        <li>Consumer insight sprint across Delhi, Bangalore, Mumbai</li>
+        <li>Brand voice refresh — distinctly Indian, distinctly Nando's</li>
+        <li>Visual identity system for social, OOH, and in-Casa communications</li>
+        <li>Mumbai launch creative — OOH, digital, PR creative direction</li>
+      </ul>
+      <div class="phase-scope-note">Scoped as a discovery and brand sprint. Can be delivered standalone or as the foundation of a longer engagement.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-label">Phase 02 — Build the Blaze</div>
+      <h3>Momentum</h3>
+      <div class="phase-duration">Months 4 – 9</div>
+      <ul class="phase-items">
+        <li>"Coming Back to the Flame" brand film — concept, production, rollout</li>
+        <li>PERi-PERi ka Scene Hai always-on social series launch</li>
+        <li>First Nando's Nights experiential event — Mumbai or Delhi</li>
+        <li>Influencer creative framework — freedom with strategic rails</li>
+        <li>CRM content calendar aligned to Indian cultural moments</li>
+        <li>Heat Map launch toolkit ready for next city entry</li>
+      </ul>
+      <div class="phase-scope-note">Brand film production scoped per brief. We produce in-house — no third-party markup, faster turnaround.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-label">Phase 03 — Fan the Flames</div>
+      <h3>Scale</h3>
+      <div class="phase-duration">Month 10 onwards</div>
+      <ul class="phase-items">
+        <li>City-by-city creative playbooks as the 50-outlet target approaches</li>
+        <li>Brand measurement framework — awareness, consideration, loyalty</li>
+        <li>Teach India to Say PERi-PERi — national UGC campaign</li>
+        <li>Annual brand refresh: staying current without losing roots</li>
+        <li>PR-led brand storytelling as the India origin story deepens</li>
+      </ul>
+      <div class="phase-scope-note">At scale we become a fully embedded creative partner — not a retainer agency you brief once a month.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEEKY NANDO'S -->
+<section id="nandos">
+  <div class="nandos-inner">
+    <div class="nandos-text">
+      <div class="section-label">08 — The Bit You'll Quote</div>
+      <h2 class="section-title">A CHEEKY<br><em>NANDO'S.</em></h2>
+      <p class="nandos-body">
+        Three words that became a cultural phenomenon in the UK — without Nando's spending a single rupee on the phrase. That's the power of a brand people want to talk about.<br><br>
+        <strong>India is waiting for its version of that phrase.</strong><br><br>
+        The heat is already here. The food is already legendary. The cultural connective tissue just needs a creative partner who knows how to light the match — and keep it burning across 100 Casas without blowing it out.
+      </p>
+    </div>
+    <div class="nandos-visual">
+      <div class="heat-item">
+        <div class="heat-level">🌶️</div>
+        <div class="heat-text">
+          <h5>Lemon &amp; Herb</h5>
+          <p>Brand foundations &amp; visual identity — clean, consistent, ready to scale.</p>
+        </div>
+      </div>
+      <div class="heat-item">
+        <div class="heat-level">🌶️🌶️</div>
+        <div class="heat-text">
+          <h5>Mild</h5>
+          <p>Always-on social &amp; cultural moment marketing — staying in the conversation.</p>
+        </div>
+      </div>
+      <div class="heat-item">
+        <div class="heat-level">🌶️🌶️🌶️</div>
+        <div class="heat-text">
+          <h5>Medium</h5>
+          <p>Flagship campaigns &amp; launch strategy — Mumbai and beyond, done right.</p>
+        </div>
+      </div>
+      <div class="heat-item">
+        <div class="heat-level">🌶️🌶️🌶️🌶️</div>
+        <div class="heat-text">
+          <h5>HOT 🔥</h5>
+          <p>Full creative partnership — brand, campaigns, digital &amp; experiential as one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TRILOKE -->
+<section id="why">
+  <div class="why-inner">
+    <div class="section-label">09 — Why Triloke</div>
+    <h2 class="section-title">WE'RE NOT<br>A VENDOR.<br>WE'RE <em>FLAME.</em></h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-card-num">01</div>
+        <h4>We've Launched Foreign Brands in India Before</h4>
+        <p>Oishi. A Filipino food brand. Zero Indian brand equity. We took it to a 300% sales lift through creative and OOH strategy. The Nando's brief isn't new territory for us — it's our wheelhouse. We know what it takes to make a foreign food story feel native.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">02</div>
+        <h4>Everything In-House. Nothing Outsourced.</h4>
+        <p>A mid-sized, tight-knit team — all under one roof in Bengaluru. Copywriters, designers, strategists, video producers, performance marketers. When we say full-stack, we mean it. No vendor chain, no creative dilution. The strategist who writes the brief is in the same room as the person who shoots the film.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-num">03</div>
+        <h4>Our Brand Films Drive Sales, Not Just Sentiment</h4>
+        <p>Bhima Superwoman drove a 30% uplift in diamond jewellery sales. The Poke.Co saw 2× ROAS with integrated creative and media. Beautiful work that doesn't move metrics is expensive decoration. We connect every creative decision to a commercial outcome — and we can prove it.</p>
+      </div>
+    </div>
+    <div class="why-bottom">
+      <p class="why-cta-text">"We don't make work for awards. We make work that makes people walk into your Casa."</p>
+      <a href="https://triloke.com/contact-us/" target="_blank" class="btn-primary">LET'S TALK</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section id="close">
+  <div class="close-bg"></div>
+  <div class="close-content">
+    <p class="close-eyebrow">Ready when you are</p>
+    <h2 class="close-title">
+      EXTRA<br><em>HOT.</em><br>NO COMPROMISE.
+    </h2>
+    <p class="close-sub">Triloke — Brand, Creative &amp; Growth &nbsp;·&nbsp; Bengaluru</p>
+    <p class="close-cta-tagline">We'd love a 30-minute conversation. Here's how to start one.</p>
+    <div class="close-cta-block">
+      <div class="close-contact-row">
+        <a href="https://triloke.com/contact-us/" target="_blank" class="close-contact-link primary">Book a Call</a>
+        <span class="close-divider">or reach us directly</span>
+        <a href="mailto:saakshi@triloke.com" class="close-contact-link">saakshi@triloke.com</a>
+        <a href="tel:+918861228569" class="close-contact-link">+91 88612 28569</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ── Scroll-in animation ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll(
+  '.understand-card, .swot-quadrant, .gap-card, .pillar, .campaign-item, .portfolio-card, .phase, .heat-item, .why-card, .discipline-card'
+).forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  observer.observe(el);
+});
+
+/* ── Cursor glow ── */
+const glowEl = document.createElement('div');
+glowEl.style.cssText = `
+  position:fixed; width:440px; height:440px; border-radius:50%;
+  pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(200,16,46,0.065) 0%, rgba(241,90,36,0.035) 35%, transparent 70%);
+  transition:opacity 0.4s; opacity:0;
+`;
+document.body.appendChild(glowEl);
+
+let mx = 0, my = 0, gx = 0, gy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; glowEl.style.opacity = '1'; });
+document.addEventListener('mouseleave', () => { glowEl.style.opacity = '0'; });
+(function tick() {
+  gx += (mx - gx) * 0.11;
+  gy += (my - gy) * 0.11;
+  glowEl.style.left = gx + 'px';
+  glowEl.style.top  = gy + 'px';
+  requestAnimationFrame(tick);
+})();
+
+/* ── Active nav link on scroll ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + id) link.style.color = 'var(--peri-red)';
+      });
+    }
+  });
+}, { threshold: 0.38 });
+sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>

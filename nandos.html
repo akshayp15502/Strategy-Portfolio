@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triloke × Savaari — Backseat Banter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Space Grotesk', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        serif: ['Lora', 'serif'],
+      },
+      colors: {
+        paper: '#F7F5F2',
+        ink: '#111111',
+        graphite: '#2C2C2C',
+        mid: '#6B7280',
+        rule: '#E5E1DC',
+        orange: '#FF5C1A',
+        'orange-soft': '#FFF0EA',
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: #F7F5F2; color: #111111; overflow-x: hidden; }
+
+  ::selection { background: #FF5C1A; color: white; }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .quote-mark {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    line-height: 1.5;
+    color: #2C2C2C;
+  }
+
+  /* Progress bar */
+  #pbar { position: fixed; top: 0; left: 0; height: 2px; background: #FF5C1A; z-index: 100; width: 0; transition: width 0.2s ease; }
+
+  /* Nav */
+  nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 3rem; }
+  nav.scrolled { background: rgba(247,245,242,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid #E5E1DC; }
+
+  .beat-line { display: flex; gap: 1.25rem; padding: 1rem 0; border-bottom: 1px solid #E5E1DC; }
+  .beat-line:last-child { border-bottom: none; }
+  .beat-label { font-family: 'Space Grotesk', sans-serif; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #FF5C1A; width: 48px; flex-shrink: 0; padding-top: 2px; }
+
+  .persona-row { display: flex; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid #E5E1DC; align-items: flex-start; }
+  .persona-row:last-child { border-bottom: none; }
+  .persona-dash { color: #FF5C1A; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+  }
+</style>
+</head>
+<body class="font-body">
+
+<div id="pbar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.04em;">Triloke × Savaari</span>
+  <span id="slide-counter" style="font-family:'Space Grotesk',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:#6B7280;">01 / 06</span>
+</nav>
+
+<!-- FIXED GRID -->
+<div class="fixed inset-0 bg-grid pointer-events-none z-0 opacity-60"></div>
+
+<!-- ═══ 01 HERO ═══ -->
+<section data-slide="1" class="relative min-h-screen flex flex-col justify-center px-16 z-10" style="padding-top:0;padding-bottom:0;">
+  <div class="max-w-5xl" style="padding:150px 0 130px;">
+    <p class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:#FF5C1A;margin-bottom:2.5rem;">Docuseries Pitch · Savaari · June 2026</p>
+    <h1 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:700;line-height:1.02;letter-spacing:-0.025em;color:#111111;margin-bottom:2.75rem;">
+      One driver.<br>
+      Every passenger.<br>
+      <em style="font-style:normal;color:#FF5C1A;">India riding shotgun.</em>
+    </h1>
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:3rem;">
+      <span style="padding:4px 12px;border:1px solid #E5E1DC;font-family:'Space Grotesk',sans-serif;font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;color:#6B7280;">2 Episodes</span>
+      <span style="padding:4px 12px;border:1px solid #E5E1DC;font-family:'Space Grotesk',sans-serif;font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;color:#6B7280;">One driver</span>
+      <span style="padding:4px 12px;border:1px solid #E5E1DC;font-family:'Space Grotesk',sans-serif;font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;color:#6B7280;">Shot on iPhone</span>
+    </div>
+
+    <div class="reveal" style="display:flex;gap:3rem;align-items:flex-start;padding-top:2rem;border-top:1px solid #E5E1DC;max-width:680px;">
+      <div style="flex-shrink:0;">
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;color:#FF5C1A;margin-bottom:0.5rem;">Meet Sam</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:#111111;line-height:1;">Savaari<br>Sam.</p>
+      </div>
+      <div style="border-left:1px solid #E5E1DC;padding-left:2rem;">
+        <p style="font-size:0.85rem;line-height:1.8;color:#6B7280;">32. Crisp white shirt. Married. 10 years behind the wheel. He's seen every passenger, every detour, every last-minute panic — and none of it surprises him. Cab driver, but make it Irrfan Khan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom strip -->
+  <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid #E5E1DC;display:flex;align-items:stretch;background:rgba(247,245,242,0.85);backdrop-filter:blur(10px);">
+    <div style="display:flex;gap:3.5rem;align-items:center;padding:1.1rem 4rem;flex:1;flex-wrap:wrap;">
+      <div>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.48rem;letter-spacing:0.15em;text-transform:uppercase;color:#6B7280;margin-bottom:2px;">Series</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.88rem;font-weight:600;color:#111111;">Backseat Banter</p>
+      </div>
+      <div>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.48rem;letter-spacing:0.15em;text-transform:uppercase;color:#6B7280;margin-bottom:2px;">Tagline</p>
+        <p style="font-family:'Lora',serif;font-style:italic;font-size:0.88rem;color:#111111;">Why drive. When you can Savaari.</p>
+      </div>
+      <div>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.48rem;letter-spacing:0.15em;text-transform:uppercase;color:#6B7280;margin-bottom:2px;">By</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.88rem;font-weight:600;color:#111111;">Triloke</p>
+      </div>
+    </div>
+    <div style="padding:0 2rem;display:flex;align-items:center;border-left:1px solid #E5E1DC;">
+      <span style="color:#FF5C1A;font-size:0.85rem;">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 THE INSIGHT ═══ -->
+<section data-slide="2" class="relative py-32 px-16 z-10" style="background:#111111;color:white;">
+  <div class="max-w-5xl mx-auto">
+    <p class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#FF5C1A;margin-bottom:2rem;">01 — The Insight</p>
+    <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:700;line-height:1;letter-spacing:-0.02em;color:white;margin-bottom:2rem;">
+      Nobody wants to watch<br>a cab ad.
+    </h2>
+    <div style="width:48px;height:2px;background:#FF5C1A;margin-bottom:2.5rem;" class="reveal"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:3rem;" class="reveal">
+      <div>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#6B7280;margin-bottom:1.5rem;">The problem with cab ads</p>
+        <p style="font-size:1rem;line-height:1.85;color:#6B7280;">Every cab brand runs the same film. Happy passengers. A smiling driver. A voiceover explaining convenience. Young India scrolls past it in under two seconds — because they've seen it before, and it has nothing to do with them.</p>
+      </div>
+      <div style="border-left:1px solid #2C2C2C;padding-left:3rem;">
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#FF5C1A;margin-bottom:1.5rem;">The Savaari opportunity</p>
+        <p style="font-size:1rem;line-height:1.85;color:rgba(255,255,255,0.75);">Show the ride — not the brand. A driver who reads every situation before it happens. Passengers who are completely, entertainingly themselves. The Savaari name never said out loud. Just felt, in every smooth detour, every perfect instinct, every moment Sam was already right.</p>
+      </div>
+    </div>
+
+    <div style="padding:2.5rem 3rem;border-left:3px solid #FF5C1A;background:rgba(255,92,26,0.04);" class="reveal">
+      <p class="quote-mark" style="color:white;font-size:clamp(1.1rem,2.5vw,1.65rem);">
+        "The viewer finishes both episodes, tells a friend about the funny driver — and books a Savaari the next time they need a ride. That's the campaign."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 MEET SAM ═══ -->
+<section data-slide="3" class="relative py-32 px-16 z-10" style="background:#F7F5F2;">
+  <div class="max-w-5xl mx-auto">
+    <p class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#FF5C1A;margin-bottom:2rem;">02 — The Driver — Our Constant</p>
+    <div style="display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:start;">
+      <div>
+        <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;line-height:0.92;letter-spacing:-0.03em;margin-bottom:1.5rem;">Meet<br><span style="color:#FF5C1A;">Sam.</span></h2>
+        <div style="width:48px;height:2px;background:#FF5C1A;margin-bottom:2rem;" class="reveal"></div>
+        <p class="reveal" style="font-size:0.9rem;line-height:1.9;color:#2C2C2C;margin-bottom:2rem;">
+          32. Crisp white shirt. Slightly dishevelled hair — not out of fashion, out of compulsion, like a happy salesman. Eyes filled with stories of where the road has taken him over the last decade.
+        </p>
+        <p class="reveal" style="font-family:'Lora',serif;font-style:italic;font-size:1.05rem;line-height:1.7;color:#111111;border-left:3px solid #FF5C1A;padding-left:1.25rem;margin-bottom:2rem;">
+          "Cab driver — but make it Irrfan Khan."
+        </p>
+        <p class="reveal" style="font-size:0.82rem;line-height:1.75;color:#6B7280;">Every episode is standalone. The one constant — the only constant — is Sam. He opens each ride knowing exactly what's about to happen. He's always right.</p>
+      </div>
+
+      <div class="reveal" style="border:1px solid #E5E1DC;padding:0;">
+        <div style="padding:1.25rem 1.75rem;border-bottom:1px solid #E5E1DC;background:#111111;">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#FF5C1A;">Sam — Persona</p>
+        </div>
+        <div style="padding:0 1.75rem 0.5rem;">
+
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">The relatable everyman — everyone sees a bit of themselves in him, regardless of age or background.</p>
+          </div>
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">Family man first, driver second. 10+ years on the road — the warmth passengers trust on sight.</p>
+          </div>
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">Reads the road and the room. Catches a roadtrip hurdle before it shows up. He's been here before.</p>
+          </div>
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">Funny without trying. Humour from real experience — not jokes written to land.</p>
+          </div>
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">Matter-of-fact, never rude. Says what he thinks, plainly, no sugar-coating, no performance.</p>
+          </div>
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">Hinglish with purpose. Hindi slips in exactly where it adds punch or character.</p>
+          </div>
+          <div class="persona-row">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#2C2C2C;">Open, never fussy. Adapts to any passenger, any situation — always with a smile.</p>
+          </div>
+          <div class="persona-row" style="background:#FFF0EA;margin:0 -1.75rem;padding:1.1rem 1.75rem;">
+            <span class="persona-dash">—</span>
+            <p style="font-size:0.88rem;line-height:1.65;color:#111111;font-weight:600;">Humanises the ride. Makes it more than going from A to B.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 THE EPISODES ═══ -->
+<section data-slide="4" class="relative py-32 px-16 z-10" style="background:white;">
+  <div class="max-w-5xl mx-auto">
+    <p class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#FF5C1A;margin-bottom:2rem;">03 — The Episodes</p>
+    <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.25rem);font-weight:700;line-height:1;letter-spacing:-0.02em;margin-bottom:0.75rem;">Theme: <span style="color:#FF5C1A;">Unplanned Convenience.</span></h2>
+    <p class="reveal" style="font-size:0.9rem;color:#6B7280;margin-bottom:3.5rem;max-width:540px;line-height:1.75;">Every episode opens with Sam to camera — predicting exactly what kind of ride this is. Then he steps in, and it plays out precisely as he called it.</p>
+
+    <!-- EP 01 -->
+    <div class="reveal" style="border:1px solid #E5E1DC;margin-bottom:1.5rem;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:120px 1fr;">
+        <div style="background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:rgba(255,92,26,0.4);line-height:1;">01</span>
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:#6B7280;margin-top:0.5rem;">Chennai → Bangalore</p>
+        </div>
+        <div style="padding:2rem 2.25rem;">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:#FF5C1A;margin-bottom:0.5rem;">The Concert</p>
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;color:#111111;margin-bottom:1.25rem;">Four friends, a Linkin Park concert, and a designated driver who cancels last minute.</p>
+
+          <div class="beat-line">
+            <span class="beat-label">Open</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Sam to camera, stepping into the cab: <em>"Tee-shirt aur wrist bands dekh ke — I think they're off to a concert."</em> He's already right.</p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Beat 1</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Sam hands the co-driver a charging wire before she asks. <em>"See what I mean? / Dekha?"</em></p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Beat 2</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Two passengers argue Karnataka vs Tamilian sambar. Sam pulls over at South India's Best Biryani since 1890. Problem solved.</p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Beat 3</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Traffic ahead. Sam smiles. <em>"Sadkein bohat badal gayi. We need to change our approach too."</em> Three turns. They arrive on time.</p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Close</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Sam hands her an umbrella at drop-off. She's confused — blue sky. Cut to Sam standing at Concert Parking, umbrella open, in rain, sipping chai.</p>
+          </div>
+          <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:#FFF0EA;border-left:3px solid #FF5C1A;">
+            <p style="font-family:'Lora',serif;font-style:italic;font-size:0.9rem;color:#111111;">Why drive. When you can Savaari.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EP 02 -->
+    <div class="reveal" style="border:1px solid #E5E1DC;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:120px 1fr;">
+        <div style="background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:rgba(255,92,26,0.4);line-height:1;">02</span>
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:#6B7280;margin-top:0.5rem;">Mumbai → Lonavala</p>
+        </div>
+        <div style="padding:2rem 2.25rem;">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:#FF5C1A;margin-bottom:0.5rem;">The Love Story</p>
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;color:#111111;margin-bottom:1.25rem;">Rahul and Divya. Married 20 years. Going back to where it all began.</p>
+
+          <div class="beat-line">
+            <span class="beat-label">Open</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Lata Mangeshkar plays as the couple walks out. Sam turns down the volume the moment he sees them. He already knows this trip is different.</p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Beat 1</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Sam slows near a flower vendor mid-sentence — <em>"kabhi job, sometimes stress, but always the smallest things."</em> The husband notices. Buys flowers.</p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Beat 2</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Sam mentions cotton candy while slowing down. The wife asks him to pull over. <em>"Aur kabhi cotton candy that reminds you of amusement parks."</em></p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Beat 3</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;"><em>"Reaching the destination is important. But sometimes the journey... sabh kuch hota hai."</em> The couple hold hands in the rain.</p>
+          </div>
+          <div class="beat-line">
+            <span class="beat-label">Close</span>
+            <p style="font-size:0.82rem;color:#2C2C2C;line-height:1.7;">Sam drops them at their AirBnB. Gets a notification: drop back to Mumbai, same couple. Smiles. Turns the dial up. Lata plays again.</p>
+          </div>
+          <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:#FFF0EA;border-left:3px solid #FF5C1A;">
+            <p style="font-family:'Lora',serif;font-style:italic;font-size:0.9rem;color:#111111;">Why drive. When you can Savaari.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 05 BRAND INTEGRATION ═══ -->
+<section data-slide="5" class="relative py-32 px-16 z-10" style="background:#F7F5F2;">
+  <div class="max-w-5xl mx-auto">
+    <p class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#FF5C1A;margin-bottom:2rem;">04 — How the Brand Lives In It</p>
+    <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.25rem);font-weight:700;line-height:1;letter-spacing:-0.02em;margin-bottom:2.5rem;">Present.<br>Never <span style="color:#FF5C1A;">performed.</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" class="reveal">
+      <!-- What's in -->
+      <div style="border:1px solid #E5E1DC;padding:0;overflow:hidden;">
+        <div style="padding:1rem 1.75rem;border-bottom:1px solid #E5E1DC;background:#111111;">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:white;">The 3 brand touches</p>
+        </div>
+        <div style="padding:1.25rem 1.75rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid #E5E1DC;">
+            <p style="font-size:0.85rem;color:#2C2C2C;">Sam's Savaari shirt</p>
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:0.55rem;letter-spacing:0.06em;padding:3px 10px;border:1px solid #E5E1DC;color:#6B7280;">Always visible, never framed for</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid #E5E1DC;">
+            <p style="font-size:0.85rem;color:#2C2C2C;">Small dashboard decal</p>
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:0.55rem;letter-spacing:0.06em;padding:3px 10px;border:1px solid #E5E1DC;color:#6B7280;">Background only</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;">
+            <p style="font-size:0.85rem;color:#2C2C2C;">One subtle prop per episode</p>
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:0.55rem;letter-spacing:0.06em;padding:3px 10px;border:1px solid #E5E1DC;color:#6B7280;">Sticker, route card, bottle</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- What's out -->
+      <div style="border:1px solid #E5E1DC;padding:0;overflow:hidden;">
+        <div style="padding:1rem 1.75rem;border-bottom:1px solid #E5E1DC;background:#111111;">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:white;">What we will not do</p>
+        </div>
+        <div style="padding:1.25rem 1.75rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <p style="font-size:0.85rem;color:#6B7280;">✗ &nbsp;No dialogue mentioning "Savaari" or "the app"</p>
+          <p style="font-size:0.85rem;color:#6B7280;">✗ &nbsp;No product close-ups or branded CTAs</p>
+          <p style="font-size:0.85rem;color:#6B7280;">✗ &nbsp;No on-screen graphics or end-card sell</p>
+          <p style="font-size:0.85rem;color:#6B7280;">✗ &nbsp;No narrator explaining the benefits</p>
+          <p style="font-size:0.85rem;color:#6B7280;">✗ &nbsp;No Sam breaking character to sell anything</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:1.5rem;padding:2.5rem 3rem;background:#111111;color:white;">
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#FF5C1A;margin-bottom:1rem;">The brand argument</p>
+      <p style="font-family:'Lora',serif;font-style:italic;font-size:1.15rem;line-height:1.6;color:white;">
+        "If a viewer finishes both episodes and only remembers <em style="color:#FF5C1A;">'that calm, funny driver'</em> — and associates that feeling with Savaari without ever being told to — the campaign has worked exactly as designed."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 CLOSE ═══ -->
+<section data-slide="6" class="relative min-h-screen flex flex-col justify-center px-16 z-10" style="background:#111111;color:white;padding-top:0;padding-bottom:0;">
+  <div style="max-width:900px;padding:140px 0 100px;">
+    <p class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#FF5C1A;margin-bottom:2rem;">Triloke × Savaari</p>
+    <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);font-weight:700;line-height:0.9;letter-spacing:-0.03em;margin-bottom:2rem;">
+      One driver.<br>
+      Every kind of passenger.<br>
+      <span style="color:#FF5C1A;">India riding shotgun.</span>
+    </h2>
+    <div style="width:48px;height:2px;background:#FF5C1A;margin-bottom:2rem;" class="reveal"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2C2C2C;margin-bottom:3rem;" class="reveal">
+      <div style="background:#111111;padding:1.75rem;text-align:center;">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:#FF5C1A;display:block;margin-bottom:0.25rem;">2</span>
+        <p style="font-size:0.7rem;color:#6B7280;">Episodes, standalone</p>
+      </div>
+      <div style="background:#111111;padding:1.75rem;text-align:center;">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:#FF5C1A;display:block;margin-bottom:0.25rem;">1</span>
+        <p style="font-size:0.7rem;color:#6B7280;">Driver, throughout</p>
+      </div>
+      <div style="background:#111111;padding:1.75rem;text-align:center;">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#FF5C1A;display:block;margin-bottom:0.25rem;">Written</span>
+        <p style="font-size:0.7rem;color:#6B7280;">to sound unwritten</p>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #2C2C2C;padding-top:2.5rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;" class="reveal">
+      <div>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:0.5rem;letter-spacing:0.14em;text-transform:uppercase;color:#6B7280;margin-bottom:0.4rem;">Get in touch</p>
+        <a href="tel:+918861228569" style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:600;color:white;text-decoration:none;">+91 88612 28569</a>
+        <p style="font-size:0.75rem;color:#6B7280;margin-top:0.2rem;">Prepared by Triloke, Bengaluru</p>
+      </div>
+      <a href="https://triloke.com" target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:0.75rem;background:#FF5C1A;color:#111111;padding:1rem 2.25rem;font-family:'Space Grotesk',sans-serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#e04d14'"
+         onmouseout="this.style.background='#FF5C1A'">
+        Let's get started
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Reveal on scroll
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, y: 20 },
+    { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    }
+  );
+});
+
+// Progress bar + slide counter
+const slides = document.querySelectorAll('section[data-slide]');
+const pbar = document.getElementById('pbar');
+const counter = document.getElementById('slide-counter');
+const nav = document.getElementById('nav');
+const total = slides.length;
+
+slides.forEach((s, i) => {
+  ScrollTrigger.create({
+    trigger: s,
+    start: 'top 55%',
+    onEnter: () => update(i + 1),
+    onEnterBack: () => update(i + 1)
+  });
+});
+
+function update(n) {
+  counter.textContent = String(n).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  pbar.style.width = (n / total * 100) + '%';
+}
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+</script>
+</body>
+</html>

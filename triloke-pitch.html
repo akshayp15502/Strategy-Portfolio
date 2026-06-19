@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triloke × KeyIO | Launch Video & Creative Direction Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06040F;--deep:#0B0818;--mid:#120D26;
+  --violet:#7C5CFF;--violet2:#9D7FFF;--indigo:#4338CA;
+  --cyan:#7DD3FC;--white:#FFFFFF;--off:#F5F3FF;
+  --slate:#9389B5;--line:rgba(124,92,255,.2);--mist:rgba(255,255,255,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--white);font-family:'Inter',sans-serif;cursor:none;overflow-x:hidden;}
+#cur{position:fixed;width:8px;height:8px;background:var(--violet2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;}
+#curR{position:fixed;width:30px;height:30px;border:1px solid rgba(124,92,255,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .1s ease;}
+#pb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--indigo),var(--violet2));z-index:60;width:0%;transition:width .3s ease;}
+nav{position:fixed;top:0;left:0;width:100%;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 4.5rem;pointer-events:none;transition:background .3s;}
+nav.sc{background:rgba(6,4,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
+.ni{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.18em;color:rgba(255,255,255,.25);}
+section{padding:120px 4.5rem 110px;position:relative;overflow:hidden;}
+section.deep{background:var(--deep);}
+section.mid{background:var(--mid);}
+section.light{background:var(--off);color:var(--ink);}
+section.light .bc{color:#5b5470;}
+section.full{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0;}
+.dh{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,7.5vw,7rem);line-height:.95;font-weight:600;letter-spacing:-.02em;}
+.dl{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,4.2rem);line-height:1;font-weight:600;letter-spacing:-.015em;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet2);}
+.mono-s{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(124,92,255,.55);}
+.bc{font-family:'Inter',sans-serif;font-size:.87rem;line-height:1.95;color:var(--slate);}
+.stat{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:600;color:var(--violet2);line-height:1;display:block;padding-bottom:.35rem;}
+.gl{height:2px;background:linear-gradient(90deg,var(--violet2),transparent);width:56px;display:inline-block;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr;}}
+.card{background:var(--mist);border:1px solid var(--line);transition:transform .25s,border-color .25s;position:relative;cursor:none;}
+.card:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.5);}
+.card.sel::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--violet2);}
+.lcard{background:white;border:1px solid rgba(0,0,0,.07);transition:transform .25s,border-color .25s;position:relative;cursor:none;}
+.lcard:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.35);}
+.chip{display:inline-block;padding:3px 10px;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.06em;cursor:none;transition:transform .15s;}
+.chip:hover{transform:translateY(-1px);}
+.chip-v{background:rgba(124,92,255,.14);color:#a78bfa;border:1px solid rgba(124,92,255,.35);}
+.chip-c{background:rgba(125,211,252,.12);color:#38bdf8;border:1px solid rgba(125,211,252,.3);}
+.chip-w{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.12);}
+.light .chip-v{background:rgba(124,92,255,.1);color:#6d28d9;border-color:rgba(124,92,255,.25);}
+.light .chip-w{background:rgba(0,0,0,.04);color:#6b7280;border-color:rgba(0,0,0,.1);}
+.cred-row{display:grid;grid-template-columns:52px 190px 1fr 160px;align-items:stretch;border-bottom:1px solid var(--line);}
+.cred-row:last-child{border-bottom:none;}
+.cred-row:hover{background:rgba(124,92,255,.04);}
+.cred-n{display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);}
+.cred-b{padding:1.6rem 2rem;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;}
+.cred-d{padding:1.6rem 2rem;}
+.cred-t{padding:1.6rem 2rem;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:.5rem;}
+.step{display:grid;grid-template-columns:48px 1fr;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step-n{display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);}
+.step-b{padding:1.6rem 2.25rem;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tw{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.55rem 0;}
+.ti{display:flex;animation:tick 30s linear infinite;white-space:nowrap;}
+.ti span{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;padding:0 2.5rem;color:rgba(124,92,255,.35);}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.4;}50%{transform:translateY(5px);opacity:1;}}
+.bob{animation:bob 2s ease-in-out infinite;}
+.a{will-change:opacity;}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="curR"></div><div id="pb"></div>
+<nav><span></span><span class="ni" id="si">01 / 07</span></nav>
+
+<!-- ══ 01 COVER ══ -->
+<section class="full" data-slide="1" style="padding:0 4.5rem;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 30%,rgba(124,92,255,.1),transparent 55%),radial-gradient(ellipse at 10% 85%,rgba(67,56,202,.08),transparent 50%);pointer-events:none;"></div>
+  <div style="position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,transparent 15%,var(--violet2) 50%,transparent 85%);pointer-events:none;"></div>
+  <div style="position:absolute;right:-10%;top:10%;width:60%;height:80%;opacity:.5;pointer-events:none;background:radial-gradient(ellipse 40% 60% at 70% 40%,rgba(124,92,255,.18),transparent),radial-gradient(ellipse 30% 50% at 50% 70%,rgba(67,56,202,.15),transparent);filter:blur(40px);"></div>
+
+  <div style="max-width:1100px;position:relative;z-index:1;padding:130px 0 160px;">
+    <div class="a" style="display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;">
+      <p class="mono">Launch Video & Creative Direction Proposal</p>
+      <div style="width:32px;height:1px;background:var(--violet2);opacity:.4;"></div>
+      <p class="mono-s">KeyIO × Triloke · June 2026</p>
+    </div>
+    <h1 class="dh a" style="margin-bottom:1.5rem;">Your hotel<br>already knows.<br><span style="color:var(--violet2);">Now show it.</span></h1>
+    <div class="gl a" style="margin-bottom:1.75rem;"></div>
+    <p class="a" style="font-family:'Inter',sans-serif;font-size:1rem;line-height:1.9;color:var(--slate);max-width:520px;margin-bottom:2.5rem;">A high-impact launch video, motion-led brand storytelling, and creative direction for KeyIO — the AI nervous system for hotels. Built for a product launch that needs to feel as intelligent as the system it's introducing.</p>
+    <div class="a" style="display:flex;flex-wrap:wrap;gap:.6rem;">
+      <span class="chip chip-v">Launch video</span>
+      <span class="chip chip-w">Motion graphics</span>
+      <span class="chip chip-w">Brand creative direction</span>
+      <span class="chip chip-w">AI-native visual language</span>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--line);display:flex;align-items:stretch;">
+    <div style="padding:1.4rem 4.5rem;display:flex;align-items:center;gap:4rem;flex:1;">
+      <div><p class="mono-s" style="margin-bottom:.2rem;">Prepared by</p><p style="font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;">Triloke</p></div>
+      <div><p class="mono-s" style="margin-bottom:.2rem;">Base</p><p style="font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;">Bengaluru, India</p></div>
+      <div><p class="mono-s" style="margin-bottom:.2rem;">Team</p><p style="font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;">40+ people · 25 years</p></div>
+      <div><p class="mono-s" style="margin-bottom:.2rem;">Relevant work</p><p style="font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;">Cisco, Accenture, Tata×F1</p></div>
+    </div>
+    <div style="padding:0 3rem;display:flex;align-items:center;border-left:1px solid var(--line);">
+      <span class="bob" style="color:var(--violet2);font-size:1rem;">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="tw">
+  <div class="ti">
+    <span>KeyIO</span><span>·</span><span>HotelKite</span><span>·</span><span>AI Nervous System</span><span>·</span><span>Revenue Automation</span><span>·</span><span>Guest Experience</span><span>·</span><span>Launch Video</span><span>·</span><span>Motion Graphics</span><span>·</span><span>Founder-Led Story</span><span>·</span><span>AI-Native Brand</span><span>·</span>
+    <span>KeyIO</span><span>·</span><span>HotelKite</span><span>·</span><span>AI Nervous System</span><span>·</span><span>Revenue Automation</span><span>·</span><span>Guest Experience</span><span>·</span><span>Launch Video</span><span>·</span><span>Motion Graphics</span><span>·</span><span>Founder-Led Story</span><span>·</span><span>AI-Native Brand</span><span>·</span>
+  </div>
+</div>
+
+<!-- ══ 02 THE MOMENT ══ -->
+<section class="deep" data-slide="2">
+  <div style="max-width:1152px;margin:0 auto;">
+    <p class="mono a" style="margin-bottom:1.25rem;">01 — The Launch Moment</p>
+    <h2 class="dl a" style="margin-bottom:1.5rem;">Launches are won<br>or lost in<br><span style="color:var(--violet2);">90 seconds.</span></h2>
+    <div class="gl a" style="margin-bottom:1.75rem;"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:3.5rem;">KeyIO is pre-launch, building category trust from zero. The launch video isn't a nice-to-have — for an AI-native product with no track record yet, it is often the first and only proof point a hotelier sees before deciding whether to join the waitlist or scroll past.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-bottom:3rem;">
+      <div class="a" style="background:var(--deep);padding:2.5rem 2rem;"><span class="stat">81%</span><p style="font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;">Of B2B buyers decide on a vendor before ever talking to sales</p><p class="bc" style="font-size:.72rem;">The launch video is doing the selling before any human conversation happens.*</p><p style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--violet2);margin-top:.4rem;">*RevGeni B2B SaaS GTM Report, 2026</p></div>
+      <div class="a" style="background:var(--deep);padding:2.5rem 2rem;"><span class="stat">202%</span><p style="font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;">Higher conversion from AI-personalised launch content vs generic</p><p class="bc" style="font-size:.72rem;">Even mid-market B2B teams now use this approach as standard practice.*</p><p style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--violet2);margin-top:.4rem;">*RevGeni, 2026</p></div>
+      <div class="a" style="background:var(--deep);padding:2.5rem 2rem;"><span class="stat">3</span><p style="font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;">Assets that must say the exact same thing — website, deck, founder pitch</p><p class="bc" style="font-size:.72rem;">Inconsistent value proposition across these three quietly costs deals at the earliest stage.*</p><p style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--violet2);margin-top:.4rem;">*ARISE GTM Playbook, 2026</p></div>
+      <div class="a" style="background:var(--deep);padding:2.5rem 2rem;"><span class="stat">Now</span><p style="font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;">Launch videos are "increasingly essential" for AI startup PR in 2025–2026</p><p class="bc" style="font-size:.72rem;">Short, creative, attention-grabbing video is now table stakes for credibility, not a differentiator.*</p><p style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--violet2);margin-top:.4rem;">*OBA PR, AI Startup PR Guide, 2026</p></div>
+    </div>
+
+    <div class="a" style="background:rgba(124,92,255,.07);border:1px solid var(--line);padding:2.5rem 3rem;">
+      <p class="mono" style="margin-bottom:.75rem;">The honest read</p>
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;color:var(--white);font-weight:500;line-height:1.35;">"AI nervous system for hotels" is a bold, abstract promise. <span style="color:var(--violet2);">The launch video's only job is to make that abstraction feel inevitable</span> — not explain the technology, make hoteliers feel the relief of a property that finally runs itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 WHAT'S WORKING ══ -->
+<section data-slide="3">
+  <div style="max-width:1152px;margin:0 auto;">
+    <p class="mono a" style="margin-bottom:1.25rem;">02 — What's Working in AI-Native Creative Right Now</p>
+    <h2 class="dl a" style="margin-bottom:1.5rem;">The AI launch<br><span style="color:var(--violet2);">video playbook,<br>2026 edition.</span></h2>
+    <div class="gl a" style="margin-bottom:1.75rem;"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:3.5rem;">The AI-native product space has a maturing visual language. Here's what's actually converting right now — and how each principle maps to KeyIO specifically.</p>
+
+    <div class="g3" style="margin-bottom:3rem;">
+      <div class="card a" style="padding:2.25rem;">
+        <p class="mono" style="margin-bottom:.85rem;font-size:.52rem;">Trend 01</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.65rem;">Abstract motion over literal screens</p>
+        <p class="bc" style="font-size:.83rem;">The strongest AI launch films in 2026 don't open with a dashboard. They open with a feeling — flowing particles, neural-like motion, light moving with intent. KeyIO's existing brand visual (the violet wave) is already this language. <span style="color:rgba(255,255,255,.75);">For KeyIO:</span> the wave motion becomes the visual signature of the "nervous system" metaphor — never explained, always felt.</p>
+      </div>
+      <div class="card a" style="padding:2.25rem;border-color:rgba(124,92,255,.4);">
+        <p class="mono" style="margin-bottom:.85rem;font-size:.52rem;">Trend 02</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.65rem;">Founder-led narration, not voiceover talent</p>
+        <p style="font-family:'Inter',sans-serif;font-size:.83rem;line-height:1.95;color:var(--slate);">For early-stage B2B and AI products, the founder is the most credible voice available — more than a polished VO artist. <span style="color:rgba(255,255,255,.75);">For KeyIO:</span> Biki narrating the launch film himself, in his own words, signals authenticity that a generic voiceover can't. Buyers trust founders before they trust brands at this stage.*</p>
+      </div>
+      <div class="card a" style="padding:2.25rem;">
+        <p class="mono" style="margin-bottom:.85rem;font-size:.52rem;">Trend 03</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.65rem;">Hybrid AI + human craft, not AI-generated alone</p>
+        <p class="bc" style="font-size:.83rem;">AI video tools accelerate pre-production — storyboards, scratch VO, design exploration — but final-frame craft and creative direction stay human. Audiences are tuning out fully AI-generated "sameness" content.* <span style="color:rgba(255,255,255,.75);">For KeyIO:</span> generative tools speed up the visual exploration phase; Triloke's editors and directors shape the final emotional arc.</p>
+      </div>
+      <div class="card a" style="padding:2.25rem;">
+        <p class="mono" style="margin-bottom:.85rem;font-size:.52rem;">Trend 04</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.65rem;">Kinetic typography carries the message</p>
+        <p class="bc" style="font-size:.83rem;">Text-as-animation lets a complex value proposition land without needing characters or screens. The words themselves become the visual proof of intelligence in motion.* <span style="color:rgba(255,255,255,.75);">For KeyIO:</span> "revenue. operations. guest experience." as three words that physically converge into one system — the entire pitch, visualised in 8 seconds.</p>
+      </div>
+      <div class="card a" style="padding:2.25rem;">
+        <p class="mono" style="margin-bottom:.85rem;font-size:.52rem;">Trend 05</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.65rem;">Problem-first, never feature-first</p>
+        <p class="bc" style="font-size:.83rem;">The best SaaS launch films in 2026 open on the pain, not the product — a relatable struggle before any capability is shown.* <span style="color:rgba(255,255,255,.75);">For KeyIO:</span> open on the exhausted GM checking three different systems at 11pm — pricing, housekeeping, guest messages — before introducing the one system that already knew what to do.</p>
+      </div>
+      <div class="card a" style="padding:2.25rem;">
+        <p class="mono" style="margin-bottom:.85rem;font-size:.52rem;">Trend 06</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.65rem;">Short, then shorter — the 60/15/6 rule</p>
+        <p class="bc" style="font-size:.83rem;">A 60–90 second hero film for the website and full launch moment, a 15-second cutdown for LinkedIn and X, and a 6-second teaser for paid and Stories. One shoot, three assets, each engineered for where it'll be watched.</p>
+      </div>
+    </div>
+
+    <p style="font-family:'JetBrains Mono',monospace;font-size:.55rem;color:rgba(124,92,255,.45);">*Steve.ai Motion Graphics Trends 2026, Envato Motion Design Trends 2026, Hatch Studios Video & Animation Trends 2026, Cleverly B2B Cold Outreach 2026, Darvideo SaaS Demo Best Practices 2026</p>
+  </div>
+</section>
+
+<!-- ══ 04 OUR CREATIVE APPROACH ══ -->
+<section class="mid" data-slide="4">
+  <div style="max-width:1152px;margin:0 auto;">
+    <p class="mono a" style="margin-bottom:1.25rem;">03 — What We Have in Mind</p>
+    <h2 class="dl a" style="margin-bottom:1.5rem;">The film<br><span style="color:var(--violet2);">we'd make.</span></h2>
+    <div class="gl a" style="margin-bottom:1.75rem;"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:3.5rem;">A three-act structure built specifically around KeyIO's positioning — "your hotel already knows what to do, it just can't act on it." That line is the entire film, structured into three movements.</p>
+
+    <div style="border:1px solid var(--line);margin-bottom:3rem;" class="a">
+      <div class="step">
+        <div class="step-n"><span class="mono" style="font-size:.65rem;color:var(--violet2);">ACT I</span></div>
+        <div class="step-b">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:.5rem;">The hotel that already knows</p>
+          <p class="bc" style="font-size:.83rem;margin-bottom:.75rem;">Open on disconnected systems at night — a PMS dashboard, a pricing spreadsheet, a guest complaint thread, all glowing in different corners of an empty front desk. The data is all there. Nothing is talking to anything else. No narration yet — just the quiet chaos of fragmentation, scored to a slow, anxious pulse.</p>
+          <div style="display:flex;gap:.5rem;"><span class="chip chip-v">No dialogue</span><span class="chip chip-w">Fragmented systems visual</span><span class="chip chip-w">10–12 sec</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n"><span class="mono" style="font-size:.65rem;color:var(--violet2);">ACT II</span></div>
+        <div class="step-b">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:.5rem;">It just can't act on it</p>
+          <p class="bc" style="font-size:.83rem;margin-bottom:.75rem;">Biki's voice enters here — founder narration, direct and plain. The violet wave motion begins, threading between the disconnected systems like a nervous system finding its synapses. This is the "KeyIO can" moment: the wave connects pricing to operations to guest experience in one continuous, satisfying motion. The visual literalises the brand name — Key, IO, the system that finally talks to itself.</p>
+          <div style="display:flex;gap:.5rem;"><span class="chip chip-v">Founder VO begins</span><span class="chip chip-w">Wave motion centrepiece</span><span class="chip chip-w">25–30 sec</span></div>
+        </div>
+      </div>
+      <div class="step" style="border-bottom:none;">
+        <div class="step-n"><span class="mono" style="font-size:.65rem;color:var(--violet2);">ACT III</span></div>
+        <div class="step-b">
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:.5rem;">Revenue. Operations. Guest experience. Automatically.</p>
+          <p class="bc" style="font-size:.83rem;margin-bottom:.75rem;">Kinetic typography — the three words converge into one glowing point, then resolve into the KeyIO mark. Close on the waitlist CTA, with the "40+ countries" social proof line appearing as a quiet, confident closer. No hard sell — the system has already shown what it does.</p>
+          <div style="display:flex;gap:.5rem;"><span class="chip chip-v">Kinetic type</span><span class="chip chip-w">Brand mark reveal</span><span class="chip chip-w">15–20 sec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deliverables -->
+    <div class="a" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);">
+      <div style="background:var(--mid);padding:1.75rem;text-align:center;"><span class="stat" style="font-size:1.8rem;">60–75s</span><p class="bc" style="font-size:.7rem;margin-top:.2rem;">Hero launch film</p></div>
+      <div style="background:var(--mid);padding:1.75rem;text-align:center;"><span class="stat" style="font-size:1.8rem;">15s</span><p class="bc" style="font-size:.7rem;margin-top:.2rem;">LinkedIn / X cutdown</p></div>
+      <div style="background:var(--mid);padding:1.75rem;text-align:center;"><span class="stat" style="font-size:1.8rem;">6s</span><p class="bc" style="font-size:.7rem;margin-top:.2rem;">Stories / paid teaser</p></div>
+      <div style="background:rgba(124,92,255,.08);border:1px solid var(--line);padding:1.75rem;text-align:center;"><span class="stat" style="font-size:1.8rem;">1</span><p class="bc" style="font-size:.7rem;margin-top:.2rem;">Shoot. Three assets.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 05 CREDENTIALS ══ -->
+<section data-slide="5">
+  <div style="max-width:1152px;margin:0 auto;">
+    <p class="mono a" style="margin-bottom:1.25rem;">04 — Why Triloke</p>
+    <h2 class="dl a" style="margin-bottom:1.5rem;">Motion graphics<br>for brands that<br><span style="color:var(--violet2);">had to earn belief.</span></h2>
+    <div class="gl a" style="margin-bottom:1.75rem;"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:3.5rem;">40+ people, 25 years, full in-house production. Here's the work that maps most directly to what KeyIO needs — making complex, abstract technology feel inevitable on screen.</p>
+
+    <div style="border:1px solid var(--line);margin-bottom:3rem;" class="a">
+      <div class="cred-row" style="background:rgba(124,92,255,.03);">
+        <div class="cred-n"><span class="mono-s" style="font-size:.5rem;">01</span></div>
+        <div class="cred-b"><p style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--white);">Cisco</p><p class="mono-s" style="font-size:.48rem;margin-top:.3rem;">Enterprise Tech · AI & Networking</p></div>
+        <div class="cred-d"><p class="bc" style="font-size:.83rem;">Brand films for Modern Workplaces, Code with Cisco, and AI & Networking keynote content — making infrastructure-level technology feel urgent and human. The exact challenge KeyIO faces: an invisible system needs a visible feeling.</p></div>
+        <div class="cred-t"><span class="chip chip-v">Abstract tech → emotion</span><span class="chip chip-w">Keynote-grade</span></div>
+      </div>
+      <div class="cred-row">
+        <div class="cred-n"><span class="mono-s" style="font-size:.5rem;">02</span></div>
+        <div class="cred-b"><p style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--white);">Accenture</p><p class="mono-s" style="font-size:.48rem;margin-top:.3rem;">Tech Vision · Global Launch Content</p></div>
+        <div class="cred-d"><p class="bc" style="font-size:.83rem;">Tech Vision and Life Trends content for MWC Barcelona and CES — global AI and automation narratives produced at launch-grade speed and quality. Same brief register as a category-defining AI product launch.</p></div>
+        <div class="cred-t"><span class="chip chip-v">Global launch</span><span class="chip chip-w">AI narrative</span></div>
+      </div>
+      <div class="cred-row">
+        <div class="cred-n"><span class="mono-s" style="font-size:.5rem;">03</span></div>
+        <div class="cred-b"><p style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--white);">Tata Communications × F1</p><p class="mono-s" style="font-size:.48rem;margin-top:.3rem;">Brand Film · Technology + Emotion</p></div>
+        <div class="cred-d"><p class="bc" style="font-size:.83rem;">A brand film that made enterprise connectivity technology feel as fast and precise as Formula 1 itself — abstract systems made visually kinetic and emotionally resonant. The wave-motion brief for KeyIO follows the same creative logic.</p></div>
+        <div class="cred-t"><span class="chip chip-v">Kinetic visual language</span><span class="chip chip-w">Multi-market</span></div>
+      </div>
+      <div class="cred-row" style="border-bottom:none;">
+        <div class="cred-n"><span class="mono-s" style="font-size:.5rem;">04</span></div>
+        <div class="cred-b"><p style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--white);">Lohia Corp</p><p class="mono-s" style="font-size:.48rem;margin-top:.3rem;">EV / Mobility · Product Launch</p></div>
+        <div class="cred-d"><p class="bc" style="font-size:.83rem;">Brand film for an EV and mobility platform — a product launch built around forward motion as the central visual metaphor. Direct precedent for KeyIO's "nervous system" wave concept: movement as meaning.</p></div>
+        <div class="cred-t"><span class="chip chip-v">Product launch film</span><span class="chip chip-w">Motion as metaphor</span></div>
+      </div>
+    </div>
+
+    <div class="a" style="background:rgba(124,92,255,.06);border:1px solid var(--line);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <p class="bc" style="font-size:.85rem;">Full motion and brand film portfolio — 40+ films across tech, mobility, and enterprise.</p>
+      <a href="https://triloke.com/video-works/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(124,92,255,.4);color:var(--violet2);padding:.75rem 1.75rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:background .2s;" onmouseover="this.style.background='rgba(124,92,255,.08)'" onmouseout="this.style.background='transparent'">View video works →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 PRODUCTION & SWOT ══ -->
+<section class="light" data-slide="6">
+  <div style="max-width:1152px;margin:0 auto;">
+    <p style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#6d28d9;margin-bottom:1.25rem;" class="a">05 — Production Approach & Read on the Brief</p>
+    <h2 class="dl a" style="margin-bottom:1.5rem;color:var(--ink);">In-house.<br><span style="color:#6d28d9;">Fast. Honest<br>about the gaps.</span></h2>
+    <div style="height:2px;background:linear-gradient(90deg,#6d28d9,transparent);width:56px;display:inline-block;margin-bottom:1.75rem;" class="a"></div>
+
+    <div class="g2" style="margin-bottom:2.5rem;">
+      <div class="lcard a" style="padding:2.25rem;">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:#6d28d9;margin-bottom:1rem;">Production — fully in-house</p>
+        <div style="display:flex;flex-direction:column;gap:.85rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:.75rem;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);">Concept, script & storyboard</p><span class="chip chip-v">5 working days</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:.75rem;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);">Motion design & animation build</p><span class="chip chip-v">10–12 days</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:.75rem;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);">Founder VO recording & direction</p><span class="chip chip-v">Remote-friendly</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:.75rem;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);">Sound design & original score</p><span class="chip chip-v">In-house</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);">3 asset cuts delivered</p><span class="chip chip-v">~3 weeks total</span></div>
+        </div>
+      </div>
+      <div class="lcard a" style="padding:2.25rem;">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:#6d28d9;margin-bottom:1rem;">An honest read on the brief</p>
+        <div style="display:flex;flex-direction:column;gap:.85rem;">
+          <div style="border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:.85rem;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);font-weight:500;margin-bottom:.25rem;">Strength: a category-defining metaphor already exists</p><p class="bc" style="font-size:.78rem;">"AI nervous system" + the violet wave is a strong, ownable visual identity most pre-launch startups don't have yet.</p></div>
+          <div style="border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:.85rem;"><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);font-weight:500;margin-bottom:.25rem;">Risk: abstraction without proof can feel hollow</p><p class="bc" style="font-size:.78rem;">Zero hoteliers on the waitlist (as of the current site) means the film needs to build trust through craft and clarity, not claims.</p></div>
+          <div><p style="font-family:'Inter',sans-serif;font-size:.85rem;color:var(--ink);font-weight:500;margin-bottom:.25rem;">Opportunity: hospitality is a visually rich, underserved AI category</p><p class="bc" style="font-size:.78rem;">Most "AI for hotels" creative looks like generic SaaS. A genuinely cinematic launch film is a real differentiator in this specific category.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 07 CLOSE ══ -->
+<section class="full" data-slide="7" style="padding:0 4.5rem;background:var(--deep);">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 25% 60%,rgba(124,92,255,.07),transparent 55%);pointer-events:none;"></div>
+  <div style="position:absolute;right:0;top:0;width:2px;height:100%;background:linear-gradient(to bottom,transparent 15%,var(--violet2) 50%,transparent 85%);pointer-events:none;"></div>
+
+  <div style="max-width:1100px;position:relative;z-index:1;padding:140px 0 80px;">
+    <p class="mono a" style="margin-bottom:2rem;">Triloke × KeyIO</p>
+    <h2 class="dh a" style="margin-bottom:1.5rem;line-height:.92;">It just<br>can't act<br><span style="color:var(--violet2);">on it. Yet.</span></h2>
+    <div class="gl a" style="margin-bottom:2rem;"></div>
+    <p class="a" style="font-family:'Inter',sans-serif;font-size:1rem;line-height:1.9;color:var(--slate);max-width:500px;margin-bottom:4.5rem;">KeyIO has the positioning, the metaphor, and the ambition. Triloke has the craft to make the launch film feel as intelligent as the system it's introducing.</p>
+
+    <div style="border-top:1px solid var(--line);padding-top:3rem;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;" class="a">
+      <div style="display:flex;flex-wrap:wrap;gap:3.5rem;">
+        <div><p class="mono-s" style="margin-bottom:.5rem;font-size:.48rem;">Email</p><a href="mailto:akshay@triloke.com" style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:500;color:var(--white);text-decoration:none;cursor:none;transition:color .2s;" onmouseover="this.style.color='var(--violet2)'" onmouseout="this.style.color='var(--white)'">akshay@triloke.com</a></div>
+        <div><p class="mono-s" style="margin-bottom:.5rem;font-size:.48rem;">Phone</p><a href="tel:+918861228569" style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:500;color:var(--white);text-decoration:none;cursor:none;transition:color .2s;" onmouseover="this.style.color='var(--violet2)'" onmouseout="this.style.color='var(--white)'">+91 88612 28569</a></div>
+        <div><p class="mono-s" style="margin-bottom:.5rem;font-size:.48rem;">Video work</p><a href="https://triloke.com/video-works/" target="_blank" rel="noopener" style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:500;color:var(--white);text-decoration:none;cursor:none;transition:color .2s;" onmouseover="this.style.color='var(--violet2)'" onmouseout="this.style.color='var(--white)'">triloke.com/video-works</a></div>
+      </div>
+      <a href="https://www.triloke.com" target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:.75rem;background:var(--violet2);color:var(--ink);padding:1.1rem 2.5rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;cursor:none;transition:background .2s,transform .2s;flex-shrink:0;"
+         onmouseover="this.style.background='#b09bff';this.style.transform='translateY(-2px)'"
+         onmouseout="this.style.background='var(--violet2)';this.style.transform='none'">
+        Get started
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let rx=0,ry=0,mx=0,my=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('.card,.lcard,.chip,.cred-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='15px';cur.style.height='15px';curR.style.borderColor='rgba(124,92,255,.7)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';curR.style.borderColor='rgba(124,92,255,.4)';});
+});
+const nav=document.querySelector('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>40),{passive:true});
+const slides=document.querySelectorAll('section[data-slide]');
+const si=document.getElementById('si'),pb=document.getElementById('pb');
+slides.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',onEnter:()=>upd(i+1),onEnterBack:()=>upd(i+1)}));
+function upd(n){si.textContent=String(n).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');pb.style.width=(n/slides.length*100)+'%';}
+gsap.utils.toArray('.a').forEach(el=>gsap.fromTo(el,{opacity:0},{opacity:1,duration:.7,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+document.querySelectorAll('.card,.lcard').forEach(c=>{
+  c.addEventListener('click',()=>{
+    const was=c.classList.contains('sel');
+    c.parentElement.querySelectorAll('.card,.lcard').forEach(x=>x.classList.remove('sel'));
+    if(!was) c.classList.add('sel');
+  });
+});
+</script>
+</body>
+</html>

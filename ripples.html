@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Marketing Strategy — Maharaja Agrasen Hospital × Triloke</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0D12;
+  --bg-2:#0F1318;
+  --bg-3:#141920;
+  --bg-card:#161C24;
+  --bg-card-2:#1B2330;
+  --border:rgba(255,255,255,0.06);
+  --border-med:rgba(255,255,255,0.1);
+
+  --red:#C8332A;
+  --red-mid:#A8261F;
+  --red-dim:rgba(200,51,42,0.12);
+  --red-glow:rgba(200,51,42,0.25);
+
+  --gold:#D4943A;
+  --gold-light:#E8B86A;
+  --gold-dim:rgba(212,148,58,0.1);
+
+  --teal:#2A9A8A;
+  --teal-dim:rgba(42,154,138,0.12);
+  --teal-mid:#1E7A6C;
+
+  --white:#FFFFFF;
+  --text-primary:#F0EDE8;
+  --text-secondary:rgba(240,237,232,0.55);
+  --text-muted:rgba(240,237,232,0.3);
+
+  --green:#3DAA6E;
+  --amber:#C8892A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text-primary);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:rgba(10,13,18,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:52px}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{font-family:'Fraunces',serif;font-size:15px;font-weight:700;letter-spacing:-0.3px;color:var(--white)}
+.nav-logo span{color:var(--red)}
+.nav-sep{width:1px;height:18px;background:var(--border-med)}
+.nav-client{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:5px 10px;border-radius:3px;transition:all .2s;font-weight:500}
+.nav-links a:hover{color:var(--text-primary);background:rgba(255,255,255,0.04)}
+
+/* LAYOUT */
+.wrap{max-width:980px;margin:0 auto}
+.slide{position:relative;overflow:hidden;width:100%;max-width:980px;margin:0 auto 2px}
+
+/* COVER */
+.cover{background:var(--bg-2);padding:88px 80px 72px;min-height:620px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover-noise{position:absolute;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 80% at 70% 50%, black, transparent)}
+.cover-accent{position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle, rgba(200,51,42,0.08) 0%, transparent 70%)}
+.cover-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:32px;display:flex;align-items:center;gap:8px}
+.cover-tag::before{content:'';width:20px;height:1px;background:var(--red)}
+.cover-title{font-family:'Fraunces',serif;font-size:62px;font-weight:700;color:var(--white);line-height:1.05;margin-bottom:20px;max-width:560px;letter-spacing:-1.5px}
+.cover-title em{color:var(--red);font-style:italic}
+.cover-sub{font-size:14px;color:var(--text-secondary);max-width:480px;line-height:1.8;margin-bottom:0;font-weight:300}
+.cover-bottom{display:flex;align-items:flex-end;justify-content:space-between}
+.cover-meta{display:flex;gap:44px;border-top:1px solid var(--border);padding-top:28px}
+.cover-meta-item label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;font-weight:600}
+.cover-meta-item span{font-size:12px;color:var(--text-secondary)}
+.cover-num{font-family:'Fraunces',serif;font-size:80px;color:rgba(200,51,42,0.07);line-height:1;font-weight:700;letter-spacing:-3px}
+
+/* SECTION DIVIDER */
+.divider{background:var(--bg-3);padding:22px 80px;display:flex;align-items:center;gap:28px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.div-num{font-family:'Fraunces',serif;font-size:52px;font-weight:700;color:rgba(200,51,42,0.15);line-height:1;min-width:68px;letter-spacing:-2px}
+.div-info .eyebrow{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;font-weight:500}
+.div-info .title{font-family:'Fraunces',serif;font-size:26px;color:var(--white);font-weight:500;letter-spacing:-0.5px}
+
+/* CONTENT */
+.content{background:var(--bg-card);padding:56px 80px;position:relative}
+.content.alt{background:var(--bg-card-2)}
+.content.dark{background:var(--bg-2)}
+
+.sh{margin-bottom:40px}
+.sh .ey{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px}
+.sh h2{font-family:'Fraunces',serif;font-size:30px;color:var(--white);font-weight:500;line-height:1.25;letter-spacing:-0.5px}
+.sh .rule{width:28px;height:1px;background:var(--red);margin-top:14px;opacity:0.6}
+
+.pg{font-size:9px;letter-spacing:1.5px;color:var(--text-muted);position:absolute;bottom:18px;right:80px;font-family:'Geist Mono',monospace}
+
+/* CHALLENGE GRID */
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ch-card{background:var(--bg-2);border:1px solid var(--border);border-top:2px solid var(--teal-mid);padding:22px 22px;border-radius:4px}
+.ch-card h4{font-size:10px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px}
+.ch-card p{font-size:12.5px;color:var(--text-secondary);line-height:1.7}
+.ch-stat{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;color:var(--gold-light);background:var(--gold-dim);padding:3px 10px;border-radius:2px;font-family:'Geist Mono',monospace}
+
+/* ABOUT TRILOKE */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:36px}
+.about-left p{font-size:13px;color:var(--text-secondary);line-height:1.75;margin-bottom:14px}
+.pillars{display:flex;flex-direction:column;gap:10px}
+.pillar{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg-2);border:1px solid var(--border);border-radius:4px}
+.pillar-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0}
+.pillar-text{font-size:12px;color:var(--text-secondary)}
+.pillar-text strong{color:var(--text-primary);display:block;font-size:12.5px;font-weight:500}
+.bridge-dark{background:var(--bg-2);border:1px solid var(--border);border-left:3px solid var(--teal-mid);border-radius:0 4px 4px 0;padding:18px 22px;font-size:13px;color:var(--text-secondary);line-height:1.7}
+.bridge-dark strong{color:var(--white)}
+
+/* PORTFOLIO */
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.port-card{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.port-header{background:rgba(255,255,255,0.03);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.port-logo{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--gold-light);font-family:'Geist Mono',monospace}
+.port-type{font-size:9px;background:var(--teal-dim);color:var(--teal);padding:2px 8px;border-radius:2px;letter-spacing:.5px}
+.port-body{padding:16px 18px}
+.port-body p{font-size:12px;color:var(--text-secondary);line-height:1.65;margin-bottom:14px}
+.port-stats{display:flex;gap:16px}
+.port-stat .v{font-size:15px;font-weight:600;color:var(--teal);font-family:'Geist Mono',monospace}
+.port-stat .l{font-size:10px;color:var(--text-muted)}
+
+/* SCOPE */
+.scope-row{display:grid;grid-template-columns:190px 1fr 100px;gap:20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--border)}
+.scope-row:last-child{border-bottom:none}
+.sr-service{font-size:12.5px;font-weight:600;color:var(--white)}
+.sr-desc{font-size:12px;color:var(--text-secondary);line-height:1.65}
+.sr-tag{font-size:9px;font-weight:600;background:var(--teal-dim);color:var(--teal);padding:4px 10px;border-radius:2px;text-align:center;letter-spacing:.5px;width:fit-content;font-family:'Geist Mono',monospace}
+
+/* BIG METRICS */
+.big-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.bm-card{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:22px 16px;text-align:center}
+.bm-card.hl{background:var(--red-dim);border-color:var(--red-glow)}
+.bm-num{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--teal);line-height:1;margin-bottom:5px;letter-spacing:-1px}
+.bm-card.hl .bm-num{color:var(--red)}
+.bm-label{font-size:11px;color:var(--text-muted);line-height:1.55}
+.bm-delta{font-size:10px;color:var(--green);font-weight:500;margin-top:5px;font-family:'Geist Mono',monospace}
+
+/* BENCHMARKS */
+.bench-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.bench-card{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.bench-header{background:rgba(255,255,255,0.03);padding:12px 16px;border-bottom:1px solid var(--border)}
+.bench-header h5{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.bench-body{padding:14px 16px}
+.bench-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.bench-row:last-child{border-bottom:none}
+.bench-metric{font-size:11px;color:var(--text-muted)}
+.bench-val{font-size:12px;font-weight:600;color:var(--white);font-family:'Geist Mono',monospace}
+.bench-val.good{color:var(--green)}
+.bench-val.target{color:var(--teal)}
+
+/* CHANNEL GRID */
+.channel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ch-box{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.ch-header{padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.ch-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ch-icon svg{width:15px;height:15px;fill:none;stroke-width:1.8}
+.ch-title{font-size:12.5px;font-weight:600;color:var(--white)}
+.ch-sub{font-size:10px;color:var(--text-muted)}
+.ch-body{padding:14px 18px}
+.ch-body ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.ch-body ul li{font-size:11.5px;color:var(--text-secondary);padding-left:14px;position:relative}
+.ch-body ul li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:10px;top:2px}
+.ch-metrics{display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.ch-m{text-align:center;flex:1}
+.ch-m .v{font-size:13px;font-weight:600;color:var(--teal);font-family:'Geist Mono',monospace}
+.ch-m .l{font-size:9px;color:var(--text-muted)}
+
+/* JOURNEY */
+.journey{display:flex;align-items:stretch;gap:0;margin-bottom:28px}
+.jstep{flex:1;text-align:center;position:relative;padding:0 6px}
+.jstep::after{content:'▶';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--red);opacity:0.5;z-index:1}
+.jstep:last-child::after{display:none}
+.jstep-inner{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:18px 10px;height:100%}
+.jstep-num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.jstep-title{font-size:11.5px;font-weight:600;color:var(--white);margin-bottom:6px}
+.jstep-desc{font-size:10.5px;color:var(--text-muted);line-height:1.55}
+.jstep-action{font-size:9px;font-weight:600;color:var(--teal);background:var(--teal-dim);padding:3px 7px;border-radius:2px;display:inline-block;margin-top:8px;font-family:'Geist Mono',monospace}
+
+/* TIMELINE */
+.tl{display:flex;gap:0;position:relative;margin-bottom:32px}
+.tl::before{content:'';position:absolute;top:26px;left:8px;right:8px;height:1px;background:linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--teal) 100%);opacity:0.4}
+.phase{flex:1;padding-top:52px;padding-right:12px;position:relative}
+.phase-dot{position:absolute;top:18px;left:0;width:16px;height:16px;border-radius:50%;background:var(--red);z-index:1;box-shadow:0 0 12px rgba(200,51,42,0.4)}
+.phase-mo{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:5px}
+.phase-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:8px}
+.phase-items{list-style:none;display:flex;flex-direction:column;gap:3px}
+.phase-items li{font-size:10.5px;color:var(--text-muted);padding-left:10px;position:relative;line-height:1.55}
+.phase-items li::before{content:'·';position:absolute;left:2px;color:var(--teal)}
+
+/* COMPLIANCE */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.comp-item{display:flex;gap:14px;align-items:flex-start}
+.comp-icon{width:34px;height:34px;border-radius:50%;background:var(--teal-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.comp-icon svg{width:15px;height:15px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.comp-text h5{font-size:11.5px;font-weight:600;color:var(--white);margin-bottom:3px}
+.comp-text p{font-size:11.5px;color:var(--text-secondary);line-height:1.6}
+.comp-badges{display:flex;gap:7px;flex-wrap:wrap}
+.comp-badge{font-size:9px;font-weight:600;background:var(--teal-dim);color:var(--teal);padding:4px 11px;border-radius:2px;border:1px solid rgba(42,154,138,0.2);letter-spacing:.5px}
+
+/* REPORTING */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.report-block h4{font-size:9px;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--red);opacity-text:1}
+.report-block h4::after{display:none}
+.report-items{display:flex;flex-direction:column;gap:7px}
+.ri{display:flex;align-items:flex-start;gap:10px}
+.ri-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:6px}
+.ri-text{font-size:12px;color:var(--text-secondary)}
+
+/* CHART CONTAINERS */
+.chart-wrap{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:24px;margin-bottom:16px}
+.chart-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;font-weight:500}
+.chart-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+
+/* MILESTONE CARDS */
+.milestone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.ms-card{background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:18px 14px;text-align:center}
+.ms-card.hl{background:var(--red-dim);border-color:var(--red-glow)}
+.ms-mo{font-family:'Fraunces',serif;font-size:15px;color:var(--red);font-weight:600;margin-bottom:4px}
+.ms-label{font-size:10.5px;color:var(--text-muted);line-height:1.5}
+
+/* CTA */
+.cta-slide{background:var(--bg-2);padding:72px 80px;text-align:center;position:relative;overflow:hidden}
+.cta-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);background-size:60px 60px}
+.cta-glow{position:absolute;bottom:-200px;left:50%;transform:translateX(-50%);width:600px;height:400px;border-radius:50%;background:radial-gradient(circle, rgba(200,51,42,0.1) 0%, transparent 65%)}
+.cta-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:8px;justify-content:center}
+.cta-tag::before,.cta-tag::after{content:'';width:20px;height:1px;background:var(--red);opacity:0.5}
+.cta-title{font-family:'Fraunces',serif;font-size:46px;color:var(--white);font-weight:500;line-height:1.15;margin-bottom:16px;letter-spacing:-1px;position:relative}
+.cta-sub{font-size:14px;color:var(--text-secondary);margin-bottom:40px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.8;font-weight:300;position:relative}
+.cta-contacts{display:flex;gap:44px;justify-content:center;margin-bottom:36px;position:relative}
+.cta-contact label{display:block;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px;font-weight:600}
+.cta-contact span{font-size:12px;color:var(--text-secondary);font-family:'Geist Mono',monospace}
+.cta-btn{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px 36px;border-radius:3px;text-decoration:none;transition:background .2s;position:relative}
+.cta-btn:hover{background:var(--red-mid)}
+.cta-disclaimer{font-size:10px;color:var(--text-muted);margin-top:28px;line-height:1.6;max-width:560px;margin-left:auto;margin-right:auto;position:relative}
+
+/* SCORE BANNER */
+.score-banner{background:var(--bg-3);padding:20px 80px;display:flex;align-items:center;gap:36px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.score-num{font-family:'Fraunces',serif;font-size:40px;color:var(--red);font-weight:700;line-height:1;letter-spacing:-1px}
+.score-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.score-text{font-size:12.5px;color:var(--text-secondary)}
+.score-gaps{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.score-gap{font-size:10px;background:rgba(200,51,42,0.1);color:#E07070;padding:3px 9px;border-radius:2px;border:1px solid rgba(200,51,42,0.2)}
+.score-gap.ok{background:rgba(61,170,110,0.1);color:#6DC490;border-color:rgba(61,170,110,0.2)}
+
+/* TAG LABELS */
+.tag{display:inline-block;font-size:9px;letter-spacing:1px;padding:3px 9px;border-radius:2px;font-weight:500}
+.tag-red{background:var(--red-dim);color:var(--red);border:1px solid var(--red-glow)}
+.tag-teal{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(42,154,138,0.2)}
+.tag-gold{background:var(--gold-dim);color:var(--gold-light);border:1px solid rgba(212,148,58,0.2)}
+
+/* KPI CALLOUT */
+.kpi-callout{background:var(--teal-dim);border:1px solid rgba(42,154,138,0.2);border-radius:4px;padding:16px 20px;display:flex;align-items:flex-start;gap:14px;margin-top:20px}
+.kpi-callout-icon{color:var(--teal);font-size:16px;flex-shrink:0;margin-top:2px}
+.kpi-callout-text{font-size:12.5px;color:var(--text-secondary);line-height:1.65}
+.kpi-callout-text strong{color:var(--white);font-weight:600}
+
+@media print{.nav{display:none}.slide{page-break-inside:avoid;page-break-after:always}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">Tri<span>loke</span></div>
+    <div class="nav-sep"></div>
+    <div class="nav-client">Maharaja Agrasen Hospital</div>
+  </div>
+  <div class="nav-links">
+    <a href="#opportunity">Opportunity</a>
+    <a href="#about">About Us</a>
+    <a href="#scope">Scope</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#channels">Channels</a>
+    <a href="#plan">Roadmap</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="slide cover" id="top">
+  <div class="cover-noise"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-accent"></div>
+  <div>
+    <div class="cover-tag">Confidential Strategy Document · 2025</div>
+    <div class="cover-title">Building Patient Trust<br>at <em>Scale</em></div>
+    <div class="cover-sub">A full-funnel digital marketing strategy for Maharaja Agrasen Hospital — 150-bed multispeciality, Padmanabhanagar, Bengaluru.</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Prepared for</label>
+        <span>Maharaja Agrasen Hospital</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Prepared by</label>
+        <span>Triloke Brand & Marketing</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Date</label>
+        <span>April 2025</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Version</label>
+        <span>v1.0 — Confidential</span>
+      </div>
+    </div>
+    <div class="cover-num">01</div>
+  </div>
+</div>
+
+<!-- OPPORTUNITY -->
+<div class="slide divider" id="opportunity">
+  <div class="div-num">01</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">The Market Opportunity</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">Understanding the challenge</div>
+    <h2>Healthcare in Bengaluru is a trust game —<br>and digital is the primary arena.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="ch-grid">
+    <div class="ch-card">
+      <h4>Patient Acquisition Gap</h4>
+      <p>77% of patients search online before choosing a hospital. Without a strong local SEO and paid presence, high-intent patients are captured by larger chains in South Bengaluru before they ever find Maharaja Agrasen.</p>
+      <span class="ch-stat">77% research online before booking</span>
+    </div>
+    <div class="ch-card">
+      <h4>Social Credibility Deficit</h4>
+      <p>A 150-bed multispeciality has extraordinary stories — recoveries, specialists, community impact. These need to surface consistently across Instagram, Facebook, and YouTube to build lasting brand equity.</p>
+      <span class="ch-stat">92% trust peer reviews over ads</span>
+    </div>
+    <div class="ch-card">
+      <h4>Paid Campaign Complexity</h4>
+      <p>Google and Meta healthcare campaigns require specialised targeting — demographics, ailment-intent signals, and local catchment radius management — that generic agencies consistently mishandle or misfir on.</p>
+      <span class="ch-stat">Healthcare CPL 2–3× higher without expertise</span>
+    </div>
+    <div class="ch-card">
+      <h4>Reputation Management</h4>
+      <p>Your digital reputation is your front door. In a 10-km radius of Padmanabhanagar, competing hospitals already have 200+ Google reviews. Closing that gap is urgent and entirely addressable.</p>
+      <span class="ch-stat">1-star drop = ~9% fewer new patients</span>
+    </div>
+  </div>
+  <div class="pg">02 / 13</div>
+</div>
+
+<!-- ABOUT -->
+<div class="slide divider" id="about">
+  <div class="div-num">02</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">Why Triloke</div>
+  </div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">Our credential</div>
+    <h2>We've built brands in regulated,<br>high-stakes industries and delivered.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-left">
+      <p>Triloke is a B2B brand and marketing agency based in Bengaluru. We work across brand strategy, performance marketing, lead generation, and content — for clients who need precision, not noise.</p>
+      <p>Our team has operated in industries where a single compliance miss or a poorly-worded claim carries real consequences. We bring that rigour to everything we build — including healthcare.</p>
+      <div class="bridge-dark">
+        <strong>The compliance bridge to healthcare:</strong> Regulated tech and enterprise industries demand the same discipline healthcare does — fact-checked content, legal review processes, audience targeting with sensitivity, and zero tolerance for misleading claims. We don't need to learn this from scratch.
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Brand & Creative Strategy</strong>Positioning, visual identity, messaging architecture across digital touchpoints</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Performance Marketing</strong>Google Search, Meta, YouTube — campaigns built around measurable KPIs, not vanity metrics</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Lead Generation & CRO</strong>Funnel architecture from awareness to appointment — landing pages, WhatsApp flows, call tracking</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Content & Social</strong>Long-form, short-form, video, organic — all content reviewed against your clinical guidelines before publishing</div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">03 / 13</div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">Case snapshots</div>
+    <h2>Regulated-industry campaigns done right.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="port-grid">
+    <div class="port-card">
+      <div class="port-header">
+        <span class="port-logo">TECH — B2B SAAS</span>
+        <span class="port-type">Lead Gen</span>
+      </div>
+      <div class="port-body">
+        <p>Full-funnel LinkedIn + Google campaign for enterprise product launch across regulated sectors. Strict legal review at every content touchpoint.</p>
+        <div class="port-stats">
+          <div class="port-stat"><div class="v">2.8×</div><div class="l">Lead volume</div></div>
+          <div class="port-stat"><div class="v">38%</div><div class="l">Lower CPL</div></div>
+          <div class="port-stat"><div class="v">100%</div><div class="l">Compliance rate</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-header">
+        <span class="port-logo">HOSPITALITY</span>
+        <span class="port-type">Performance</span>
+      </div>
+      <div class="port-body">
+        <p>Full-funnel paid media and content strategy with channel-level funnel math and phased media planning for a hospitality brand in Vrindavan.</p>
+        <div class="port-stats">
+          <div class="port-stat"><div class="v">4×</div><div class="l">Organic growth</div></div>
+          <div class="port-stat"><div class="v">55%</div><div class="l">Engagement lift</div></div>
+          <div class="port-stat"><div class="v">3.6×</div><div class="l">ROAS M3</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-header">
+        <span class="port-logo">F&B — QSR</span>
+        <span class="port-type">Brand Strategy</span>
+      </div>
+      <div class="port-body">
+        <p>Brand and digital strategy for a nationally recognised QSR brand — full SWOT, gap analysis, campaign concepts, and a phased 6-month roadmap.</p>
+        <div class="port-stats">
+          <div class="port-stat"><div class="v">9-sec.</div><div class="l">Deck sections</div></div>
+          <div class="port-stat"><div class="v">3 cities</div><div class="l">Target markets</div></div>
+          <div class="port-stat"><div class="v">4 phases</div><div class="l">Campaign arc</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">04 / 13</div>
+</div>
+
+<!-- SCOPE -->
+<div class="slide divider" id="scope">
+  <div class="div-num">03</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">Scope of Work</div>
+  </div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">What we cover</div>
+    <h2>Every channel that fills your<br>appointment calendar.</h2>
+    <div class="rule"></div>
+  </div>
+  <div>
+    <div class="scope-row">
+      <div class="sr-service">SEO & Local Search</div>
+      <div class="sr-desc">Google Business Profile management, local keyword strategy targeting Padmanabhanagar and surrounding catchment, medical schema markup, review velocity programme, monthly technical audits, and backlink acquisition from Bengaluru health directories.</div>
+      <div><div class="sr-tag">FOUNDATIONAL</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Social Media Management</div>
+      <div class="sr-desc">25–30 posts/month across Instagram and Facebook — department spotlights, specialist Q&As, consent-led patient stories, health awareness day activations, festive campaigns, and community health event coverage.</div>
+      <div><div class="sr-tag">MONTHLY</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Paid Advertising</div>
+      <div class="sr-desc">Google Search campaigns targeting high-intent medical queries + Display remarketing. Meta campaigns for awareness and appointment leads. Weekly bid management, audience refinement, and creative A/B testing built in as standard.</div>
+      <div><div class="sr-tag">PERFORMANCE</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Patient Lead Generation</div>
+      <div class="sr-desc">Conversion-optimised landing pages per major speciality, click-to-call tracking, WhatsApp Business integration for appointment queries, CRM-ready lead handoffs, and call quality monitoring for lead validation.</div>
+      <div><div class="sr-tag">CORE KPI</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Brand & Reputation</div>
+      <div class="sr-desc">Visual identity guidelines for digital touchpoints, doctor profile content series, corporate communications calendar, 24/7 reputation monitoring, review response management, and a bi-annual brand health audit.</div>
+      <div><div class="sr-tag">ONGOING</div></div>
+    </div>
+  </div>
+  <div class="pg">05 / 13</div>
+</div>
+
+<!-- METRICS -->
+<div class="slide divider" id="metrics">
+  <div class="div-num">04</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">Targets & Benchmarks</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">What good looks like</div>
+    <h2>Realistic targets anchored in<br>Bengaluru healthcare benchmarks.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="big-metrics">
+    <div class="bm-card">
+      <div class="bm-num">₹260</div>
+      <div class="bm-label">Avg. industry cost per lead — healthcare, Bengaluru</div>
+      <div class="bm-delta">Target: ₹180–220</div>
+    </div>
+    <div class="bm-card hl">
+      <div class="bm-num">4.2%</div>
+      <div class="bm-label">Healthcare Google Ads avg. click-through rate</div>
+      <div class="bm-delta">Target: 5.0%+</div>
+    </div>
+    <div class="bm-card">
+      <div class="bm-num">6.8%</div>
+      <div class="bm-label">Healthcare landing page conversion benchmark</div>
+      <div class="bm-delta">Target: 8–10%</div>
+    </div>
+    <div class="bm-card">
+      <div class="bm-num">3.4×</div>
+      <div class="bm-label">Average ROAS for hospital paid campaigns</div>
+      <div class="bm-delta">Target: 4× by month 6</div>
+    </div>
+  </div>
+
+  <div class="chart-duo">
+    <div class="chart-wrap">
+      <div class="chart-title">Projected Monthly Lead Volume — 6 Month Ramp</div>
+      <canvas id="leadChart" height="160"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Cost Per Lead (CPL) Trajectory vs Industry Avg</div>
+      <canvas id="cplChart" height="160"></canvas>
+    </div>
+  </div>
+
+  <div class="bench-grid">
+    <div class="bench-card">
+      <div class="bench-header"><h5>SEO Benchmarks</h5></div>
+      <div class="bench-body">
+        <div class="bench-row"><span class="bench-metric">Local pack ranking</span><span class="bench-val target">Top 3 (M6)</span></div>
+        <div class="bench-row"><span class="bench-metric">Organic traffic growth (6mo)</span><span class="bench-val target">+80–120%</span></div>
+        <div class="bench-row"><span class="bench-metric">Google rating target</span><span class="bench-val target">4.4★+</span></div>
+        <div class="bench-row"><span class="bench-metric">Review velocity/month</span><span class="bench-val target">15–25</span></div>
+        <div class="bench-row"><span class="bench-metric">Page-1 keyword targets</span><span class="bench-val good">25–35</span></div>
+      </div>
+    </div>
+    <div class="bench-card">
+      <div class="bench-header"><h5>Paid Media Benchmarks</h5></div>
+      <div class="bench-body">
+        <div class="bench-row"><span class="bench-metric">Google Ads CTR</span><span class="bench-val target">5.0%+</span></div>
+        <div class="bench-row"><span class="bench-metric">Cost per appointment lead</span><span class="bench-val target">₹180–220</span></div>
+        <div class="bench-row"><span class="bench-metric">Meta ad frequency cap</span><span class="bench-val good">&lt;3.0</span></div>
+        <div class="bench-row"><span class="bench-metric">Landing page conv. rate</span><span class="bench-val target">8–10%</span></div>
+        <div class="bench-row"><span class="bench-metric">ROAS (month 6)</span><span class="bench-val target">4×</span></div>
+      </div>
+    </div>
+    <div class="bench-card">
+      <div class="bench-header"><h5>Social & Brand Benchmarks</h5></div>
+      <div class="bench-body">
+        <div class="bench-row"><span class="bench-metric">Avg. engagement rate (IG)</span><span class="bench-val target">3.5–5%</span></div>
+        <div class="bench-row"><span class="bench-metric">Monthly organic reach</span><span class="bench-val target">10,000+</span></div>
+        <div class="bench-row"><span class="bench-metric">Follower growth/month</span><span class="bench-val target">+5–8%</span></div>
+        <div class="bench-row"><span class="bench-metric">Appt. referrals (social)</span><span class="bench-val target">10–15%</span></div>
+        <div class="bench-row"><span class="bench-metric">Brand sentiment</span><span class="bench-val good">Positive 80%+</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">06 / 13</div>
+</div>
+
+<!-- PATIENT JOURNEY -->
+<div class="slide content dark" style="position:relative">
+  <div class="sh">
+    <div class="ey">Full funnel strategy</div>
+    <h2>The patient decision journey we'll<br>own at every touchpoint.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="journey">
+    <div class="jstep">
+      <div class="jstep-inner">
+        <div class="jstep-num">1</div>
+        <div class="jstep-title">Symptom Search</div>
+        <div class="jstep-desc">Patient searches "orthopaedic hospital near Padmanabhanagar" or similar high-intent query</div>
+        <div class="jstep-action">SEO + Google Ads</div>
+      </div>
+    </div>
+    <div class="jstep">
+      <div class="jstep-inner">
+        <div class="jstep-num">2</div>
+        <div class="jstep-title">Research & Compare</div>
+        <div class="jstep-desc">Checks Google reviews, visits website, scrolls Instagram for doctor profiles and social proof</div>
+        <div class="jstep-action">Reviews + Social</div>
+      </div>
+    </div>
+    <div class="jstep">
+      <div class="jstep-inner">
+        <div class="jstep-num">3</div>
+        <div class="jstep-title">Intent Signal</div>
+        <div class="jstep-desc">Visits speciality landing page, watches doctor intro video, reads patient testimonials</div>
+        <div class="jstep-action">Content + Retarget</div>
+      </div>
+    </div>
+    <div class="jstep">
+      <div class="jstep-inner">
+        <div class="jstep-num">4</div>
+        <div class="jstep-title">Converts</div>
+        <div class="jstep-desc">Clicks call button, fills appointment form, or messages on WhatsApp Business</div>
+        <div class="jstep-action">CRO + WhatsApp</div>
+      </div>
+    </div>
+    <div class="jstep">
+      <div class="jstep-inner">
+        <div class="jstep-num">5</div>
+        <div class="jstep-title">Advocates</div>
+        <div class="jstep-desc">Post-visit review request, social share, and referral programme activation</div>
+        <div class="jstep-action">Reviews + Referral</div>
+      </div>
+    </div>
+  </div>
+  <div class="kpi-callout">
+    <div class="kpi-callout-icon">↗</div>
+    <div class="kpi-callout-text"><strong>Primary KPI: Qualified Appointments Booked</strong> — Every channel metric we track rolls up to one number. We report this weekly, channel-attributed.</div>
+  </div>
+  <div class="pg">07 / 13</div>
+</div>
+
+<!-- CHANNELS -->
+<div class="slide divider" id="channels">
+  <div class="div-num">05</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">Channel Strategy Breakdown</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">Platform-level strategy</div>
+    <h2>How we activate each channel<br>for measurable patient growth.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="channel-grid">
+    <div class="ch-box">
+      <div class="ch-header">
+        <div class="ch-icon" style="background:rgba(66,133,244,0.1)"><svg viewBox="0 0 24 24" style="stroke:#4285F4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+        <div><div class="ch-title">Google Search & SEO</div><div class="ch-sub">Local intent capture</div></div>
+      </div>
+      <div class="ch-body">
+        <ul>
+          <li>Google Business Profile weekly optimisation and Q&A management</li>
+          <li>40+ local medical keywords — department-specific targeting</li>
+          <li>Search ads for high-value specialities (ortho, cardio, gynae)</li>
+          <li>Schema markup for doctors, departments, and FAQs</li>
+          <li>Monthly rank tracking + CTR optimisation</li>
+        </ul>
+        <div class="ch-metrics">
+          <div class="ch-m"><div class="v">Top 3</div><div class="l">Local pack target</div></div>
+          <div class="ch-m"><div class="v">₹200</div><div class="l">Target CPL</div></div>
+          <div class="ch-m"><div class="v">5.0%</div><div class="l">Target CTR</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ch-box">
+      <div class="ch-header">
+        <div class="ch-icon" style="background:rgba(233,30,99,0.1)"><svg viewBox="0 0 24 24" style="stroke:#E91E63"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div><div class="ch-title">Instagram & Facebook</div><div class="ch-sub">Brand & community building</div></div>
+      </div>
+      <div class="ch-body">
+        <ul>
+          <li>25–30 posts/month — Reels, carousels, stories, static</li>
+          <li>Doctor-of-the-week series building specialist authority</li>
+          <li>Health awareness day activations (World Heart Day, etc.)</li>
+          <li>Meta retargeting for website visitors and lookalike audiences</li>
+          <li>Community health event coverage with live content</li>
+        </ul>
+        <div class="ch-metrics">
+          <div class="ch-m"><div class="v">4–5%</div><div class="l">Eng. rate target</div></div>
+          <div class="ch-m"><div class="v">10K+</div><div class="l">Monthly reach</div></div>
+          <div class="ch-m"><div class="v">+6%</div><div class="l">Followers/mo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ch-box">
+      <div class="ch-header">
+        <div class="ch-icon" style="background:rgba(37,211,102,0.1)"><svg viewBox="0 0 24 24" style="stroke:#25D366"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div><div class="ch-title">WhatsApp Business</div><div class="ch-sub">Appointment conversion</div></div>
+      </div>
+      <div class="ch-body">
+        <ul>
+          <li>Verified WhatsApp Business account setup and management</li>
+          <li>Appointment booking flow with automated confirmations</li>
+          <li>Broadcast lists for health tips and hospital updates</li>
+          <li>Quick-reply templates for common enquiries (OPD timings etc.)</li>
+          <li>CRM integration for lead tracking and follow-up</li>
+        </ul>
+        <div class="ch-metrics">
+          <div class="ch-m"><div class="v">60%+</div><div class="l">Open rate</div></div>
+          <div class="ch-m"><div class="v">&lt;2hr</div><div class="l">Response SLA</div></div>
+          <div class="ch-m"><div class="v">25%</div><div class="l">Conv. rate</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ch-box">
+      <div class="ch-header">
+        <div class="ch-icon" style="background:rgba(255,109,0,0.1)"><svg viewBox="0 0 24 24" style="stroke:#FF6D00"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <div><div class="ch-title">YouTube & Video</div><div class="ch-sub">Authority & education</div></div>
+      </div>
+      <div class="ch-body">
+        <ul>
+          <li>Doctor explainer videos — "What is [condition]?" format</li>
+          <li>Procedure walkthroughs to reduce patient anxiety pre-visit</li>
+          <li>Patient journey and recovery testimonial videos (consent-led)</li>
+          <li>YouTube pre-roll ads targeting Bengaluru health audiences</li>
+          <li>Video repurposed across Instagram Reels and Facebook</li>
+        </ul>
+        <div class="ch-metrics">
+          <div class="ch-m"><div class="v">2/mo</div><div class="l">Long-form videos</div></div>
+          <div class="ch-m"><div class="v">6–8/mo</div><div class="l">Shorts/Reels</div></div>
+          <div class="ch-m"><div class="v">35%</div><div class="l">View-through rate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">08 / 13</div>
+</div>
+
+<!-- ROADMAP -->
+<div class="slide divider" id="plan">
+  <div class="div-num">06</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">90-Day Execution Roadmap</div>
+  </div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">Phased launch plan</div>
+    <h2>From onboarding to full-funnel<br>in three focused phases.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="tl">
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 1 — Foundation</div>
+      <div class="phase-title">Discovery, Audit & Setup</div>
+      <ul class="phase-items">
+        <li>Full digital audit & competitor analysis</li>
+        <li>Google Business Profile deep-optimisation</li>
+        <li>Brand voice & tone-of-voice document</li>
+        <li>Content strategy & 3-month calendar</li>
+        <li>Pixel, GTM & conversion tracking setup</li>
+        <li>WhatsApp Business account activation</li>
+        <li>CRM integration & lead workflow build</li>
+        <li>Speciality landing page wireframes</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 2 — Activation</div>
+      <div class="phase-title">Launch All Channels</div>
+      <ul class="phase-items">
+        <li>Social media live (25–30 posts/mo)</li>
+        <li>Google Search campaigns activated</li>
+        <li>Meta awareness & lead gen campaigns</li>
+        <li>Speciality landing pages published</li>
+        <li>Review velocity programme launched</li>
+        <li>First doctor profile video published</li>
+        <li>SEO content — 3–4 blog articles live</li>
+        <li>WhatsApp broadcast lists populated</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 3 — Optimise</div>
+      <div class="phase-title">Refine & Scale</div>
+      <ul class="phase-items">
+        <li>A/B test ad creatives based on data</li>
+        <li>Audience segment refinement (ROAS)</li>
+        <li>YouTube channel launch + first video</li>
+        <li>Retargeting campaigns activated</li>
+        <li>Full monthly reporting cadence live</li>
+        <li>QBR preparation & 6-month plan</li>
+        <li>WhatsApp broadcast optimisation</li>
+        <li>Review score — first visible improvement</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 4–6 — Scale</div>
+      <div class="phase-title">Growth & Expansion</div>
+      <ul class="phase-items">
+        <li>Scale winning ad sets & increase budget</li>
+        <li>Expand keyword portfolio (long-tail)</li>
+        <li>Department-specific campaign expansion</li>
+        <li>Video ad production (YouTube pre-roll)</li>
+        <li>Annual health camp digital promotion</li>
+        <li>6-month brand audit & strategy refresh</li>
+        <li>Referral programme digital activation</li>
+        <li>Top-3 local pack achieved</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestone-row">
+    <div class="ms-card">
+      <div class="ms-mo">Month 1</div>
+      <div class="ms-label">All tracking, profiles & content calendar fully live</div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-mo">Month 2</div>
+      <div class="ms-label">First paid leads delivered to appointment team</div>
+    </div>
+    <div class="ms-card hl">
+      <div class="ms-mo">Month 3</div>
+      <div class="ms-label">Measurable CPL and lead volume at target range</div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-mo">Month 6</div>
+      <div class="ms-label">Full funnel at benchmark+ performance across all channels</div>
+    </div>
+  </div>
+  <div class="pg">09 / 13</div>
+</div>
+
+<!-- COMPLIANCE -->
+<div class="slide divider" id="compliance">
+  <div class="div-num">07</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">Compliance & Responsible Healthcare Marketing</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">Non-negotiables</div>
+    <h2>Healthcare marketing done right is<br>our commitment — not a caveat.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="comp-grid">
+    <div class="comp-item">
+      <div class="comp-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="comp-text">
+        <h5>Medical content review pipeline</h5>
+        <p>Every health claim goes through your clinical or communications lead before publishing. We build the review workflow; your team controls the medical sign-off.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon"><svg viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+      <div class="comp-text">
+        <h5>Patient data & written consent</h5>
+        <p>Testimonials, case studies, and patient imagery only with documented written consent. Consent forms, retention policy, and audit trail provided as standard.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+      <div class="comp-text">
+        <h5>NMC advertising guidelines</h5>
+        <p>Full adherence to NMC (National Medical Commission) guidelines — no misleading efficacy claims, no prohibited comparative statements, no unverified credentials.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon"><svg viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="comp-text">
+        <h5>DPDP Act 2023 (India)</h5>
+        <p>All digital data collection — forms, pixels, CRM, WhatsApp — aligned to India's Digital Personal Data Protection Act. Cookie consent and privacy policy updated as required.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+      <div class="comp-text">
+        <h5>Ethical targeting — no sensitive data</h5>
+        <p>Zero targeting based on medical conditions or health history. Campaigns built on geography, demographics, and search intent only. Meta Special Ad Category protocols applied.</p>
+      </div>
+    </div>
+    <div class="comp-item">
+      <div class="comp-icon"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+      <div class="comp-text">
+        <h5>Monthly transparency reporting</h5>
+        <p>Full visibility into spend, performance, content decisions, and compliance status. Delivered by the 5th of every month with a walkthrough call.</p>
+      </div>
+    </div>
+  </div>
+  <div class="comp-badges">
+    <div class="comp-badge">NMC Guidelines Compliant</div>
+    <div class="comp-badge">DPDP Act 2023</div>
+    <div class="comp-badge">Meta Special Ad Category</div>
+    <div class="comp-badge">Written Patient Consent</div>
+    <div class="comp-badge">Monthly Compliance Audit</div>
+  </div>
+  <div class="pg">10 / 13</div>
+</div>
+
+<!-- REPORTING -->
+<div class="slide content dark" style="position:relative">
+  <div class="sh">
+    <div class="ey">Reporting framework</div>
+    <h2>You'll always know exactly what<br>each channel is producing.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="report-grid">
+    <div class="report-block">
+      <h4>Weekly Pulse Report</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Appointment leads generated (total + by channel)</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Paid ad spend vs. budget tracking</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Top-performing social posts</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Google review score movement</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">WhatsApp enquiry volume</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Urgent flags or anomalies</div></div>
+      </div>
+    </div>
+    <div class="report-block">
+      <h4>Monthly Strategy Report</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Full channel performance vs. benchmarks</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">ROAS, CPL, CTR, conversion rate trends</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">SEO rank movements + organic traffic</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Content performance audit</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Competitor activity snapshot</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Next month priorities & budget recommendation</div></div>
+      </div>
+    </div>
+    <div class="report-block">
+      <h4>KPIs Tracked Monthly</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Appointments booked via digital channels</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Cost per appointment lead (CPL)</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Google Maps ranking position</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Social media reach & engagement rate</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Paid ROAS (return on ad spend)</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Website organic traffic (channel breakdown)</div></div>
+      </div>
+    </div>
+    <div class="report-block">
+      <h4>Quarterly Business Review</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Full-funnel performance analysis</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Brand health audit (share of voice, sentiment)</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">6-month strategy revision</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Competitor benchmarking report</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Budget allocation recommendations</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">New channel or initiative proposals</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-wrap" style="margin-top:28px">
+    <div class="chart-title">Channel Contribution to Qualified Leads — Month 6 Target Projection</div>
+    <canvas id="channelChart" height="100"></canvas>
+  </div>
+  <div class="pg">11 / 13</div>
+</div>
+
+<!-- CTA LEAD-IN -->
+<div class="slide divider">
+  <div class="div-num">08</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="title">Next Steps</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="slide cta-slide" id="contact">
+  <div class="cta-grid"></div>
+  <div class="cta-glow"></div>
+  <div class="cta-tag">Ready to move forward?</div>
+  <div class="cta-title">Let's build Maharaja Agrasen<br>Hospital's digital presence.</div>
+  <div class="cta-sub">Share your brief, requirements, and a good time to connect. We'll respond within 24 hours with a scope discussion and a complimentary audit of your current digital presence.</div>
+  <div class="cta-contacts">
+    <div class="cta-contact">
+      <label>Agency</label>
+      <span>Triloke Brand & Marketing</span>
+    </div>
+    <div class="cta-contact">
+      <label>Email</label>
+      <span>hello@triloke.in</span>
+    </div>
+    <div class="cta-contact">
+      <label>Phone</label>
+      <span>+91 98XXXXXXXX</span>
+    </div>
+    <div class="cta-contact">
+      <label>Location</label>
+      <span>Bengaluru, Karnataka</span>
+    </div>
+  </div>
+  <a class="cta-btn" href="mailto:hello@triloke.in?subject=Digital Marketing — Maharaja Agrasen Hospital">Send Us Your Brief →</a>
+  <div class="cta-disclaimer">This document is strictly confidential and prepared exclusively for Maharaja Agrasen Hospital, Padmanabhanagar, Bengaluru. All benchmarks cited are based on healthcare industry averages for Tier-1 Indian cities. Actual results will vary based on ad spend, market conditions, and operational factors. Final scope and engagement terms subject to a detailed brief discussion.</div>
+  <div class="pg" style="color:rgba(255,255,255,0.15)">13 / 13</div>
+</div>
+
+<script>
+const C = Chart;
+const mono = "'Geist Mono', monospace";
+const sans = "'Sora', sans-serif";
+
+const defaults = {
+  plugins:{legend:{labels:{color:'rgba(240,237,232,0.45)',font:{family:mono,size:10}}},tooltip:{backgroundColor:'#1B2330',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,titleColor:'#F0EDE8',bodyColor:'rgba(240,237,232,0.6)',titleFont:{family:mono,size:10},bodyFont:{family:mono,size:10}}},
+  scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(240,237,232,0.35)',font:{family:mono,size:9}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(240,237,232,0.35)',font:{family:mono,size:9}}}}
+};
+
+// Lead Volume
+new C(document.getElementById('leadChart'), {
+  type:'bar',
+  data:{
+    labels:['M1','M2','M3','M4','M5','M6'],
+    datasets:[{
+      label:'Leads / month',
+      data:[12,28,45,62,78,95],
+      backgroundColor:'rgba(42,154,138,0.25)',
+      borderColor:'rgba(42,154,138,0.8)',
+      borderWidth:1,
+      borderRadius:2
+    }]
+  },
+  options:{...defaults, plugins:{...defaults.plugins,legend:{display:false}}}
+});
+
+// CPL
+new C(document.getElementById('cplChart'), {
+  type:'line',
+  data:{
+    labels:['M1','M2','M3','M4','M5','M6'],
+    datasets:[
+      {label:'Our CPL (₹)',data:[320,270,235,215,205,198],borderColor:'rgba(42,154,138,0.9)',backgroundColor:'rgba(42,154,138,0.06)',borderWidth:2,pointRadius:3,tension:0.3},
+      {label:'Industry Avg (₹)',data:[260,260,260,260,260,260],borderColor:'rgba(200,51,42,0.4)',borderDash:[4,4],borderWidth:1.5,pointRadius:0,tension:0}
+    ]
+  },
+  options:{...defaults}
+});
+
+// Channel pie
+new C(document.getElementById('channelChart'), {
+  type:'bar',
+  data:{
+    labels:['Google Search','Meta Ads','Organic SEO','WhatsApp','Direct / Referral'],
+    datasets:[{
+      label:'% of leads',
+      data:[38,28,18,10,6],
+      backgroundColor:['rgba(66,133,244,0.4)','rgba(233,30,99,0.35)','rgba(42,154,138,0.4)','rgba(37,211,102,0.35)','rgba(212,148,58,0.35)'],
+      borderColor:['rgba(66,133,244,0.7)','rgba(233,30,99,0.7)','rgba(42,154,138,0.7)','rgba(37,211,102,0.7)','rgba(212,148,58,0.7)'],
+      borderWidth:1,
+      borderRadius:2
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    ...defaults,
+    plugins:{...defaults.plugins,legend:{display:false}},
+    scales:{
+      x:{...defaults.scales.x,ticks:{...defaults.scales.x.ticks,callback:v=>v+'%'}},
+      y:{...defaults.scales.y}
+    }
+  }
+});
+</script>
+</body>
+</html>

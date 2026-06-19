@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Strategy Proposal — Ripples Water Technology × Triloke</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Ripples brand — pulled from their site palette */
+  --water-deep:#06111E;
+  --water-dark:#091929;
+  --water-mid:#0D2238;
+  --water-card:#0F2540;
+  --water-card-2:#142D4C;
+  --border:rgba(255,255,255,0.07);
+  --border-med:rgba(255,255,255,0.12);
+
+  --cyan:#4FC3DC;       /* primary accent — water surface */
+  --cyan-bright:#7DDBF0;
+  --cyan-dim:rgba(79,195,220,0.1);
+  --cyan-glow:rgba(79,195,220,0.22);
+
+  --gold:#C8A96E;       /* secondary — heritage / prestige */
+  --gold-light:#DFC898;
+  --gold-dim:rgba(200,169,110,0.1);
+
+  --slate:#8FAFC4;      /* body text */
+  --slate-dim:rgba(143,175,196,0.35);
+
+  --white:#FFFFFF;
+  --text-primary:#E8EFF5;
+  --text-secondary:#8FAFC4;
+  --text-muted:#4A6880;
+
+  --green:#3DBFA0;
+  --red:#D65A4A;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--water-deep);color:var(--text-primary);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* ── WATER BACKGROUND TEXTURE ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(79,195,220,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(79,195,220,0.03) 0%, transparent 55%);
+}
+.slide{position:relative;z-index:1;max-width:980px;margin:0 auto 2px;overflow:hidden}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:rgba(6,17,30,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:52px}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;letter-spacing:0.5px;color:var(--white)}
+.nav-logo span{color:var(--cyan)}
+.nav-x{font-size:11px;color:var(--text-muted);margin:0 4px}
+.nav-client{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted)}
+.nav-links a{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;padding:5px 9px;border-radius:3px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text-primary);background:rgba(255,255,255,0.04)}
+
+/* ── COVER ── */
+.cover{background:var(--water-dark);padding:92px 80px 76px;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover-ripple{position:absolute;right:-80px;top:-80px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(79,195,220,0.06);box-shadow:0 0 0 40px rgba(79,195,220,0.025),0 0 0 80px rgba(79,195,220,0.015),0 0 0 130px rgba(79,195,220,0.008);pointer-events:none}
+.cover-ripple-2{position:absolute;left:-120px;bottom:-120px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(79,195,220,0.04);box-shadow:0 0 0 40px rgba(79,195,220,0.018),0 0 0 90px rgba(79,195,220,0.009);pointer-events:none}
+.cover-wave{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 0%,var(--cyan) 30%,var(--cyan-bright) 60%,transparent 100%);opacity:.25}
+.cover-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:32px;display:flex;align-items:center;gap:10px}
+.cover-tag::before{content:'';width:22px;height:1px;background:var(--cyan);opacity:.6}
+.cover-since{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;font-weight:400;font-style:italic}
+.cover-title{font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:600;color:var(--white);line-height:1.04;margin-bottom:22px;max-width:600px;letter-spacing:-1px}
+.cover-title em{color:var(--cyan);font-style:italic}
+.cover-sub{font-size:14.5px;color:var(--text-secondary);max-width:480px;line-height:1.78;font-weight:300}
+.cover-bottom{display:flex;align-items:flex-end;justify-content:space-between}
+.cover-meta{display:flex;gap:44px;border-top:1px solid var(--border);padding-top:26px}
+.cover-meta-item label{display:block;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:5px;font-weight:500}
+.cover-meta-item span{font-size:12.5px;color:var(--text-secondary)}
+.cover-num{font-family:'Cormorant Garamond',serif;font-size:96px;color:rgba(79,195,220,0.05);line-height:1;font-weight:700;letter-spacing:-4px;user-select:none}
+
+/* ── DIVIDER ── */
+.divider{background:var(--water-mid);padding:20px 80px;display:flex;align-items:center;gap:28px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.div-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:rgba(79,195,220,0.12);line-height:1;min-width:68px;letter-spacing:-2px}
+.div-info .eyebrow{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;font-weight:500}
+.div-info .sec-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--white);font-weight:500;letter-spacing:-0.3px}
+
+/* ── CONTENT ── */
+.content{background:var(--water-card);padding:56px 80px;position:relative}
+.content.alt{background:var(--water-card-2)}
+.content.dark{background:var(--water-dark)}
+
+/* Section heading */
+.sh{margin-bottom:36px}
+.sh .ey{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:10px}
+.sh h2{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--white);font-weight:500;line-height:1.25;letter-spacing:-0.3px}
+.sh .rule{width:28px;height:1px;background:var(--cyan);margin-top:14px;opacity:.4}
+.pg{font-size:9px;letter-spacing:1.5px;color:var(--text-muted);position:absolute;bottom:18px;right:80px;font-family:'DM Mono',monospace}
+
+/* ── OPPORTUNITY / CHALLENGE CARDS ── */
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-card{
+  background:var(--water-dark);border:1px solid var(--border);
+  border-top:2px solid var(--cyan-dim);
+  padding:22px;border-radius:4px;cursor:default;
+  transition:border-color .28s,box-shadow .28s,background .28s;
+}
+.ch-card:hover{
+  border-color:var(--cyan);border-top-color:var(--cyan);
+  box-shadow:0 0 28px var(--cyan-glow),0 0 8px rgba(79,195,220,0.06);
+  background:#0a1e30;
+}
+.ch-card h4{font-size:10px;font-weight:600;color:var(--cyan-bright);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px}
+.ch-card p{font-size:13px;color:var(--text-secondary);line-height:1.73}
+.ch-stat{display:inline-block;margin-top:12px;font-size:11px;font-weight:500;color:var(--gold-light);background:var(--gold-dim);padding:3px 10px;border-radius:2px;font-family:'DM Mono',monospace;border:1px solid rgba(200,169,110,0.15)}
+
+/* ── ABOUT TRILOKE ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:32px}
+.about-left p{font-size:13px;color:var(--text-secondary);line-height:1.78;margin-bottom:14px}
+.pillars{display:flex;flex-direction:column;gap:8px}
+.pillar{
+  display:flex;align-items:flex-start;gap:14px;padding:14px 16px;
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;
+  transition:border-color .25s,box-shadow .25s;cursor:default;
+}
+.pillar:hover{border-color:rgba(79,195,220,0.35);box-shadow:0 0 18px var(--cyan-dim)}
+.pillar-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;margin-top:7px}
+.pillar-text{font-size:12.5px;color:var(--text-secondary);line-height:1.6}
+.pillar-text strong{color:var(--text-primary);display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.bridge{background:var(--water-dark);border:1px solid var(--border);border-left:2px solid var(--cyan);border-radius:0 4px 4px 0;padding:18px 22px;font-size:13px;color:var(--text-secondary);line-height:1.72}
+.bridge strong{color:var(--text-primary)}
+
+/* ── SCOPE TABLE ── */
+.scope-row{display:grid;grid-template-columns:190px 1fr 110px;gap:20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--border);transition:background .2s}
+.scope-row:last-child{border-bottom:none}
+.scope-row:hover{background:rgba(79,195,220,0.025);margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:3px}
+.sr-service{font-size:13px;font-weight:600;color:var(--white)}
+.sr-desc{font-size:12.5px;color:var(--text-secondary);line-height:1.7}
+.sr-tag{font-size:9px;font-weight:500;background:var(--cyan-dim);color:var(--cyan);padding:4px 10px;border-radius:2px;letter-spacing:.5px;font-family:'DM Mono',monospace;border:1px solid rgba(79,195,220,0.15)}
+
+/* ── STAT CARDS ── */
+.big-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.bm-card{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;padding:22px 14px;text-align:center;
+  transition:border-color .25s,box-shadow .25s;cursor:default;
+}
+.bm-card:hover{border-color:rgba(79,195,220,0.35);box-shadow:0 0 22px var(--cyan-dim)}
+.bm-card.hl{background:rgba(79,195,220,0.06);border-color:rgba(79,195,220,0.2)}
+.bm-card.hl:hover{border-color:var(--cyan);box-shadow:0 0 24px var(--cyan-glow)}
+.bm-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--cyan-bright);line-height:1;margin-bottom:7px;letter-spacing:-0.5px}
+.bm-card.hl .bm-num{color:var(--cyan)}
+.bm-label{font-size:11.5px;color:var(--text-secondary);line-height:1.55}
+.bm-delta{font-size:10px;color:var(--green);font-weight:500;margin-top:6px;font-family:'DM Mono',monospace}
+
+/* ── BENCHMARK CARDS ── */
+.bench-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.bench-card{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s;cursor:default;
+}
+.bench-card:hover{border-color:rgba(200,169,110,0.35);box-shadow:0 0 18px rgba(200,169,110,0.08)}
+.bench-header{background:rgba(255,255,255,0.025);padding:12px 15px;border-bottom:1px solid var(--border)}
+.bench-header h5{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.bench-body{padding:12px 15px}
+.bench-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.bench-row:last-child{border-bottom:none}
+.bench-metric{font-size:11.5px;color:var(--text-secondary)}
+.bench-val{font-size:12.5px;font-weight:500;color:var(--white);font-family:'DM Mono',monospace}
+.bench-val.good{color:var(--green)}
+.bench-val.target{color:var(--cyan-bright)}
+
+/* ── CONTENT CALENDAR MATRIX ── */
+.cal-grid{display:grid;grid-template-columns:140px repeat(4,1fr);gap:1px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.cal-head{background:var(--water-mid);padding:10px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:500}
+.cal-label{background:var(--water-dark);padding:12px 12px;font-size:12px;font-weight:600;color:var(--text-primary);display:flex;align-items:center}
+.cal-cell{background:var(--water-dark);padding:12px 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5;transition:background .2s}
+.cal-cell:hover{background:rgba(79,195,220,0.04)}
+.cal-cell.active{background:rgba(79,195,220,0.07);color:var(--text-primary)}
+.cal-badge{display:inline-block;background:var(--cyan-dim);color:var(--cyan-bright);padding:2px 7px;border-radius:2px;font-size:9px;font-family:'DM Mono',monospace;margin-bottom:3px}
+
+/* ── CHANNEL BOXES ── */
+.channel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-box{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;overflow:hidden;
+  transition:border-color .28s,box-shadow .28s;cursor:default;
+}
+.ch-box:hover{border-color:rgba(79,195,220,0.4);box-shadow:0 0 24px var(--cyan-glow)}
+.ch-header{padding:13px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.ch-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ch-icon svg{width:14px;height:14px;fill:none;stroke-width:1.8}
+.ch-title{font-size:13px;font-weight:600;color:var(--white)}
+.ch-sub{font-size:10px;color:var(--text-muted);margin-top:1px}
+.ch-body{padding:13px 16px}
+.ch-body ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.ch-body ul li{font-size:12.5px;color:var(--text-secondary);padding-left:14px;position:relative;line-height:1.6}
+.ch-body ul li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-size:10px;top:3px}
+.ch-metrics{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.ch-m{text-align:center;flex:1}
+.ch-m .v{font-size:13px;font-weight:500;color:var(--cyan-bright);font-family:'DM Mono',monospace}
+.ch-m .l{font-size:9.5px;color:var(--text-muted);margin-top:1px}
+
+/* ── TIMELINE ── */
+.tl{display:flex;gap:0;position:relative;margin-bottom:28px}
+.tl::before{content:'';position:absolute;top:22px;left:8px;right:8px;height:1px;background:linear-gradient(90deg,var(--cyan) 0%,var(--gold) 50%,var(--cyan-bright) 100%);opacity:.3}
+.phase{flex:1;padding-top:46px;padding-right:10px;position:relative}
+.phase-dot{position:absolute;top:14px;left:0;width:16px;height:16px;border-radius:50%;background:var(--cyan);z-index:1;box-shadow:0 0 12px var(--cyan-glow)}
+.phase-mo{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:5px}
+.phase-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:8px}
+.phase-items{list-style:none;display:flex;flex-direction:column;gap:4px}
+.phase-items li{font-size:11.5px;color:var(--text-secondary);padding-left:10px;position:relative;line-height:1.55}
+.phase-items li::before{content:'·';position:absolute;left:2px;color:var(--cyan)}
+
+/* ── MILESTONE CARDS ── */
+.milestone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.ms-card{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;padding:18px 14px;text-align:center;
+  transition:border-color .25s,box-shadow .25s;cursor:default;
+}
+.ms-card:hover{border-color:rgba(79,195,220,0.35);box-shadow:0 0 16px var(--cyan-dim)}
+.ms-card.hl{background:rgba(79,195,220,0.06);border-color:rgba(79,195,220,0.2)}
+.ms-card.hl:hover{border-color:var(--cyan);box-shadow:0 0 22px var(--cyan-glow)}
+.ms-mo{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--cyan);font-weight:600;margin-bottom:5px}
+.ms-label{font-size:11px;color:var(--text-secondary);line-height:1.55}
+
+/* ── KPI CALLOUT ── */
+.kpi-callout{background:rgba(79,195,220,0.06);border:1px solid rgba(79,195,220,0.18);border-radius:4px;padding:16px 20px;display:flex;align-items:flex-start;gap:14px;margin-top:18px}
+.kpi-callout-icon{color:var(--cyan-bright);font-size:16px;flex-shrink:0;margin-top:1px}
+.kpi-callout-text{font-size:13px;color:var(--text-secondary);line-height:1.68}
+.kpi-callout-text strong{color:var(--white);font-weight:600}
+
+/* ── CONTENT TYPE CARDS ── */
+.ctype-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ctype-card{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;padding:20px;
+  transition:border-color .28s,box-shadow .28s;cursor:default;
+}
+.ctype-card:hover{border-color:rgba(79,195,220,0.4);box-shadow:0 0 22px var(--cyan-glow)}
+.ctype-icon{font-size:22px;margin-bottom:12px}
+.ctype-title{font-size:13px;font-weight:600;color:var(--white);margin-bottom:7px}
+.ctype-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.ctype-list li{font-size:12px;color:var(--text-secondary);padding-left:12px;position:relative}
+.ctype-list li::before{content:'·';position:absolute;left:2px;color:var(--cyan)}
+.ctype-freq{display:inline-block;margin-top:10px;font-size:10px;background:var(--cyan-dim);color:var(--cyan);padding:2px 8px;border-radius:2px;font-family:'DM Mono',monospace;border:1px solid rgba(79,195,220,0.15)}
+
+/* ── CHART WRAP ── */
+.chart-wrap{background:var(--water-dark);border:1px solid var(--border);border-radius:4px;padding:22px;margin-bottom:14px}
+.chart-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.chart-duo{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:14px}
+
+/* ── REPORT BLOCKS ── */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.report-block{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;padding:18px;
+  transition:border-color .25s,box-shadow .25s;cursor:default;
+}
+.report-block:hover{border-color:rgba(79,195,220,0.3);box-shadow:0 0 16px var(--cyan-dim)}
+.report-block h4{font-size:9px;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cyan);opacity:1}
+.report-items{display:flex;flex-direction:column;gap:6px}
+.ri{display:flex;align-items:flex-start;gap:10px}
+.ri-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);flex-shrink:0;margin-top:7px}
+.ri-text{font-size:12.5px;color:var(--text-secondary);line-height:1.6}
+
+/* ── CTA ── */
+.cta-slide{background:var(--water-dark);padding:80px 80px;text-align:center;position:relative;overflow:hidden}
+.cta-ripple-bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;border:1px solid rgba(79,195,220,0.04);box-shadow:0 0 0 60px rgba(79,195,220,0.02),0 0 0 120px rgba(79,195,220,0.01);pointer-events:none}
+.cta-wave-top{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.2}
+.cta-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:10px;justify-content:center;position:relative}
+.cta-tag::before,.cta-tag::after{content:'';width:20px;height:1px;background:var(--cyan);opacity:.4}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--white);font-weight:500;line-height:1.12;margin-bottom:16px;letter-spacing:-0.8px;position:relative}
+.cta-sub{font-size:14px;color:var(--text-secondary);margin-bottom:40px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.8;font-weight:300;position:relative}
+.cta-contacts{display:flex;gap:44px;justify-content:center;margin-bottom:36px;position:relative;flex-wrap:wrap}
+.cta-contact label{display:block;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:5px;font-weight:500}
+.cta-contact span{font-size:12.5px;color:var(--text-secondary);font-family:'DM Mono',monospace}
+.cta-btn{display:inline-block;background:var(--cyan);color:var(--water-deep);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px 38px;border-radius:3px;text-decoration:none;transition:background .2s,box-shadow .2s;position:relative}
+.cta-btn:hover{background:var(--cyan-bright);box-shadow:0 0 30px var(--cyan-glow)}
+.cta-disclaimer{font-size:10.5px;color:var(--text-muted);margin-top:28px;line-height:1.65;max-width:560px;margin-left:auto;margin-right:auto;position:relative}
+
+/* ── PORTFOLIO CARDS ── */
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.port-card{background:var(--water-dark);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color .25s,box-shadow .25s;cursor:default}
+.port-card:hover{border-color:rgba(79,195,220,0.4);box-shadow:0 0 20px var(--cyan-dim)}
+.port-header{background:rgba(255,255,255,0.025);padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.port-logo{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--gold-light);font-family:'DM Mono',monospace}
+.port-type{font-size:9px;background:var(--cyan-dim);color:var(--cyan-bright);padding:2px 8px;border-radius:2px;letter-spacing:.5px}
+.port-body{padding:16px}
+.port-body p{font-size:12.5px;color:var(--text-secondary);line-height:1.65;margin-bottom:14px}
+.port-stats{display:flex;gap:14px}
+.port-stat .v{font-size:14px;font-weight:600;color:var(--cyan-bright);font-family:'DM Mono',monospace}
+.port-stat .l{font-size:10px;color:var(--text-muted);margin-top:1px}
+
+/* ── AUDIENCE SEGMENTS ── */
+.seg-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.seg-card{
+  background:var(--water-dark);border:1px solid var(--border);border-radius:4px;padding:20px;
+  transition:border-color .28s,box-shadow .28s;cursor:default;
+}
+.seg-card:hover{border-color:rgba(79,195,220,0.38);box-shadow:0 0 20px var(--cyan-glow)}
+.seg-type{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:8px}
+.seg-title{font-size:13.5px;font-weight:600;color:var(--white);margin-bottom:8px}
+.seg-desc{font-size:12px;color:var(--text-secondary);line-height:1.65;margin-bottom:12px}
+.seg-platform{font-size:10px;background:var(--gold-dim);color:var(--gold-light);padding:3px 9px;border-radius:2px;font-family:'DM Mono',monospace;border:1px solid rgba(200,169,110,0.15)}
+
+@media print{.nav{display:none}.slide{page-break-inside:avoid;page-break-after:always}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">Tri<span>loke</span></div>
+    <div class="nav-x">×</div>
+    <div class="nav-logo" style="color:var(--cyan)">Ripples</div>
+    <div style="width:1px;height:18px;background:var(--border-med);margin:0 4px"></div>
+    <div class="nav-client">Digital Strategy Proposal</div>
+  </div>
+  <div class="nav-links">
+    <a href="#opportunity">Opportunity</a>
+    <a href="#audience">Audience</a>
+    <a href="#scope">Scope</a>
+    <a href="#content">Content</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#plan">Roadmap</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="slide cover" id="top">
+  <div class="cover-ripple"></div>
+  <div class="cover-ripple-2"></div>
+  <div class="cover-wave"></div>
+  <div>
+    <div class="cover-tag">Confidential Strategy Proposal · 2025</div>
+    <div class="cover-since">Sculpting Water Since 1989</div>
+    <div class="cover-title">Bringing Ripples'<br>Legacy to the<br><em>Digital Surface</em></div>
+    <div class="cover-sub">A 3-month content strategy, brand management, and digital presence plan for Ripples Water Technology — prepared by Triloke Brand &amp; Marketing, Bengaluru.</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Prepared for</label>
+        <span>Ripples Water Technology</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Prepared by</label>
+        <span>Triloke Brand &amp; Marketing</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Date</label>
+        <span>May 2025</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Version</label>
+        <span>v1.0 — Confidential</span>
+      </div>
+    </div>
+    <div class="cover-num">01</div>
+  </div>
+</div>
+
+<!-- OPPORTUNITY -->
+<div class="slide divider" id="opportunity">
+  <div class="div-num">01</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Understanding Ripples &amp; the Opportunity</div>
+  </div>
+</div>
+
+<div class="slide content dark" style="position:relative">
+  <div class="sh">
+    <div class="ey">Where the gap is</div>
+    <h2>36 years of building landmark water features.<br>The digital presence hasn't kept pace with the craft.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="ch-grid">
+    <div class="ch-card">
+      <h4>Legacy Brand, Thin Digital Footprint</h4>
+      <p>Ripples has 2,000+ projects, 36+ years of experience, and clients from government bodies to luxury hospitality — but that story isn't being told consistently online. The visual richness of the work is underrepresented across all social platforms.</p>
+      <span class="ch-stat">2,000+ projects — largely invisible digitally</span>
+    </div>
+    <div class="ch-card">
+      <h4>A Niche B2B Segment With Visual Content Demand</h4>
+      <p>Architectural fountains, multimedia shows, and prefab water features are intensely visual. Decision-makers — architects, urban planners, hospitality developers — actively research suppliers on LinkedIn and Instagram before shortlisting. Ripples needs to be where they look.</p>
+      <span class="ch-stat">72% of B2B buyers research on social before inquiry</span>
+    </div>
+    <div class="ch-card">
+      <h4>In-House Manufacturing Is a Rare Differentiator</h4>
+      <p>Few competitors manufacture their own equipment. This is an extraordinary competitive moat that's rarely communicated in Ripples' current digital content. It needs to be a consistent brand pillar — not a footnote.</p>
+      <span class="ch-stat">One of very few globally to manufacture in-house</span>
+    </div>
+    <div class="ch-card">
+      <h4>International Presence Not Reflected Online</h4>
+      <p>Ripples has exhibited at Big 5 Dubai, ISOLA, and Garden &amp; Landscape Dubai. Thirty-plus project locations worldwide. This global credibility is gold for B2B trust-building, but it barely appears in current content calendars.</p>
+      <span class="ch-stat">30+ project locations worldwide</span>
+    </div>
+  </div>
+  <div class="pg">02 / 14</div>
+</div>
+
+<!-- AUDIENCE -->
+<div class="slide divider" id="audience">
+  <div class="div-num">02</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Audience Segments</div>
+  </div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">Who we're talking to</div>
+    <h2>Three distinct audiences. Each needs a different<br>content register, platform, and proof point.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="seg-grid">
+    <div class="seg-card">
+      <div class="seg-type">Primary</div>
+      <div class="seg-title">Government &amp; Municipal Bodies</div>
+      <div class="seg-desc">Urban development authorities, smart city project heads, municipal commissioners. They want track record, compliance credentials, and proven large-scale execution. Proof-of-delivery content matters most.</div>
+      <div class="seg-platform">LinkedIn · Email · PDF Collateral</div>
+    </div>
+    <div class="seg-card">
+      <div class="seg-type">Primary</div>
+      <div class="seg-title">Architects, Landscape Designers &amp; Developers</div>
+      <div class="seg-desc">Design professionals specifying water features for residential, commercial, or mixed-use developments. They want technical specs, aesthetic range, and design flexibility. Visual content on Instagram and Houzz is how they discover.</div>
+      <div class="seg-platform">Instagram · LinkedIn · Portfolio decks</div>
+    </div>
+    <div class="seg-card">
+      <div class="seg-type">Secondary</div>
+      <div class="seg-title">Luxury Hospitality &amp; Corporate Clients</div>
+      <div class="seg-desc">Hotels, resorts, corporate HQ developers, and theme parks. They prioritise brand experience and guest impact. Case study videos and before/after project documentation carry the most weight in this segment.</div>
+      <div class="seg-platform">Instagram · YouTube · LinkedIn</div>
+    </div>
+  </div>
+
+  <div class="kpi-callout">
+    <div class="kpi-callout-icon">◈</div>
+    <div class="kpi-callout-text"><strong>Content must do different jobs for each audience.</strong> Ripples' government testimonials (RSP, PCMC, Steel Authority of India) build institutional credibility. Fountain project visuals win architects. The same post rarely does both — the content calendar needs to serve each segment deliberately.</div>
+  </div>
+  <div class="pg">03 / 14</div>
+</div>
+
+<!-- WHY TRILOKE -->
+<div class="slide divider">
+  <div class="div-num">03</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Why Triloke</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">Our credentials</div>
+    <h2>We understand B2B brands with long sales cycles,<br>technical depth, and a visual story to tell.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-left">
+      <p>Triloke is a B2B brand and marketing agency based in Bengaluru. We work with brands where the product is complex, the audience is discerning, and the decision cycle is long — exactly the territory Ripples operates in.</p>
+      <p>Our strength is translating technical depth into content that builds genuine credibility, not just impressions. We don't make noise. We build presence.</p>
+      <div class="bridge">
+        <strong>Why this niche isn't a stretch for us:</strong> Infrastructure and engineering brands share a content challenge — the work is visually compelling but the audience is hard to reach with generic creative. We've navigated this in hospitality, enterprise tech, and sustainability sectors. Ripples fits naturally.
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Content Strategy &amp; Planning</strong>Monthly content calendars, storytelling frameworks, and brand voice guidelines built for B2B audiences with long consideration cycles</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Creative Direction for Visual Brands</strong>Fountain and water feature work is inherently cinematic — we build content systems that do justice to what Ripples actually creates</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Platform Management &amp; Posting</strong>Consistent, on-brand presence across LinkedIn and Instagram — managed end to end, with your team reviewing before anything goes live</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>Performance Tracking &amp; Optimisation</strong>Monthly reporting tied to reach, engagement, follower growth, and most importantly — inbound enquiry quality</div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">04 / 14</div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">Case snapshots</div>
+    <h2>Visual, technical, and B2B content —<br>delivered across industries.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="port-grid">
+    <div class="port-card">
+      <div class="port-header">
+        <span class="port-logo">HOSPITALITY</span>
+        <span class="port-type">Content + Performance</span>
+      </div>
+      <div class="port-body">
+        <p>Full content strategy and paid media for a hospitality brand — visual storytelling, phased content calendar, and performance dashboards.</p>
+        <div class="port-stats">
+          <div class="port-stat"><div class="v">48%</div><div class="l">Engagement lift</div></div>
+          <div class="port-stat"><div class="v">3.2×</div><div class="l">ROAS M4</div></div>
+          <div class="port-stat"><div class="v">60%</div><div class="l">Organic growth</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-header">
+        <span class="port-logo">B2B TECH</span>
+        <span class="port-type">Brand + Lead Gen</span>
+      </div>
+      <div class="port-body">
+        <p>LinkedIn-led brand and lead generation strategy for an enterprise SaaS company. Technical content made accessible to non-technical buyers.</p>
+        <div class="port-stats">
+          <div class="port-stat"><div class="v">2.4×</div><div class="l">Lead volume</div></div>
+          <div class="port-stat"><div class="v">34%</div><div class="l">CPL reduction</div></div>
+          <div class="port-stat"><div class="v">5mo</div><div class="l">To benchmark</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-header">
+        <span class="port-logo">F&amp;B — QSR</span>
+        <span class="port-type">Brand Strategy</span>
+      </div>
+      <div class="port-body">
+        <p>Full digital strategy and brand identity for a nationally recognised QSR — content system, channel plan, and 6-month campaign roadmap.</p>
+        <div class="port-stats">
+          <div class="port-stat"><div class="v">3 cities</div><div class="l">Launched</div></div>
+          <div class="port-stat"><div class="v">+42%</div><div class="l">Social reach</div></div>
+          <div class="port-stat"><div class="v">4 phases</div><div class="l">Executed</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">05 / 14</div>
+</div>
+
+<!-- SCOPE -->
+<div class="slide divider" id="scope">
+  <div class="div-num">04</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Scope of Work</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">What we cover</div>
+    <h2>A fully managed digital presence — from strategy<br>to post to performance report.</h2>
+    <div class="rule"></div>
+  </div>
+  <div>
+    <div class="scope-row">
+      <div class="sr-service">Content Strategy &amp; Planning</div>
+      <div class="sr-desc">A 3-month content strategy document covering narrative pillars, content categories, audience mapping, and a posting cadence tailored to Ripples' project pipeline and seasonal enquiry patterns. Includes a brand voice guide so every post sounds like Ripples, not a generic B2B brand.</div>
+      <div><div class="sr-tag">FOUNDATION</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Monthly Content Calendars</div>
+      <div class="sr-desc">A detailed month-by-month calendar with post themes, captions, visual briefs, and posting schedule — shared with your team for review by the 25th of each prior month. Built around Ripples' existing project portfolio, industry events, and seasonal triggers.</div>
+      <div><div class="sr-tag">MONTHLY</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Creative Content Creation</div>
+      <div class="sr-desc">12–16 posts/month across both video and stills — Reels, project showcases, carousels, and static posts. All video editing, motion graphics, and caption writing handled by Triloke. Ripples provides raw footage and project imagery; we handle everything from there.</div>
+      <div><div class="sr-tag">CREATIVE</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Posting &amp; Platform Management</div>
+      <div class="sr-desc">End-to-end management of LinkedIn (primary B2B) and Instagram (visual/design audience). Includes scheduling, community management, comment responses, and DM triage for inbound enquiries. Nothing posts without your approval.</div>
+      <div><div class="sr-tag">ONGOING</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Performance Tracking &amp; Optimisation</div>
+      <div class="sr-desc">Monthly performance report delivered by the 5th — reach, engagement rate, follower growth, top posts, and a content optimisation recommendation. Strategy reviewed and adjusted every 30 days based on what's working.</div>
+      <div><div class="sr-tag">REPORTING</div></div>
+    </div>
+    <div class="scope-row">
+      <div class="sr-service">Brand Management</div>
+      <div class="sr-desc">Visual identity consistency audit, profile optimisation on both platforms, bio and about-section revisions, and a simple brand toolkit for internal use — ensuring Ripples looks and sounds like itself everywhere, whether it's a LinkedIn post or a sales brochure.</div>
+      <div><div class="sr-tag">BRAND</div></div>
+    </div>
+  </div>
+  <div class="pg">06 / 14</div>
+</div>
+
+<!-- CONTENT STRATEGY -->
+<div class="slide divider" id="content">
+  <div class="div-num">05</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Content Strategy &amp; Narrative Pillars</div>
+  </div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">What we'll post and why</div>
+    <h2>Every piece of content maps to a business outcome —<br>credibility, discovery, or enquiry.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="ctype-grid">
+    <div class="ctype-card">
+      <div class="ctype-icon">🏛️</div>
+      <div class="ctype-title">Project Showcases</div>
+      <ul class="ctype-list">
+        <li>Before/after project transformations</li>
+        <li>Landmark installation walkthroughs</li>
+        <li>Government &amp; municipal project highlights</li>
+        <li>International exhibition project features</li>
+      </ul>
+      <div class="ctype-freq">4–5 / month</div>
+    </div>
+    <div class="ctype-card">
+      <div class="ctype-icon">⚙️</div>
+      <div class="ctype-title">Manufacturing &amp; Process</div>
+      <ul class="ctype-list">
+        <li>"How it's made" factory process content</li>
+        <li>Equipment manufacturing behind-the-scenes</li>
+        <li>Quality control and ISO compliance posts</li>
+        <li>Engineering team spotlights</li>
+      </ul>
+      <div class="ctype-freq">2–3 / month</div>
+    </div>
+    <div class="ctype-card">
+      <div class="ctype-icon">💬</div>
+      <div class="ctype-title">Client &amp; Testimonial Content</div>
+      <ul class="ctype-list">
+        <li>Named client testimonial posts (PCMC, RSP)</li>
+        <li>Footfall and revenue impact case studies</li>
+        <li>Project completion celebration posts</li>
+        <li>Client logo credibility walls</li>
+      </ul>
+      <div class="ctype-freq">2 / month</div>
+    </div>
+    <div class="ctype-card">
+      <div class="ctype-icon">🌍</div>
+      <div class="ctype-title">Thought Leadership</div>
+      <ul class="ctype-list">
+        <li>Water feature design trend pieces</li>
+        <li>"Why water features matter for smart cities"</li>
+        <li>Trade show and exhibition coverage</li>
+        <li>Sustainability and water artistry POVs</li>
+      </ul>
+      <div class="ctype-freq">2 / month</div>
+    </div>
+    <div class="ctype-card">
+      <div class="ctype-icon">🎬</div>
+      <div class="ctype-title">Video &amp; Reels</div>
+      <ul class="ctype-list">
+        <li>Fountain show time-lapses and night shots</li>
+        <li>Multimedia show highlight cuts</li>
+        <li>Installation process video shorts</li>
+        <li>Project reveal/handover moments</li>
+      </ul>
+      <div class="ctype-freq">2–3 / month</div>
+    </div>
+    <div class="ctype-card">
+      <div class="ctype-icon">📋</div>
+      <div class="ctype-title">Awareness &amp; Education</div>
+      <ul class="ctype-list">
+        <li>World Water Day, World Environment Day</li>
+        <li>"Types of water features explained" carousels</li>
+        <li>Prefab vs. custom — educational content</li>
+        <li>Company milestone and anniversary posts</li>
+      </ul>
+      <div class="ctype-freq">1–2 / month</div>
+    </div>
+  </div>
+
+  <!-- Content calendar sample -->
+  <div style="margin-top:28px">
+    <div class="sh">
+      <div class="ey">Sample Month</div>
+      <h2 style="font-size:22px">Month 1 Content Calendar — Sample Week View</h2>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-head">Content Type</div>
+      <div class="cal-head">Week 1</div>
+      <div class="cal-head">Week 2</div>
+      <div class="cal-head">Week 3</div>
+      <div class="cal-head">Week 4</div>
+
+      <div class="cal-label">LinkedIn</div>
+      <div class="cal-cell active"><div class="cal-badge">PROJECT</div><br>Landmark fountain showcase — city park installation (Rourkela RSP)</div>
+      <div class="cal-cell"><div class="cal-badge">PROCESS</div><br>Factory floor: how Ripples manufactures its own pump systems</div>
+      <div class="cal-cell active"><div class="cal-badge">THOUGHT</div><br>"Why smart cities are investing in multimedia water features" article</div>
+      <div class="cal-cell"><div class="cal-badge">TESTIMONIAL</div><br>PCMC Pune testimonial — footfall and community impact</div>
+
+      <div class="cal-label">Instagram</div>
+      <div class="cal-cell"><div class="cal-badge">REEL</div><br>Fountain show night shot — music + light + water (15–30 sec)</div>
+      <div class="cal-cell active"><div class="cal-badge">CAROUSEL</div><br>Before/after: from empty plaza to landmark water feature</div>
+      <div class="cal-cell"><div class="cal-badge">STATIC</div><br>Architectural fountain detail — colour + texture photography</div>
+      <div class="cal-cell active"><div class="cal-badge">REEL</div><br>Manufacturing BTS — nozzles and control systems in production</div>
+    </div>
+  </div>
+  <div class="pg">07–08 / 14</div>
+</div>
+
+<!-- METRICS -->
+<div class="slide divider" id="metrics">
+  <div class="div-num">06</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Performance Targets &amp; Benchmarks</div>
+  </div>
+</div>
+
+<div class="slide content alt" style="position:relative">
+  <div class="sh">
+    <div class="ey">What we'll measure</div>
+    <h2>Conservative, realistic targets for a B2B brand<br>in a specialised niche — nothing inflated.</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="big-metrics">
+    <div class="bm-card hl">
+      <div class="bm-num">3–5%</div>
+      <div class="bm-label">LinkedIn engagement rate target (B2B niche avg: 2%)</div>
+      <div class="bm-delta">From month 2 onward</div>
+    </div>
+    <div class="bm-card">
+      <div class="bm-num">2–4%</div>
+      <div class="bm-label">Instagram engagement rate target (B2B avg: 1–2%)</div>
+      <div class="bm-delta">Baseline improvement in M1</div>
+    </div>
+    <div class="bm-card">
+      <div class="bm-num">+8–12%</div>
+      <div class="bm-label">Monthly follower growth rate — both platforms</div>
+      <div class="bm-delta">Compounding from M2 onward</div>
+    </div>
+    <div class="bm-card">
+      <div class="bm-num">2–4</div>
+      <div class="bm-label">Qualified inbound enquiries attributable to social per month (M3+)</div>
+      <div class="bm-delta">Not inflated — this is niche B2B</div>
+    </div>
+  </div>
+
+  <div class="chart-duo">
+    <div class="chart-wrap">
+      <div class="chart-title">Projected Follower Growth — LinkedIn + Instagram Combined (3-Month Ramp)</div>
+      <canvas id="followerChart" height="155"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Engagement Rate by Platform vs. B2B Benchmark (%)</div>
+      <canvas id="engageChart" height="155"></canvas>
+    </div>
+  </div>
+
+  <div class="bench-grid">
+    <div class="bench-card">
+      <div class="bench-header"><h5>LinkedIn Targets</h5></div>
+      <div class="bench-body">
+        <div class="bench-row"><span class="bench-metric">Engagement rate</span><span class="bench-val target">3–5%</span></div>
+        <div class="bench-row"><span class="bench-metric">Follower growth / month</span><span class="bench-val target">+8–12%</span></div>
+        <div class="bench-row"><span class="bench-metric">Posts / month</span><span class="bench-val target">8–10</span></div>
+        <div class="bench-row"><span class="bench-metric">Organic reach / post</span><span class="bench-val target">500–1,500</span></div>
+        <div class="bench-row"><span class="bench-metric">Profile views growth</span><span class="bench-val good">+40–60% (M3)</span></div>
+      </div>
+    </div>
+    <div class="bench-card">
+      <div class="bench-header"><h5>Instagram Targets</h5></div>
+      <div class="bench-body">
+        <div class="bench-row"><span class="bench-metric">Engagement rate</span><span class="bench-val target">2–4%</span></div>
+        <div class="bench-row"><span class="bench-metric">Follower growth / month</span><span class="bench-val target">+8–12%</span></div>
+        <div class="bench-row"><span class="bench-metric">Posts / month</span><span class="bench-val target">6–8</span></div>
+        <div class="bench-row"><span class="bench-metric">Reel views / post</span><span class="bench-val target">800–2,500</span></div>
+        <div class="bench-row"><span class="bench-metric">Story reach / month</span><span class="bench-val good">1,500–3,000</span></div>
+      </div>
+    </div>
+    <div class="bench-card">
+      <div class="bench-header"><h5>Brand &amp; Business Targets</h5></div>
+      <div class="bench-body">
+        <div class="bench-row"><span class="bench-metric">Website referrals (social)</span><span class="bench-val target">+30–50% (M3)</span></div>
+        <div class="bench-row"><span class="bench-metric">Inbound enquiries / month</span><span class="bench-val target">2–4 (M3+)</span></div>
+        <div class="bench-row"><span class="bench-metric">Brand sentiment</span><span class="bench-val good">Positive 80%+</span></div>
+        <div class="bench-row"><span class="bench-metric">Response rate (DMs)</span><span class="bench-val target">100% in 24hr</span></div>
+        <div class="bench-row"><span class="bench-metric">Content approval cycle</span><span class="bench-val good">&lt;48 hrs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-callout">
+    <div class="kpi-callout-icon">△</div>
+    <div class="kpi-callout-text"><strong>On inbound enquiry targets:</strong> Ripples operates in a long-cycle B2B niche. A single well-placed project post reaching the right architect or government decision-maker can generate a ₹50–₹500 lakh project inquiry. Volume targets here are honest — quality over count.</div>
+  </div>
+  <div class="pg">09 / 14</div>
+</div>
+
+<!-- ROADMAP -->
+<div class="slide divider" id="plan">
+  <div class="div-num">07</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">3-Month Execution Plan</div>
+  </div>
+</div>
+
+<div class="slide content" style="position:relative">
+  <div class="sh">
+    <div class="ey">Phased rollout</div>
+    <h2>A grounded plan that builds brand presence<br>before chasing performance numbers.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="tl">
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 1 — Foundation</div>
+      <div class="phase-title">Discovery, Audit &amp; Strategy</div>
+      <ul class="phase-items">
+        <li>Brand audit — voice, visual identity, gaps</li>
+        <li>Profile optimisation (LinkedIn + Instagram)</li>
+        <li>Content strategy document finalised</li>
+        <li>Narrative pillars and brand voice guide</li>
+        <li>Content calendar for months 1–3 drafted</li>
+        <li>Project archive brief — collect existing imagery</li>
+        <li>Competitor content analysis (5 players)</li>
+        <li>First month of content live (12–16 posts)</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 2 — Activation</div>
+      <div class="phase-title">Full Content Engine Live</div>
+      <ul class="phase-items">
+        <li>Monthly calendar fully owned by Triloke</li>
+        <li>First Reel series launched (project showcases)</li>
+        <li>LinkedIn thought leadership series begins</li>
+        <li>Manufacturing BTS content introduced</li>
+        <li>Community management and DM responses live</li>
+        <li>First monthly performance report delivered</li>
+        <li>Strategy reviewed against M1 data</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <div class="phase-dot"></div>
+      <div class="phase-mo">Month 3 — Optimise</div>
+      <div class="phase-title">Refinement &amp; Scale</div>
+      <ul class="phase-items">
+        <li>Content mix adjusted from M1–M2 data</li>
+        <li>Best-performing formats amplified</li>
+        <li>Testimonial content series from named clients</li>
+        <li>Website referral tracking reviewed</li>
+        <li>Second monthly report + QBR presentation</li>
+        <li>Recommendations for M4–M6 strategy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestone-row">
+    <div class="ms-card">
+      <div class="ms-mo">Week 1–2</div>
+      <div class="ms-label">Audit complete, strategy document ready for review</div>
+    </div>
+    <div class="ms-card hl">
+      <div class="ms-mo">Month 1</div>
+      <div class="ms-label">Profiles live, content engine running, first posts published</div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-mo">Month 2</div>
+      <div class="ms-label">Engagement rate improving, first performance report in hand</div>
+    </div>
+    <div class="ms-card hl">
+      <div class="ms-mo">Month 3</div>
+      <div class="ms-label">Follower growth on track, inbound enquiry attribution visible</div>
+    </div>
+  </div>
+  <div class="pg">10 / 14</div>
+</div>
+
+<!-- REPORTING -->
+<div class="slide content dark" style="position:relative">
+  <div class="sh">
+    <div class="ey">How we report</div>
+    <h2>Full visibility, every month — no black boxes,<br>no vanity metrics without context.</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="report-grid">
+    <div class="report-block">
+      <h4>Monthly Performance Report</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Reach and impressions by platform</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Engagement rate vs. prior month and benchmark</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Top 3 performing posts with analysis</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Follower growth — net new, by platform</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Inbound DMs and enquiry volume</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Content mix performance by category</div></div>
+      </div>
+    </div>
+    <div class="report-block">
+      <h4>Strategy Review (Monthly)</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">What worked and what didn't — candidly</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Adjustments to content mix for next month</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">New content opportunities from Ripples' project pipeline</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Competitor activity snapshot</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Recommended calendar adjustments</div></div>
+      </div>
+    </div>
+    <div class="report-block">
+      <h4>KPIs Tracked Monthly</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Engagement rate — LinkedIn and Instagram separately</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Follower growth (net new + % growth)</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Organic reach per post — by content type</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Website traffic referrals from social channels</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Inbound enquiries attributed to social</div></div>
+      </div>
+    </div>
+    <div class="report-block">
+      <h4>End-of-Quarter Business Review</h4>
+      <div class="report-items">
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">3-month performance vs. targets</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Brand health snapshot — tone, perception, visibility</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Content library audit — what's been built</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">Recommendations for phase 2 (M4–M6)</div></div>
+        <div class="ri"><div class="ri-dot"></div><div class="ri-text">New channels or formats to consider</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Channel contribution chart -->
+  <div class="chart-wrap">
+    <div class="chart-title">Expected Content Category Contribution to Engagement — Month 3 Target</div>
+    <canvas id="contentChart" height="90"></canvas>
+  </div>
+  <div class="pg">11–12 / 14</div>
+</div>
+
+<!-- NEXT STEPS DIVIDER -->
+<div class="slide divider">
+  <div class="div-num">08</div>
+  <div class="div-info">
+    <div class="eyebrow">Section</div>
+    <div class="sec-title">Next Steps</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="slide cta-slide" id="contact">
+  <div class="cta-ripple-bg"></div>
+  <div class="cta-wave-top"></div>
+  <div class="cta-tag">Let's make waves together</div>
+  <div class="cta-title">Ready to bring Ripples'<br>work to the surface?</div>
+  <div class="cta-sub">Share your project pipeline, preferred start date, and any questions. We'll come back within 24 hours with a scope call and a quick audit of your current social presence — no charge.</div>
+  <div class="cta-contacts">
+    <div class="cta-contact">
+      <label>Agency</label>
+      <span>Triloke Brand &amp; Marketing</span>
+    </div>
+    <div class="cta-contact">
+      <label>Email</label>
+      <span>connect@triloke.com</span>
+    </div>
+    <div class="cta-contact">
+      <label>Phone</label>
+      <span>+91 88612 28569</span>
+    </div>
+    <div class="cta-contact">
+      <label>Website</label>
+      <span>www.triloke.com</span>
+    </div>
+  </div>
+  <a class="cta-btn" href="https://www.triloke.com" target="_blank" rel="noopener">Get Started with Us →</a>
+  <div class="cta-disclaimer">This document is strictly confidential and prepared exclusively for Ripples Water Technology / Ripples Engineering Pvt. Ltd. All benchmarks cited are based on B2B niche industry averages for LinkedIn and Instagram as of 2024–25. Actual results vary based on content asset availability, project pipeline activity, and platform algorithm conditions. Final scope subject to a detailed brief discussion.</div>
+  <div class="pg" style="color:rgba(79,195,220,0.1)">14 / 14</div>
+</div>
+
+<script>
+const mono = "'DM Mono', monospace";
+const cyan = 'rgba(79,195,220,0.85)';
+const cyanFill = 'rgba(79,195,220,0.1)';
+const cyanBright = 'rgba(125,219,240,0.8)';
+const gold = 'rgba(200,169,110,0.75)';
+const green = 'rgba(61,191,160,0.8)';
+const muted = 'rgba(143,175,196,0.4)';
+
+const baseOpts = {
+  responsive:true,
+  plugins:{
+    legend:{labels:{color:'rgba(143,175,196,0.65)',font:{family:mono,size:10},boxWidth:12,padding:14}},
+    tooltip:{backgroundColor:'#0D2238',borderColor:'rgba(79,195,220,0.12)',borderWidth:1,titleColor:'#E8EFF5',bodyColor:'rgba(143,175,196,0.85)',titleFont:{family:mono,size:10},bodyFont:{family:mono,size:10},padding:10}
+  },
+  scales:{
+    x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(143,175,196,0.55)',font:{family:mono,size:9}}},
+    y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(143,175,196,0.55)',font:{family:mono,size:9}}}
+  }
+};
+
+// ── Follower Growth ──
+// Realistic ramp: starting from a low base (niche B2B brand),
+// modest M1 as organic content establishes baseline,
+// compounding from M2 as algorithm rewards consistent posting
+new Chart(document.getElementById('followerChart'),{
+  type:'line',
+  data:{
+    labels:['Baseline','M1 End','M2 End','M3 End'],
+    datasets:[
+      {label:'LinkedIn followers',data:[100,125,158,195],borderColor:cyan,backgroundColor:cyanFill,borderWidth:2,pointRadius:4,pointBackgroundColor:cyan,tension:0.35,fill:true},
+      {label:'Instagram followers',data:[200,240,295,370],borderColor:gold,backgroundColor:'rgba(200,169,110,0.07)',borderWidth:2,pointRadius:4,pointBackgroundColor:gold,tension:0.35,fill:true}
+    ]
+  },
+  options:{
+    ...baseOpts,
+    scales:{
+      ...baseOpts.scales,
+      y:{...baseOpts.scales.y,beginAtZero:false,ticks:{...baseOpts.scales.y.ticks,callback:v=>v+' followers'}}
+    }
+  }
+});
+
+// ── Engagement Rate vs Benchmark ──
+// B2B LinkedIn benchmark: ~2%. Architecture/design Instagram: ~1.5–2%.
+// Ripples' visual content should outperform generic B2B — but not wildly.
+new Chart(document.getElementById('engageChart'),{
+  type:'bar',
+  data:{
+    labels:['LinkedIn\nM1','LinkedIn\nM2','LinkedIn\nM3','Instagram\nM1','Instagram\nM2','Instagram\nM3'],
+    datasets:[
+      {label:'Our target',data:[2.2,3.1,4.2,1.8,2.5,3.4],backgroundColor:[cyanFill,cyanFill,cyanFill,'rgba(200,169,110,0.12)','rgba(200,169,110,0.12)','rgba(200,169,110,0.12)'],borderColor:[cyan,cyan,cyanBright,gold,gold,'rgba(200,169,110,0.9)'],borderWidth:1,borderRadius:3},
+      {label:'B2B benchmark',data:[2,2,2,1.8,1.8,1.8],backgroundColor:'transparent',borderColor:'rgba(255,255,255,0.12)',borderWidth:1,borderDash:[4,3],type:'line',pointRadius:0}
+    ]
+  },
+  options:{
+    ...baseOpts,
+    plugins:{...baseOpts.plugins,legend:{...baseOpts.plugins.legend}},
+    scales:{
+      ...baseOpts.scales,
+      y:{...baseOpts.scales.y,min:0,max:5,ticks:{...baseOpts.scales.y.ticks,callback:v=>v+'%'}}
+    }
+  }
+});
+
+// ── Content Category Engagement Split ──
+// Project showcases and video should drive highest engagement for Ripples —
+// visual product, aspirational, shareable. Thought leadership and testimonials
+// build slower but drive the inquiry quality.
+new Chart(document.getElementById('contentChart'),{
+  type:'bar',
+  data:{
+    labels:['Project Showcases','Video / Reels','Testimonials','Thought Leadership','Manufacturing BTS','Awareness'],
+    datasets:[{
+      label:'% of total engagement',
+      data:[34,26,16,12,8,4],
+      backgroundColor:['rgba(79,195,220,0.45)','rgba(79,195,220,0.35)','rgba(200,169,110,0.4)','rgba(200,169,110,0.3)','rgba(61,191,160,0.35)','rgba(61,191,160,0.25)'],
+      borderColor:['rgba(79,195,220,0.8)','rgba(79,195,220,0.7)','rgba(200,169,110,0.8)','rgba(200,169,110,0.7)','rgba(61,191,160,0.8)','rgba(61,191,160,0.6)'],
+      borderWidth:1,
+      borderRadius:3
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    ...baseOpts,
+    plugins:{...baseOpts.plugins,legend:{display:false}},
+    scales:{
+      x:{...baseOpts.scales.x,max:40,ticks:{...baseOpts.scales.x.ticks,callback:v=>v+'%'}},
+      y:{...baseOpts.scales.y}
+    }
+  }
+});
+</script>
+</body>
+</html>

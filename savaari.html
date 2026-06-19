@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Advisors | Social Media Strategy 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── BRAND TOKENS (swap when brand kit received) ── */
+:root {
+  --navy:    #0B1628;
+  --navy2:   #122040;
+  --gold:    #B8985A;
+  --gold2:   #D4B06A;
+  --cream:   #F5F0E8;
+  --offwhite:#FAFAF7;
+  --slate:   #8A9BB0;
+  --ink:     #1A2535;
+  --mist:    #E8E2D9;
+  --red:     #C0392B;
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--offwhite); color:var(--ink); font-family:'DM Sans',sans-serif; cursor:none; overflow-x:hidden; }
+
+/* CURSOR */
+#cur  { position:fixed; width:9px; height:9px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .15s, height .15s, background .2s; }
+#curR { position:fixed; width:34px; height:34px; border:1px solid rgba(184,152,90,.45); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .1s ease; }
+
+/* PROGRESS */
+#pb { position:fixed; top:0; left:0; height:2px; background:var(--gold); z-index:60; width:0; transition:width .35s ease; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; width:100%; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:1.6rem 4.5rem; pointer-events:none; transition:background .35s ease, border-color .35s ease; }
+nav.sc { background:rgba(11,22,40,.92); backdrop-filter:blur(14px); border-bottom:1px solid rgba(184,152,90,.18); }
+.ni { font-family:'DM Sans',sans-serif; font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(245,240,232,.35); }
+
+/* SECTIONS */
+section { padding:140px 4.5rem 130px; position:relative; }
+section.full { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:0; padding-bottom:0; }
+section.dark { background:var(--navy); color:var(--cream); }
+section.dark .bc { color:rgba(245,240,232,.55); }
+section.mid { background:var(--navy2); color:var(--cream); }
+section.mid .bc { color:rgba(245,240,232,.55); }
+section.light { background:var(--cream); }
+section.off { background:var(--offwhite); }
+
+/* TYPOGRAPHY */
+.dh  { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,10vw,9.5rem); line-height:.9; letter-spacing:-.01em; font-weight:300; }
+.dl  { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,6.5rem); line-height:.92; font-weight:300; letter-spacing:-.01em; }
+.dm  { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,4rem); line-height:1; font-weight:400; letter-spacing:-.01em; }
+.ds  { font-family:'Cormorant Garamond',serif; font-size:clamp(1.25rem,2.5vw,2rem); line-height:1.2; font-weight:400; }
+.lbl { font-family:'DM Sans',sans-serif; font-size:.58rem; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
+.lbl-d { font-family:'DM Sans',sans-serif; font-size:.58rem; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--gold2); }
+.bc  { font-family:'DM Sans',sans-serif; font-size:.92rem; line-height:2; color:var(--slate); }
+.bc-d { font-family:'DM Sans',sans-serif; font-size:.92rem; line-height:2; color:rgba(245,240,232,.55); }
+.stat { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,5vw,4.5rem); font-weight:300; color:var(--gold); line-height:1.05; display:block; padding-bottom:.35rem; }
+
+/* GOLD LINE */
+.gl { height:1px; background:linear-gradient(90deg,var(--gold),transparent); width:80px; display:inline-block; }
+.gl-full { height:1px; background:rgba(184,152,90,.2); }
+
+/* GRIDS */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; }
+@media(max-width:900px){ .g2,.g3,.g4{ grid-template-columns:1fr; } }
+
+/* CARDS */
+.card { background:white; border:1px solid rgba(26,37,53,.06); transition:transform .25s, box-shadow .25s, border-color .25s, background .25s; cursor:none; }
+.card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(26,37,53,.08); border-color:rgba(184,152,90,.3); }
+.card.selected { border-color:var(--gold) !important; box-shadow:0 0 0 1px var(--gold), 0 12px 40px rgba(184,152,90,.18) !important; background:#fffdf8 !important; transform:translateY(-3px); }
+.card.selected::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gold); }
+.card { position:relative; }
+
+.dcard { background:rgba(255,255,255,.03); border:1px solid rgba(184,152,90,.15); transition:transform .25s, box-shadow .25s, border-color .25s, background .25s; cursor:none; position:relative; }
+.dcard:hover { transform:translateY(-3px); box-shadow:0 10px 36px rgba(0,0,0,.25); border-color:rgba(184,152,90,.4); }
+.dcard.selected { border-color:var(--gold) !important; box-shadow:0 0 0 1px var(--gold), 0 12px 40px rgba(184,152,90,.25) !important; background:rgba(184,152,90,.08) !important; transform:translateY(-3px); }
+.dcard.selected::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gold); }
+
+/* CHIP */
+.chip { display:inline-block; padding:4px 12px; font-family:'DM Sans',sans-serif; font-size:.58rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; cursor:none; transition:box-shadow .2s, transform .15s, filter .2s; }
+.chip:hover { transform:translateY(-1px); filter:brightness(1.12); }
+.chip-gold  { background:rgba(184,152,90,.12); color:#8a6f30; border:1px solid rgba(184,152,90,.25); }
+.chip-green { background:rgba(39,174,96,.1); color:#1a7a42; border:1px solid rgba(39,174,96,.2); }
+.chip-red   { background:rgba(192,57,43,.08); color:#922b21; border:1px solid rgba(192,57,43,.15); }
+.chip-gray  { background:rgba(138,155,176,.1); color:#4a5568; border:1px solid rgba(138,155,176,.2); }
+.chip-navy  { background:rgba(11,22,40,.06); color:var(--navy); border:1px solid rgba(11,22,40,.12); }
+.chip:hover { box-shadow:0 0 0 1.5px currentColor, 0 4px 16px rgba(0,0,0,.12); filter:brightness(1.1); }
+.chip.chip-gold:hover  { background:rgba(184,152,90,.25) !important; box-shadow:0 0 0 1.5px rgba(184,152,90,.7), 0 4px 18px rgba(184,152,90,.2) !important; }
+.chip.chip-green:hover { background:rgba(39,174,96,.2) !important;  box-shadow:0 0 0 1.5px rgba(39,174,96,.5), 0 4px 18px rgba(39,174,96,.15) !important; }
+.chip.chip-gray:hover  { background:rgba(138,155,176,.22) !important; box-shadow:0 0 0 1.5px rgba(138,155,176,.5), 0 4px 18px rgba(138,155,176,.12) !important; }
+.chip.chip-navy:hover  { background:rgba(11,22,40,.14) !important; box-shadow:0 0 0 1.5px rgba(11,22,40,.35), 0 4px 18px rgba(11,22,40,.08) !important; }
+.chip.chip-red:hover   { background:rgba(192,57,43,.18) !important; box-shadow:0 0 0 1.5px rgba(192,57,43,.45), 0 4px 18px rgba(192,57,43,.12) !important; }
+
+/* TICKER */
+@keyframes tick { from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+.tw { overflow:hidden; background:var(--gold); padding:.55rem 0; }
+.ti { display:flex; animation:tick 30s linear infinite; white-space:nowrap; }
+.ti span { font-family:'DM Sans',sans-serif; font-size:.62rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; padding:0 2.5rem; color:rgba(11,22,40,.6); }
+
+/* TABLE */
+.dt th { font-family:'DM Sans',sans-serif; font-size:.58rem; font-weight:600; text-transform:uppercase; letter-spacing:.15em; color:var(--slate); padding:1.1rem 1.5rem; border-bottom:1px solid rgba(26,37,53,.06); text-align:left; }
+.dt td { font-family:'DM Sans',sans-serif; font-size:.84rem; padding:1.1rem 1.5rem; border-bottom:1px solid rgba(26,37,53,.03); vertical-align:top; line-height:1.7; }
+.dt tr:hover td { background:rgba(184,152,90,.03); }
+.dt-d th { font-family:'DM Sans',sans-serif; font-size:.58rem; font-weight:600; text-transform:uppercase; letter-spacing:.15em; color:rgba(245,240,232,.3); padding:.85rem 1.25rem; border-bottom:1px solid rgba(184,152,90,.12); text-align:left; }
+.dt-d td { font-family:'DM Sans',sans-serif; font-size:.82rem; padding:.85rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:top; color:rgba(245,240,232,.7); }
+.dt-d tr:hover td { background:rgba(184,152,90,.05); }
+
+/* BOB */
+@keyframes bob { 0%,100%{transform:translateY(0);opacity:.5;} 50%{transform:translateY(6px);opacity:1;} }
+.bob { animation:bob 2s ease-in-out infinite; }
+
+/* ANIM */
+.a { will-change:opacity; }
+
+/* SPACING UTILITIES */
+.mb-4  { margin-bottom:1rem; }
+.mb-5  { margin-bottom:1.25rem; }
+.mb-6  { margin-bottom:1.5rem; }
+.mb-7  { margin-bottom:1.75rem; }
+.mb-8  { margin-bottom:2rem; }
+.mb-10 { margin-bottom:2.5rem; }
+.mb-12 { margin-bottom:3rem; }
+.mb-14 { margin-bottom:3.5rem; }
+.mb-16 { margin-bottom:4rem; }
+.mb-20 { margin-bottom:5rem; }
+.p-6  { padding:1.5rem; }
+.p-7  { padding:1.75rem; }
+.p-8  { padding:2rem; }
+
+/* CARD PADDING */
+.card-body { padding:2rem 2.25rem; }
+
+
+/* NO BULLETS */
+ul.clean { list-style:none; padding:0; margin:0; }
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="curR"></div>
+<div id="pb"></div>
+<nav><span></span><span class="ni" id="si">01 / 11</span></nav>
+
+<!-- ══════════════════════════════
+     01 HERO
+══════════════════════════════ -->
+<section class="dark full" data-slide="1" style="padding:0 3.5rem;">
+  <!-- BG texture -->
+  <div style="position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><rect width=%221%22 height=%221%22 x=%220%22 y=%220%22 fill=%22%23B8985A%22/></svg>');background-size:60px 60px;"></div>
+  <!-- Diagonal accent -->
+  <div style="position:absolute;top:0;right:0;width:35%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(184,152,90,.04) 100%);pointer-events:none;"></div>
+  <!-- Gold vertical line -->
+  <div style="position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent);pointer-events:none;"></div>
+
+  <div style="max-width:1100px;position:relative;z-index:1;padding-top:120px;padding-bottom:160px">
+    <p class="lbl-d a mb-8">Social Media & Content Strategy · Prepared by Triloke · June 2026</p>
+    <h1 class="dh a" style="color:var(--cream);margin-bottom:1.5rem">Where<br>Space Meets<br><em style="color:var(--gold);font-style:italic">Authority.</em></h1>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="a" style="font-family:'DM Sans',sans-serif;font-size:1.05rem;line-height:1.8;color:rgba(245,240,232,.55);max-width:520px">A full-scope LinkedIn and Instagram strategy for Space Advisors — built to position India's premier retail real estate firm as the definitive voice in commercial leasing, transaction intelligence, and market insight.</p>
+  </div>
+
+  <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid rgba(184,152,90,.15);display:flex;align-items:stretch">
+    <div style="padding:1.75rem 4.5rem;display:flex;align-items:center;gap:4rem;flex:1">
+      <div><p style="font-family:'DM Sans',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:.2rem">Client</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">Space Advisors</p></div>
+      <div><p style="font-family:'DM Sans',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:.2rem">Contact</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">Pankaj Garg</p></div>
+      <div><p style="font-family:'DM Sans',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:.2rem">Primary Channel</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">LinkedIn + Instagram</p></div>
+      <div><p style="font-family:'DM Sans',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-bottom:.2rem">Sections</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">11</p></div>
+    </div>
+    <div style="padding:0 3rem;display:flex;align-items:center;gap:.75rem;border-left:1px solid rgba(184,152,90,.15)">
+      <p style="font-family:'DM Sans',sans-serif;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.3)">Scroll</p>
+      <span class="bob" style="color:var(--gold);font-size:1rem">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="tw">
+  <div class="ti">
+    <span>Retail Real Estate</span><span>·</span><span>Commercial Leasing</span><span>·</span><span>Market Insights</span><span>·</span><span>Transaction Stories</span><span>·</span><span>Thought Leadership</span><span>·</span><span>Personal Branding</span><span>·</span><span>LinkedIn First</span><span>·</span><span>Mall Leasing</span><span>·</span><span>High Street</span><span>·</span><span>Pankaj Garg</span><span>·</span>
+    <span>Retail Real Estate</span><span>·</span><span>Commercial Leasing</span><span>·</span><span>Market Insights</span><span>·</span><span>Transaction Stories</span><span>·</span><span>Thought Leadership</span><span>·</span><span>Personal Branding</span><span>·</span><span>LinkedIn First</span><span>·</span><span>Mall Leasing</span><span>·</span><span>High Street</span><span>·</span><span>Pankaj Garg</span><span>·</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     02 OPPORTUNITY
+══════════════════════════════ -->
+<section data-slide="2">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl a" style="margin-bottom:1.25rem">01 — The Market Moment</p>
+    <h2 class="dl a" style="color:var(--ink);margin-bottom:1.75rem">India's retail real estate<br><span style="color:var(--gold)">is having its decade.</span></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">Consumption is accelerating, brands are going offline, and commercial space is the most underserved category on social media. Space Advisors sits at the centre of it — and needs a digital presence that matches.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--mist);margin-bottom:3rem">
+      <div class="a" style="background:var(--offwhite);padding:3rem 2.5rem"><p class="stat" style="margin-bottom:1.25rem">$35B</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;color:var(--ink)">India Retail Real Estate Market</p><p class="bc" style="font-size:.75rem">Expected by 2028, driven by organised retail expansion and D2C brands going offline.*</p><p style="font-size:.58rem;color:var(--gold);margin-top:.4rem">*Colliers India, 2025</p></div>
+      <div class="a" style="background:var(--offwhite);padding:3rem 2.5rem"><p class="stat" style="margin-bottom:1.25rem">6L sqft</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;color:var(--ink)">D2C Brands Leased in H1 2025</p><p class="bc" style="font-size:.75rem">One-fifth of all new retail leasing. Digital-first brands are now physical-first too.*</p><p style="font-size:.58rem;color:var(--gold);margin-top:.4rem">*CBRE, 2025</p></div>
+      <div class="a" style="background:var(--offwhite);padding:3rem 2.5rem"><p class="stat" style="margin-bottom:1.25rem">40%</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;color:var(--ink)">Grade A Retail Vacancy Rate Drop</p><p class="bc" style="font-size:.75rem">Premium mall and high-street vacancy at decade lows. Supply is constrained; demand is not.*</p><p style="font-size:.58rem;color:var(--gold);margin-top:.4rem">*JLL India, 2025</p></div>
+      <div class="a" style="background:var(--offwhite);padding:3rem 2.5rem"><p class="stat" style="margin-bottom:1.25rem">3×</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;margin-bottom:.4rem;color:var(--ink)">LinkedIn Reach for CRE Thought Leaders</p><p class="bc" style="font-size:.75rem">Commercial real estate professionals with consistent content see 3× more inbound vs. those without.*</p><p style="font-size:.58rem;color:var(--gold);margin-top:.4rem">*LinkedIn Business, 2025</p></div>
+    </div>
+
+    <div class="a" style="background:var(--navy);padding:2rem 2.5rem;border-left:3px solid var(--gold)">
+      <p class="lbl-d" style="margin-bottom:.75rem">The Gap</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--cream);font-weight:300;line-height:1.3">Real estate brokers are everywhere on LinkedIn. <span style="color:var(--gold)">Retail real estate advisors who understand the brand side — the tenant mix, the footfall thesis, the deal story — are almost nowhere.</span> That is Space Advisors' content white space.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     03 POSITIONING
+══════════════════════════════ -->
+<section class="dark" data-slide="3">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl-d a" style="margin-bottom:1.25rem">02 — Positioning &amp; Voice</p>
+    <h2 class="dl a" style="color:var(--cream);margin-bottom:1.75rem">Not a broker.<br><em style="color:var(--gold)">A strategic advisor.</em></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">The content strategy must communicate one thing above everything else: Space Advisors doesn't just lease space — they understand the brand's business well enough to find the right space for it.</p>
+
+    <div class="g2" style="margin-bottom:2rem">
+      <div style="border:1px solid rgba(184,152,90,.18);padding:2rem">
+        <p class="lbl-d" style="margin-bottom:1.25rem">Content Voice</p>
+        <ul class="clean" style="display:flex;flex-direction:column;gap:1rem">
+          <li style="display:flex;gap:.75rem"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><div><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">Authoritative, not aggressive</p><p class="bc-d" style="font-size:.78rem">State market truths confidently. No hype, no superlatives. "The Connaught Place high-street vacancy rate has dropped to 4.2%" — not "AMAZING OPPORTUNITY."</p></div></li>
+          <li style="display:flex;gap:.75rem"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><div><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">Deal-smart, not deal-loud</p><p class="bc-d" style="font-size:.78rem">Transaction stories told from the advisory angle — what made this deal hard, what insight cracked it. Not just "Congratulations on signing."</p></div></li>
+          <li style="display:flex;gap:.75rem"><span style="color:var(--gold);font-weight:600;flex-shrink:0">→</span><div><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">Retail-literate</p><p class="bc-d" style="font-size:.78rem">Speak the language of brand expansion teams — catchment analysis, tenant mix, footfall economics, anchor-to-satellite ratios. This separates Space Advisors from every generic broker on LinkedIn.</p></div></li>
+        </ul>
+      </div>
+      <div style="border:1px solid rgba(184,152,90,.18);padding:2rem">
+        <p class="lbl-d" style="margin-bottom:1.25rem">Target Audience on LinkedIn</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="border-bottom:1px solid rgba(184,152,90,.1);padding-bottom:1rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.35rem"><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">Retail Brand Expansion Heads</p><span class="chip chip-gold" style="flex-shrink:0;margin-left:.75rem">Primary</span></div><p class="bc-d" style="font-size:.78rem">VP/Director Expansion at retail chains, QSR, fashion, F&B. They're actively looking for location intelligence and trust credible advisors who understand their brand.</p></div>
+          <div style="border-bottom:1px solid rgba(184,152,90,.1);padding-bottom:1rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.35rem"><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">Mall Developers &amp; Asset Owners</p><span class="chip chip-gray" style="flex-shrink:0;margin-left:.75rem">Secondary</span></div><p class="bc-d" style="font-size:.78rem">REIT teams, mall management, developer leasing heads. Content that demonstrates deep tenant mix intelligence builds credibility here.</p></div>
+          <div><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.35rem"><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream)">D2C &amp; New-Format Brands</p><span class="chip chip-gray" style="flex-shrink:0;margin-left:.75rem">Growth</span></div><p class="bc-d" style="font-size:.78rem">Founders and marketing heads exploring their first offline store. Instagram-friendly content with a real estate lens. High-growth segment.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="a" style="background:rgba(184,152,90,.07);border:1px solid rgba(184,152,90,.2);padding:2rem">
+      <p class="lbl-d" style="margin-bottom:.75rem">The Governing Idea</p>
+      <p class="dl" style="color:var(--cream);font-size:clamp(1.5rem,3vw,2.5rem)"><em>"Space Advisors knows where the deal is before the deal is listed."</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     04 CONTENT STRATEGY
+══════════════════════════════ -->
+<section data-slide="4">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl a" style="margin-bottom:1.25rem">03 — Content Strategy</p>
+    <h2 class="dl a" style="color:var(--ink);margin-bottom:1.75rem">Five content pillars.<br><span style="color:var(--gold)">One consistent signal.</span></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">Every post should answer the same silent question from Pankaj's target audience: "Does this person understand my business?" These five pillars ensure the answer is always yes.</p>
+
+    <div style="display:flex;flex-direction:column;gap:1px;background:var(--mist);margin-bottom:2.5rem">
+
+      <div class="a" style="background:var(--offwhite);display:grid;grid-template-columns:60px 200px 1fr 180px;align-items:start;gap:0">
+        <div style="background:var(--navy);height:100%;display:flex;align-items:center;justify-content:center;min-height:100px"><span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:300">01</span></div>
+        <div style="padding:2rem 2rem;border-right:1px solid rgba(26,37,53,.06)"><p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);font-weight:400;margin-bottom:.3rem">Market Intelligence</p><span class="chip chip-gold">Core Pillar</span></div>
+        <div style="padding:2rem"><p class="bc" style="font-size:.84rem;line-height:1.9">Weekly data points: vacancy rates, new brand entries, mall footfall, high-street lease premiums. Positioned as insight, not advertisement. "Delhi's Connaught Place has seen its 5th luxury fashion brand sign in Q2 — here's what that signals about premiumisation of the CP corridor."</p></div>
+        <div style="padding:2rem;border-left:1px solid rgba(26,37,53,.06)"><p class="lbl" style="font-size:.52rem;margin-bottom:.4rem">Format</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">Text post + data visual</p><p class="lbl" style="font-size:.52rem;margin-top:.75rem;margin-bottom:.4rem">Frequency</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">2× per week</p></div>
+      </div>
+
+      <div class="a" style="background:var(--offwhite);display:grid;grid-template-columns:60px 200px 1fr 180px;align-items:start;gap:0">
+        <div style="background:var(--navy);height:100%;display:flex;align-items:center;justify-content:center;min-height:100px"><span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:300">02</span></div>
+        <div style="padding:2rem 2rem;border-right:1px solid rgba(26,37,53,.06)"><p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);font-weight:400;margin-bottom:.3rem">Transaction Stories</p><span class="chip chip-navy">Trust Builder</span></div>
+        <div style="padding:2rem"><p class="bc" style="font-size:.84rem;line-height:1.9">Deal stories told from the advisory angle — not "congratulations on signing" but "here's the brief, here's why this location won, here's what the brand is betting on." The challenge, the insight, the outcome. Named brand (where permitted), named catchment, named deal mechanic.</p></div>
+        <div style="padding:2rem;border-left:1px solid rgba(26,37,53,.06)"><p class="lbl" style="font-size:.52rem;margin-bottom:.4rem">Format</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">Carousel or long-form text</p><p class="lbl" style="font-size:.52rem;margin-top:.75rem;margin-bottom:.4rem">Frequency</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">1× per week</p></div>
+      </div>
+
+      <div class="a" style="background:var(--offwhite);display:grid;grid-template-columns:60px 200px 1fr 180px;align-items:start;gap:0">
+        <div style="background:var(--navy);height:100%;display:flex;align-items:center;justify-content:center;min-height:100px"><span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:300">03</span></div>
+        <div style="padding:2rem 2rem;border-right:1px solid rgba(26,37,53,.06)"><p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);font-weight:400;margin-bottom:.3rem">Personal Branding</p><span class="chip chip-gold">Pankaj's Voice</span></div>
+        <div style="padding:2rem"><p class="bc" style="font-size:.84rem;line-height:1.9">Pankaj's perspective on retail real estate trends, lessons from transactions, and honest takes on where the market is going. "Why I think Tier 2 high streets are the best-value retail real estate in India right now." Builds followership among decision-makers who want a credible, named point of view.</p></div>
+        <div style="padding:2rem;border-left:1px solid rgba(26,37,53,.06)"><p class="lbl" style="font-size:.52rem;margin-bottom:.4rem">Format</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">Long-form LinkedIn article or text post</p><p class="lbl" style="font-size:.52rem;margin-top:.75rem;margin-bottom:.4rem">Frequency</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">1× per week</p></div>
+      </div>
+
+      <div class="a" style="background:var(--offwhite);display:grid;grid-template-columns:60px 200px 1fr 180px;align-items:start;gap:0">
+        <div style="background:var(--navy);height:100%;display:flex;align-items:center;justify-content:center;min-height:100px"><span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:300">04</span></div>
+        <div style="padding:2rem 2rem;border-right:1px solid rgba(26,37,53,.06)"><p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);font-weight:400;margin-bottom:.3rem">Leasing Education</p><span class="chip chip-navy">Authority Play</span></div>
+        <div style="padding:2rem"><p class="bc" style="font-size:.84rem;line-height:1.9">Content for brand expansion teams that makes Space Advisors the default reference point. "5 things every brand gets wrong when selecting their first high-street location." "How to read a catchment analysis before signing a lease." Draws in the audience that has budget and is actively looking.</p></div>
+        <div style="padding:2rem;border-left:1px solid rgba(26,37,53,.06)"><p class="lbl" style="font-size:.52rem;margin-bottom:.4rem">Format</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">Carousel (high saves)</p><p class="lbl" style="font-size:.52rem;margin-top:.75rem;margin-bottom:.4rem">Frequency</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">1× per week</p></div>
+      </div>
+
+      <div class="a" style="background:var(--offwhite);display:grid;grid-template-columns:60px 200px 1fr 180px;align-items:start;gap:0">
+        <div style="background:var(--gold);height:100%;display:flex;align-items:center;justify-content:center;min-height:80px"><span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--navy);font-weight:300">05</span></div>
+        <div style="padding:2rem 2rem;border-right:1px solid rgba(26,37,53,.06)"><p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);font-weight:400;margin-bottom:.3rem">Visual Properties</p><span class="chip chip-gold">Instagram Lead</span></div>
+        <div style="padding:2rem"><p class="bc" style="font-size:.84rem;line-height:1.9">High-quality property visuals — malls, high streets, new store openings, before/after space transformations. Designed for Instagram and cross-posted to LinkedIn. Each post captioned with the location story: catchment, brand, deal context. Builds the visual brand identity that high-end clients expect.</p></div>
+        <div style="padding:2rem;border-left:1px solid rgba(26,37,53,.06)"><p class="lbl" style="font-size:.52rem;margin-bottom:.4rem">Format</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">Photo + Reel</p><p class="lbl" style="font-size:.52rem;margin-top:.75rem;margin-bottom:.4rem">Frequency</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--ink)">3× per week (Insta)</p></div>
+      </div>
+
+    </div>
+
+    <div class="a" style="background:var(--navy);padding:1.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <p class="lbl-d">Minimum weekly output</p>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap">
+        <div style="text-align:center"><p class="stat" style="font-size:2rem">3–4</p><p style="font-family:'DM Sans',sans-serif;font-size:.62rem;color:rgba(245,240,232,.4);text-transform:uppercase;letter-spacing:.1em">LinkedIn posts</p></div>
+        <div style="text-align:center"><p class="stat" style="font-size:2rem">3</p><p style="font-family:'DM Sans',sans-serif;font-size:.62rem;color:rgba(245,240,232,.4);text-transform:uppercase;letter-spacing:.1em">Instagram posts</p></div>
+        <div style="text-align:center"><p class="stat" style="font-size:2rem">1</p><p style="font-family:'DM Sans',sans-serif;font-size:.62rem;color:rgba(245,240,232,.4);text-transform:uppercase;letter-spacing:.1em">Long-form piece</p></div>
+        <div style="text-align:center"><p class="stat" style="font-size:2rem">1</p><p style="font-family:'DM Sans',sans-serif;font-size:.62rem;color:rgba(245,240,232,.4);text-transform:uppercase;letter-spacing:.1em">Video / Reel</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     05 LINKEDIN PLAYBOOK
+══════════════════════════════ -->
+<section class="mid" data-slide="5">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl-d a" style="margin-bottom:1.25rem">04 — LinkedIn Playbook</p>
+    <h2 class="dl a" style="color:var(--cream);margin-bottom:1.75rem">LinkedIn is the<br><span style="color:var(--gold)">primary channel.</span><br>Treat it like one.</h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">Pankaj already has the credibility. LinkedIn is where retail brand expansion heads, mall developers, and leasing decision-makers spend their professional attention. The goal is to own that attention before any competitor does.</p>
+
+    <div class="g3" style="margin-bottom:2.5rem">
+      <div class="dcard a" style="padding:2.25rem">
+        <p class="lbl-d" style="margin-bottom:1rem;font-size:.52rem">Post Format 01</p>
+        <p class="ds" style="color:var(--cream);margin-bottom:.75rem">The Insight Post</p>
+        <p class="bc-d" style="font-size:.8rem;margin-bottom:1.5rem">One market observation, three supporting data points, one conclusion only Space Advisors could draw. Hook in line 1. No platitudes. Ends with a question that invites practitioners to respond.</p>
+        <div style="border-top:1px solid rgba(184,152,90,.15);padding-top:1rem"><p class="lbl-d" style="font-size:.5rem;margin-bottom:.3rem">Example hook</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(245,240,232,.7);font-style:italic">"The new metro line in Pune just made three previously average retail corridors into Grade A catchments overnight."</p></div>
+      </div>
+      <div class="dcard a" style="padding:2.25rem">
+        <p class="lbl-d" style="margin-bottom:1rem;font-size:.52rem">Post Format 02</p>
+        <p class="ds" style="color:var(--cream);margin-bottom:.75rem">The Deal Story</p>
+        <p class="bc-d" style="font-size:.8rem;margin-bottom:1.5rem">Structure: Problem → Search → Insight → Deal. "A fashion brand came to us needing 2,000 sqft in South Delhi. Every obvious location had been taken. Here's how we found the one they're now using as their flagship." Anonymised if needed; specific on the advisory logic.</p>
+        <div style="border-top:1px solid rgba(184,152,90,.15);padding-top:1rem"><p class="lbl-d" style="font-size:.5rem;margin-bottom:.3rem">Engagement driver</p><p class="bc-d" style="font-size:.78rem">Tags the brand (where permitted). Drives profile visits + DMs from brands in similar searches.</p></div>
+      </div>
+      <div class="dcard a" style="padding:2.25rem">
+        <p class="lbl-d" style="margin-bottom:1rem;font-size:.52rem">Post Format 03</p>
+        <p class="ds" style="color:var(--cream);margin-bottom:.75rem">The Data Visual</p>
+        <p class="bc-d" style="font-size:.8rem;margin-bottom:1.5rem">A single, well-designed graphic: vacancy rates by corridor, new brand entries by city, mall footfall trends. Clean, minimal, branded to Space Advisors. Saves and shares because it's genuinely useful to expansion teams.</p>
+        <div style="border-top:1px solid rgba(184,152,90,.15);padding-top:1rem"><p class="lbl-d" style="font-size:.5rem;margin-bottom:.3rem">Format note</p><p class="bc-d" style="font-size:.78rem">Always includes source. Always has a Triloke-designed Space Advisors branded template so it's unmistakably from Pankaj.</p></div>
+      </div>
+    </div>
+
+    <div class="a" style="border:1px solid rgba(184,152,90,.2);padding:2rem">
+      <p class="lbl-d" style="margin-bottom:1.25rem">Community Engagement Protocol</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+        <div><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.35rem">Comment strategy</p><p class="bc-d" style="font-size:.78rem">Pankaj comments substantively on posts by retail brand expansion heads and mall developers — not "great post" but a 2–3 sentence addition that adds real value. This is the fastest follower-growth tactic available.</p></div>
+        <div><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.35rem">DM follow-up</p><p class="bc-d" style="font-size:.78rem">Within 24hrs of every new connection from a target account — a one-line note contextualising the connection. Not a pitch. A conversation opener about the most relevant recent market insight.</p></div>
+        <div><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.35rem">Posting timing</p><p class="bc-d" style="font-size:.78rem">Tuesday–Thursday, 8:30–10am and 5–7pm IST. Commercial real estate professionals check LinkedIn before site visits and after office hours. Never weekend posting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     06 INSTAGRAM
+══════════════════════════════ -->
+<section data-slide="6">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl a" style="margin-bottom:1.25rem">05 — Instagram Strategy</p>
+    <h2 class="dl a" style="color:var(--ink);margin-bottom:1.75rem">Instagram is the<br><span style="color:var(--gold)">visual proof layer.</span></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">Where LinkedIn builds authority with words and data, Instagram builds it with visual quality. A brand that looks as good as its spaces gets taken more seriously in conversations with premium clients.</p>
+
+    <div class="g2" style="margin-bottom:2.5rem">
+      <div class="a">
+        <p class="lbl" style="margin-bottom:1.25rem">Content Types</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem"><p style="font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;color:var(--ink)">Property Showcases</p><span class="chip chip-gold">3× week</span></div><p class="bc" style="font-size:.8rem">Curated images of completed deals — store interiors, mall frontages, high street spots. Brand name + location + one-line deal context in caption.</p></div>
+          <div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem"><p style="font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;color:var(--ink)">Market Insight Reels</p><span class="chip chip-navy">1× week</span></div><p class="bc" style="font-size:.8rem">30–45 second Pankaj to camera: one retail real estate insight, delivered with authority. "Why Delhi NCR is seeing its first genuine retail supply crunch in 8 years." Cross-post to LinkedIn.</p></div>
+          <div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem"><p style="font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;color:var(--ink)">Walk-through Content</p><span class="chip chip-navy">2× month</span></div><p class="bc" style="font-size:.8rem">Site walks, mall tours, new property openings — narrated by Pankaj. Shows market access and physical presence. Very high engagement for CRE content.</p></div>
+          <div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem"><p style="font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;color:var(--ink)">Brand Spotlight Posts</p><span class="chip chip-gold">2× month</span></div><p class="bc" style="font-size:.8rem">"Why [Brand] chose [Location]" — a client story told visually. The brand tag drives discovery from their audience too.</p></div>
+        </div>
+      </div>
+      <div class="a">
+        <p class="lbl" style="margin-bottom:1.25rem">Visual Identity Guidelines</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="background:var(--navy);padding:1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.4rem">Colour Treatment</p><p class="bc-d" style="font-size:.78rem">Dark navy or warm cream base. Gold accents on text overlays. No bright primary colours — the palette signals premium, not generic broker.</p></div>
+          <div style="background:var(--navy);padding:1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.4rem">Typography</p><p class="bc-d" style="font-size:.78rem">Serif display for location/brand names on visuals. Sans for data callouts. Consistent, branded — every post looks like it's from Space Advisors before you read the handle.</p></div>
+          <div style="background:var(--navy);padding:1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.4rem">Photography standard</p><p class="bc-d" style="font-size:.78rem">Wide-angle architectural shots for property. Natural light. No phone-shot interiors unless exceptional. Triloke designs all templates.</p></div>
+          <div style="background:var(--gold);padding:1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.4rem">⚠ Note on brand kit</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--navy);line-height:1.6">All visual templates require Space Advisors' official colour codes, logo files, and brand guidelines. Please share the brand kit so Triloke can build the full template system.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     07 PERSONAL BRANDING
+══════════════════════════════ -->
+<section class="dark" data-slide="7">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl-d a" style="margin-bottom:1.25rem">06 — Personal Branding: Pankaj Garg</p>
+    <h2 class="dl a" style="color:var(--cream);margin-bottom:1.75rem">The advisor is<br><em style="color:var(--gold)">the brand.</em></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">In commercial real estate advisory, relationships and reputation are the product. Pankaj's personal LinkedIn is as important as — possibly more important than — the company page. The strategy treats both with equal seriousness.</p>
+
+    <div class="g2" style="margin-bottom:2rem">
+      <div style="border:1px solid rgba(184,152,90,.18);padding:2rem">
+        <p class="lbl-d" style="margin-bottom:1.25rem">What Pankaj should be known for</p>
+        <ul class="clean" style="display:flex;flex-direction:column;gap:1rem">
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="background:var(--gold);color:var(--navy);font-size:.58rem;font-weight:700;padding:2px 8px;letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;margin-top:2px">01</span><div><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">The retail real estate data voice</p><p class="bc-d" style="font-size:.78rem">First-mover on market data posts — vacancy rates, new brand signings, emerging corridors. The person expansion heads tag when they want to know where to open next.</p></div></li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="background:var(--gold);color:var(--navy);font-size:.58rem;font-weight:700;padding:2px 8px;letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;margin-top:2px">02</span><div><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">The honest deal-maker</p><p class="bc-d" style="font-size:.78rem">Willing to say what deals were hard, what went wrong, what he learned. This honesty is rare in CRE and builds disproportionate trust.</p></div></li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="background:var(--gold);color:var(--navy);font-size:.58rem;font-weight:700;padding:2px 8px;letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;margin-top:2px">03</span><div><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">The brand-literate advisor</p><p class="bc-d" style="font-size:.78rem">Not just "I find space." But "I understand why a brand needs its flagship in this catchment vs. that one." This is the language of CMOs and expansion heads, and Pankaj should speak it.</p></div></li>
+        </ul>
+      </div>
+      <div style="border:1px solid rgba(184,152,90,.18);padding:2rem">
+        <p class="lbl-d" style="margin-bottom:1.25rem">Profile optimisation (one-time)</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">Headline rewrite</p><p class="bc-d" style="font-size:.78rem">Move from job title to positioning statement. Suggestion: <em style="color:rgba(245,240,232,.8)">"Helping retail brands find their best locations. Partner, Space Advisors. Retail real estate across India."</em></p></div>
+          <div style="border-top:1px solid rgba(184,152,90,.1);padding-top:1rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">About section</p><p class="bc-d" style="font-size:.78rem">Lead with the problem Pankaj solves for brands: "Most brands know what they want their next location to do for the brand. Finding the space that delivers that is the hard part — that's what Space Advisors does."</p></div>
+          <div style="border-top:1px solid rgba(184,152,90,.1);padding-top:1rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">Banner image</p><p class="bc-d" style="font-size:.78rem">Premium, minimal. A striking property image or Space Advisors brand visual. Not a stock photo.</p></div>
+          <div style="border-top:1px solid rgba(184,152,90,.1);padding-top:1rem"><p style="font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--cream);margin-bottom:.2rem">Featured section</p><p class="bc-d" style="font-size:.78rem">Pin the three best insight posts or deal stories. The featured section is the first impression for profile visitors who want to assess credibility.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     08 PERFORMANCE & REPORTING
+══════════════════════════════ -->
+<section data-slide="8">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl a" style="margin-bottom:1.25rem">07 — Performance &amp; Reporting</p>
+    <h2 class="dl a" style="color:var(--ink);margin-bottom:1.75rem">Metrics that<br><span style="color:var(--gold)">map to business.</span></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">Social media for a B2B advisory firm doesn't measure success in followers. It measures success in conversations started, meetings booked, and deals attributed to digital presence.</p>
+
+    <div class="a" style="overflow-x:auto;margin-bottom:2.5rem">
+      <table class="dt" style="width:100%;background:white;border:1px solid rgba(26,37,53,.07)">
+        <thead><tr><th>Channel</th><th>KPI</th><th>Month 3</th><th>Month 6</th><th>Month 12</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600">LinkedIn (Pankaj)</td><td class="bc" style="font-size:.8rem">Post engagement rate</td><td><span class="chip chip-gray">3–5%</span></td><td><span class="chip chip-gold">5–8%</span></td><td><span class="chip chip-green">8–12%</span></td></tr>
+          <tr><td style="font-weight:600">LinkedIn (Page)</td><td class="bc" style="font-size:.8rem">Follower growth rate</td><td><span class="chip chip-gray">8–12%/mo</span></td><td><span class="chip chip-gold">10–15%/mo</span></td><td><span class="chip chip-green">12–20%/mo</span></td></tr>
+          <tr><td style="font-weight:600">LinkedIn</td><td class="bc" style="font-size:.8rem">Profile views (Pankaj)</td><td><span class="chip chip-gray">200–400/mo</span></td><td><span class="chip chip-gold">500–900/mo</span></td><td><span class="chip chip-green">1,000+/mo</span></td></tr>
+          <tr><td style="font-weight:600">LinkedIn</td><td class="bc" style="font-size:.8rem">Inbound DMs from target ICP</td><td><span class="chip chip-gray">2–4/mo</span></td><td><span class="chip chip-gold">6–10/mo</span></td><td><span class="chip chip-green">12–20/mo</span></td></tr>
+          <tr><td style="font-weight:600">Instagram</td><td class="bc" style="font-size:.8rem">Follower growth rate</td><td><span class="chip chip-gray">10–15%/mo</span></td><td><span class="chip chip-gold">12–18%/mo</span></td><td><span class="chip chip-green">15–25%/mo</span></td></tr>
+          <tr><td style="font-weight:600">Instagram</td><td class="bc" style="font-size:.8rem">Reel avg engagement</td><td><span class="chip chip-gray">4–6%</span></td><td><span class="chip chip-gold">5–8%</span></td><td><span class="chip chip-green">7–12%</span></td></tr>
+          <tr style="background:rgba(184,152,90,.03);outline:1.5px solid var(--gold);outline-offset:-1.5px"><td style="font-weight:700;color:#8a6f30">Business outcome</td><td class="bc" style="font-size:.8rem">Meetings/conversations attributed to social</td><td><span class="chip chip-gray">1–2/mo</span></td><td><span class="chip chip-gold">3–5/mo</span></td><td><span class="chip chip-green">6–10/mo</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem">
+      <div class="a" style="background:var(--navy);padding:1.75rem"><p class="lbl-d" style="margin-bottom:.6rem">What we won't track</p><p style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--cream);margin-bottom:.4rem">Raw follower count. Likes. Impressions.</p><p class="bc-d" style="font-size:.78rem">Vanity. A profile with 2,000 engaged retail expansion heads is worth more than 20,000 passive scrollers.</p></div>
+      <div class="a" style="background:var(--navy);padding:1.75rem"><p class="lbl-d" style="margin-bottom:.6rem">Reporting cadence</p><p style="font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;color:var(--cream);margin-bottom:.4rem">Monthly report + 90-day recalibration</p><p class="bc-d" style="font-size:.78rem">LinkedIn Analytics + native Instagram insights. Strategy reviewed at Month 3 and Month 6 — doubling down on what's working.</p></div>
+      <div class="a" style="background:var(--gold);padding:1.75rem"><p style="font-family:'DM Sans',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(11,22,40,.6);margin-bottom:.6rem">Estimated monthly budget</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--navy);font-weight:300;margin-bottom:.4rem">₹60,000–80,000</p><p style="font-family:'DM Sans',sans-serif;font-size:.78rem;color:rgba(11,22,40,.65);line-height:1.6">Retainer covering strategy, content, design, copywriting, scheduling, and reporting. Paid media excluded and scoped separately if required.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     09 DELIVERABLES
+══════════════════════════════ -->
+<section class="light" data-slide="9">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl a" style="margin-bottom:1.25rem">08 — Monthly Deliverables</p>
+    <h2 class="dl a" style="color:var(--ink);margin-bottom:1.75rem">Every month,<br><span style="color:var(--gold)">exactly this.</span></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">Aligned precisely to what Pankaj specified in his brief — content strategy, designing creatives and videos, copywriting and posting, community engagement, personal branding, and performance reporting.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.25rem">
+      <div class="card a" style="padding:0;overflow:hidden;border-radius:0"><div style="background:var(--navy);padding:1.25rem 1.5rem"><p class="lbl-d" style="font-size:.5rem">Deliverable 01</p></div><div style="padding:1.5rem"><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400;margin-bottom:.6rem">Content Strategy &amp; Planning</p><p class="bc" style="font-size:.8rem">Monthly content calendar — topics, formats, timing, and campaign alignment. Built around market events, property signings, and brand launches. One planning call per month.</p></div></div>
+      <div class="card a" style="padding:0;overflow:hidden;border-radius:0"><div style="background:var(--navy);padding:1.25rem 1.5rem"><p class="lbl-d" style="font-size:.5rem">Deliverable 02</p></div><div style="padding:1.5rem"><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400;margin-bottom:.6rem">Creatives &amp; Video Production</p><p class="bc" style="font-size:.8rem">12–16 designed creatives per month: static posts, carousels, data visuals. 2–4 videos: market insight Reels, property walk-throughs, deal story videos. All produced to Space Advisors' brand standard.</p></div></div>
+      <div class="card a" style="padding:0;overflow:hidden;border-radius:0"><div style="background:var(--navy);padding:1.25rem 1.5rem"><p class="lbl-d" style="font-size:.5rem">Deliverable 03</p></div><div style="padding:1.5rem"><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400;margin-bottom:.6rem">Copywriting &amp; Posting</p><p class="bc" style="font-size:.8rem">All post copy written by Triloke — market insight posts, transaction stories, personal branding content. Reviewed and approved by Pankaj before posting. Scheduled and published by Triloke.</p></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem">
+      <div class="card a" style="padding:0;overflow:hidden;border-radius:0"><div style="background:var(--gold);padding:1.25rem 1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(11,22,40,.5)">Deliverable 04</p></div><div style="padding:1.5rem"><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400;margin-bottom:.6rem">Community Engagement</p><p class="bc" style="font-size:.8rem">Daily monitoring of comments and DMs. Substantive comments on posts by target ICP accounts (retail expansion heads, mall developers). Engagement strategy to build Pankaj's visibility in the right professional circles.</p></div></div>
+      <div class="card a" style="padding:0;overflow:hidden;border-radius:0"><div style="background:var(--gold);padding:1.25rem 1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(11,22,40,.5)">Deliverable 05</p></div><div style="padding:1.5rem"><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400;margin-bottom:.6rem">Personal Branding Support</p><p class="bc" style="font-size:.8rem">LinkedIn profile optimisation (one-time). Monthly ghostwritten thought leadership posts for Pankaj's personal profile. Positioning strategy to distinguish Pankaj's voice from the company page.</p></div></div>
+      <div class="card a" style="padding:0;overflow:hidden;border-radius:0"><div style="background:var(--gold);padding:1.25rem 1.5rem"><p style="font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(11,22,40,.5)">Deliverable 06</p></div><div style="padding:1.5rem"><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);font-weight:400;margin-bottom:.6rem">Performance Tracking &amp; Reporting</p><p class="bc" style="font-size:.8rem">Monthly performance dashboard covering LinkedIn and Instagram. Metrics mapped to business outcomes — conversations started, inbound DMs from ICP, meetings attributed. 90-day strategy review included.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     10 WHY TRILOKE
+══════════════════════════════ -->
+<section class="mid" data-slide="10">
+  <div style="max-width:1152px;margin:0 auto">
+    <p class="lbl-d a" style="margin-bottom:1.25rem">09 — Why Triloke</p>
+    <h2 class="dl a" style="color:var(--cream);margin-bottom:1.75rem">We've done this<br><span style="color:var(--gold)">for B2B before.</span></h2>
+    <div class="gl a" style="margin-bottom:2.25rem"></div>
+    <p class="bc a" style="max-width:580px;margin-bottom:4.5rem">B2B social media for professional services is a specific discipline — not the same playbook as consumer brands. Triloke has built and managed it across industries where credibility and trust are the product.</p>
+
+    <div class="g3" style="margin-bottom:2.5rem">
+      <div class="dcard a" style="padding:2.5rem">
+        <p class="lbl-d" style="margin-bottom:1rem;font-size:.5rem">Capability 01</p>
+        <p class="ds" style="color:var(--cream);margin-bottom:.75rem">B2B Content &amp; LinkedIn</p>
+        <p class="bc-d" style="font-size:.8rem">Built thought leadership programmes for Cisco, VisiLean (ConTech), and maritime platforms. Understand how B2B decision-makers consume content and what makes them stop scrolling and reach out.</p>
+      </div>
+      <div class="dcard a" style="padding:2.5rem">
+        <p class="lbl-d" style="margin-bottom:1rem;font-size:.5rem">Capability 02</p>
+        <p class="ds" style="color:var(--cream);margin-bottom:.75rem">In-house Video Production</p>
+        <p class="bc-d" style="font-size:.8rem">Full production capability — concept to post. BMW, Bhima Jewellers (Superwoman campaign), Tata Coffee, Tata x F1, MINI. The same quality now applied to Space Advisors' property walk-throughs and insight Reels.</p>
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(184,152,90,.15)"><a href="https://triloke.com/video-works/" style="font-family:'DM Sans',sans-serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,152,90,.3);padding-bottom:2px;cursor:none">View showreel →</a></div>
+      </div>
+      <div class="dcard a" style="padding:2.5rem">
+        <p class="lbl-d" style="margin-bottom:1rem;font-size:.5rem">Capability 03</p>
+        <p class="ds" style="color:var(--cream);margin-bottom:.75rem">Strategy First</p>
+        <p class="bc-d" style="font-size:.8rem">Triloke builds custom strategy decks for every engagement — not a generic content calendar. What you're reading is the evidence of that. We don't start producing until the strategy is right.</p>
+      </div>
+    </div>
+
+    <div class="a" style="border:1px solid rgba(184,152,90,.2);padding:2rem;display:flex;flex-wrap:wrap;gap:2.5rem;align-items:center">
+      <p class="lbl-d">Selected clients</p>
+      <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(245,240,232,.6);font-weight:400">Cisco</span>
+        <span style="color:rgba(184,152,90,.3)">·</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(245,240,232,.6)">BMW</span>
+        <span style="color:rgba(184,152,90,.3)">·</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(245,240,232,.6)">Bhima Jewellers</span>
+        <span style="color:rgba(184,152,90,.3)">·</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(245,240,232,.6)">Tata Coffee</span>
+        <span style="color:rgba(184,152,90,.3)">·</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(245,240,232,.6)">VisiLean</span>
+        <span style="color:rgba(184,152,90,.3)">·</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(245,240,232,.6)">Accenture</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     11 CLOSE
+══════════════════════════════ -->
+<section class="dark full" data-slide="11" style="padding:0 3.5rem;">
+  <div style="position:absolute;inset:0;pointer-events:none;opacity:.03;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><rect width=%221%22 height=%221%22 x=%220%22 y=%220%22 fill=%22%23B8985A%22/></svg>');background-size:60px 60px;"></div>
+  <div style="position:absolute;right:0;top:0;width:35%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(184,152,90,.03) 100%);pointer-events:none;"></div>
+  <div style="position:absolute;right:0;top:0;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent);pointer-events:none;"></div>
+
+  <div style="max-width:1100px;position:relative;z-index:1;padding-top:120px;padding-bottom:80px">
+    <p class="lbl-d a" style="margin-bottom:1.5rem">10 — Next Steps</p>
+    <h2 class="dh a" style="color:var(--cream);margin-bottom:1.5rem">The right location<br>for Space Advisors<br><em style="color:var(--gold)">is at the top<br>of the feed.</em></h2>
+    <div class="gl a" style="margin-bottom:2rem"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:4rem">
+      <div class="a" style="border:1px solid rgba(184,152,90,.18);padding:1.75rem"><p style="font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:rgba(184,152,90,.12);line-height:1;margin-bottom:1rem;font-weight:300">01</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.5rem">Share the brand kit</p><p class="bc-d" style="font-size:.8rem">Official logo files, colour codes, and brand guidelines. Triloke builds all visual templates from this. Cannot create the correct look without it.</p></div>
+      <div class="a" style="border:1px solid rgba(184,152,90,.18);padding:1.75rem"><p style="font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:rgba(184,152,90,.12);line-height:1;margin-bottom:1rem;font-weight:300">02</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.5rem">30-min discovery call</p><p class="bc-d" style="font-size:.8rem">Align on the first campaign sprint, key deals to story-tell, and immediate content priorities. Triloke builds Month 1 calendar from this call.</p></div>
+      <div class="a" style="border:1px solid rgba(184,152,90,.18);padding:1.75rem"><p style="font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:rgba(184,152,90,.12);line-height:1;margin-bottom:1rem;font-weight:300">03</p><p style="font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.5rem">Sign off and go</p><p class="bc-d" style="font-size:.8rem">Triloke turns around the first set of creatives within 5 working days of onboarding. Content live within 2 weeks.</p></div>
+    </div>
+
+    <div style="border-top:1px solid rgba(184,152,90,.18);padding-top:2.5rem;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem">
+      <div style="display:flex;flex-wrap:wrap;gap:3rem">
+        <div><p class="lbl-d" style="margin-bottom:.6rem">Email</p><a href="mailto:akshay@triloke.com" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream);text-decoration:none;cursor:none;transition:color .2s" onmouseover="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--gold')" onmouseout="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--cream')">akshay@triloke.com</a></div>
+        <div><p class="lbl-d" style="margin-bottom:.6rem">Phone</p><a href="tel:+918861228569" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream);text-decoration:none;cursor:none;transition:color .2s" onmouseover="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--gold')" onmouseout="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--cream')">+91 88612 28569</a></div>
+        <div><p class="lbl-d" style="margin-bottom:.6rem">Prepared by</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream)">Triloke</p></div>
+      </div>
+      <a href="https://www.triloke.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.75rem;background:var(--gold);color:var(--navy);padding:1rem 2.25rem;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;cursor:none;transition:background .2s,transform .2s,box-shadow .2s" onmouseover="this.style.background='#c9a96a';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(184,152,90,.35)'" onmouseout="this.style.background='#B8985A';this.style.transform='none';this.style.boxShadow='none'">Get in touch <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5H11.5M7.5 2.5L11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// cursor
+const cur=document.getElementById('cur'), curR=document.getElementById('curR');
+let rx=0,ry=0,mx=0,my=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('.card,.dcard,.chip,.dt tbody tr').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.borderColor='rgba(184,152,90,.7)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='9px';cur.style.height='9px';curR.style.borderColor='rgba(184,152,90,.45)';});
+});
+
+// nav
+const nav=document.querySelector('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>40),{passive:true});
+
+// slide counter
+const slides=document.querySelectorAll('section[data-slide]');
+const si=document.getElementById('si'), pb=document.getElementById('pb');
+slides.forEach((s,i)=>{
+  ScrollTrigger.create({trigger:s,start:'top 55%',onEnter:()=>upd(i+1),onEnterBack:()=>upd(i+1)});
+});
+function upd(n){si.textContent=String(n).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');pb.style.width=(n/slides.length*100)+'%';}
+
+// fade animations — opacity only
+gsap.utils.toArray('.a').forEach(el=>{
+  gsap.fromTo(el,{opacity:0},{opacity:1,duration:.75,ease:'power2.out',
+    scrollTrigger:{trigger:el,start:'top 92%',once:true}
+  });
+});
+</script>
+</body>
+</html>

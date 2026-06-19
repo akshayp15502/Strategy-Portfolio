@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay Prakash — Strategy & Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A;
+  --bg2:#0F0F0F;
+  --card:#141414;
+  --card2:#181818;
+  --border:rgba(255,255,255,0.08);
+  --border-bright:rgba(255,255,255,0.18);
+  --accent:#C9A86A;
+  --accent-bright:#E0C386;
+  --white:#F2EFEA;
+  --sub:#A8A19A;
+  --muted:#6B6560;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(10,10,10,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:20px 64px}
+.nav-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--white);cursor:pointer;display:flex;align-items:center;gap:10px}
+.nav-name::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);text-decoration:none;padding:6px 12px;border-radius:2px;transition:all .2s;cursor:pointer}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.05)}
+
+/* VIEW SWITCHING */
+.view{display:none}
+.view.active{display:block}
+
+/* ===== HOME VIEW ===== */
+.hero{padding:110px 64px 80px;max-width:1100px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;right:-200px;top:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,0.08) 0%,transparent 65%);pointer-events:none}
+.hero-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:10px;position:relative}
+.hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--accent)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,64px);font-weight:600;line-height:1.1;margin-bottom:26px;letter-spacing:-1px;position:relative}
+.hero-title em{color:var(--accent);font-style:italic}
+.hero-sub{font-size:15.5px;color:var(--sub);max-width:600px;line-height:1.85;font-weight:300;margin-bottom:34px;position:relative}
+.hero-meta{display:flex;gap:36px;border-top:1px solid var(--border);padding-top:22px;flex-wrap:wrap;position:relative}
+.hm-item label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.hm-item span{font-size:13px;color:var(--sub)}
+
+.sec{padding:50px 64px 30px;max-width:1300px;margin:0 auto}
+.sec-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:12px;line-height:1.3}
+.sec-desc{font-size:13.5px;color:var(--sub);max-width:680px;line-height:1.8;font-weight:300}
+
+.card-grid{padding:30px 64px 70px;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:3px;padding:30px 26px;cursor:pointer;
+  transition:all .32s;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:230px;
+}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .32s}
+.card:hover{border-color:rgba(201,168,106,0.35);transform:translateY(-5px);box-shadow:0 18px 48px rgba(0,0,0,0.55);background:var(--card2)}
+.card:hover::before{transform:scaleX(1)}
+.card-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-family:'DM Mono',monospace}
+.card-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--white);margin-bottom:10px;line-height:1.2}
+.card-cat{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(201,168,106,0.25);padding:4px 11px;border-radius:2px;margin-bottom:16px;width:fit-content}
+.card-teaser{font-size:12.5px;color:var(--sub);line-height:1.7;font-weight:300;flex:1;margin-bottom:14px}
+.card-cta{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px;transition:color .25s}
+.card:hover .card-cta{color:var(--accent-bright)}
+.card-cta::after{content:'→';transition:transform .25s}
+.card:hover .card-cta::after{transform:translateX(3px)}
+
+footer{padding:70px 64px 56px;border-top:1px solid var(--border);margin-top:30px;text-align:center}
+.footer-title{font-family:'Playfair Display',serif;font-size:clamp(26px,3.6vw,38px);font-weight:600;margin-bottom:16px}
+.footer-title em{color:var(--accent);font-style:italic}
+.footer-sub{font-size:13px;color:var(--sub);margin-bottom:30px;font-weight:300}
+.footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.flink{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);text-decoration:none;border:1px solid var(--border-bright);padding:12px 24px;border-radius:2px;transition:all .3s}
+.flink:hover{border-color:var(--accent);color:var(--accent-bright);background:rgba(201,168,106,0.06)}
+.flink.primary{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+.flink.primary:hover{background:var(--accent-bright);color:#0A0A0A}
+
+/* ===== DETAIL VIEW ===== */
+.detail-wrap{max-width:980px;margin:0 auto;padding:70px 64px 100px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);text-decoration:none;cursor:pointer;margin-bottom:48px;transition:color .2s}
+.back-btn:hover{color:var(--accent-bright)}
+.back-btn::before{content:'←';transition:transform .2s}
+.back-btn:hover::before{transform:translateX(-3px)}
+
+.detail-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-family:'DM Mono',monospace}
+.detail-title{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.12;margin-bottom:20px;letter-spacing:-0.5px}
+.detail-title em{color:var(--accent);font-style:italic}
+.detail-cat{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(201,168,106,0.3);padding:5px 13px;border-radius:2px;margin-bottom:36px}
+
+.detail-open-btn{
+  display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#0A0A0A;background:var(--accent);text-decoration:none;padding:15px 30px;border-radius:2px;
+  transition:all .3s;margin-bottom:50px;font-weight:500;
+}
+.detail-open-btn:hover{background:var(--accent-bright);box-shadow:0 0 26px rgba(201,168,106,0.35);transform:translateY(-2px)}
+.detail-open-btn::after{content:'↗'}
+
+.detail-section{margin-bottom:40px}
+.ds-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.ds-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.ds-body p{font-size:14.5px;color:var(--sub);line-height:1.9;font-weight:300;margin-bottom:16px}
+.ds-body p strong{color:var(--white);font-weight:500}
+
+.think-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:10px}
+.think-card{background:var(--card);border:1px solid var(--border);padding:24px 22px;transition:border-color .25s}
+.think-card:hover{border-color:rgba(201,168,106,0.25)}
+.think-card h4{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--white);margin-bottom:8px}
+.think-card p{font-size:12.5px;color:var(--sub);line-height:1.7;font-weight:300}
+
+.detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.dtag{font-size:9px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--border);color:var(--muted);padding:5px 12px}
+
+.detail-nav{display:flex;justify-content:space-between;margin-top:60px;padding-top:30px;border-top:1px solid var(--border)}
+.dn-link{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);text-decoration:none;cursor:pointer;transition:color .2s;display:flex;flex-direction:column;gap:6px}
+.dn-link:hover{color:var(--accent-bright)}
+.dn-link.next{text-align:right;align-items:flex-end}
+.dn-link .dn-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--white)}
+
+@media(max-width:960px){
+  .card-grid{grid-template-columns:1fr}
+  .think-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero,.sec,.card-grid,footer,.detail-wrap{padding-left:24px;padding-right:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name" onclick="showHome()">Akshay Prakash</div>
+  <div class="nav-links">
+    <a onclick="showHome()">Home</a>
+    <a href="mailto:akshay15502@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ HOME VIEW ============ -->
+<div class="view active" id="view-home">
+
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-eyebrow">Strategy &amp; Creative Portfolio</div>
+    <h1 class="hero-title">I build the strategy.<br>Then I build the <em>thing itself.</em></h1>
+    <p class="hero-sub">Eight interactive strategy decks below — each one built end-to-end, from positioning and audience thinking through to the actual client-facing deliverable. Click any card for the thinking behind it, then open the deck itself.</p>
+    <div class="hero-meta">
+      <div class="hm-item"><label>Background</label><span>Creative Strategist, Triloke</span></div>
+      <div class="hm-item"><label>Based in</label><span>Bengaluru</span></div>
+      <div class="hm-item"><label>Focus</label><span>Brand strategy, content systems, pitch craft</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">01 — Can I Execute Unsupervised</div>
+    <h2 class="sec-title">Full decks, built end-to-end — not templates filled in.</h2>
+    <p class="sec-desc">Every deck here was built from a brief or RFP through to final interactive deliverable: research, positioning, structure, copy, visual system, and code.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card" onclick="showDetail('visilean')">
+      <div class="card-tag">Strategic SaaS Pitch</div>
+      <div class="card-name">VisiLean</div>
+      <div class="card-cat">B2B SaaS / Construction Tech</div>
+      <div class="card-teaser">The deck that became the house style reference — full GSAP scroll interactivity, rebuilt across multiple versions until the system was right.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+    <div class="card" onclick="showDetail('ripples')">
+      <div class="card-tag">B2B Pitch</div>
+      <div class="card-name">Ripples Water Technology</div>
+      <div class="card-cat">36-Year Legacy Brand</div>
+      <div class="card-teaser">A SWOT for a company with zero digital presence, three B2B audience segments mapped, every benchmark cited to a real source.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+    <div class="card" onclick="showDetail('maharaja')">
+      <div class="card-tag">Healthcare Strategy</div>
+      <div class="card-name">Maharaja Agrasen Hospital</div>
+      <div class="card-cat">Compliance-Aware</div>
+      <div class="card-teaser">Realistic KPIs instead of inflated promises, with a dedicated compliance section covering NMC guidelines and DPDP Act 2023.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">02 — Strategic Thinking, Not Just Creative</div>
+    <h2 class="sec-title">Frameworks before formatting. Audience before aesthetics.</h2>
+    <p class="sec-desc">These decks lead with strategic frameworks before a single visual decision gets made.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card" onclick="showDetail('space')">
+      <div class="card-tag">Social Strategy</div>
+      <div class="card-name">Space Advisors</div>
+      <div class="card-cat">Commercial Real Estate · 2026</div>
+      <div class="card-teaser">Five content pillars, platform-specific logic, and a positioning line — "not a broker" — doing more work than any visual in the deck.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+    <div class="card" onclick="showDetail('savaari')">
+      <div class="card-tag">Content Format Pitch</div>
+      <div class="card-name">Savaari — "Backseat Banter"</div>
+      <div class="card-cat">Travel-Tech Docuseries</div>
+      <div class="card-teaser">A 2-episode standalone format built around one calm, funny driver: the backseat conversation is the asset, not the app.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+    <div class="card" onclick="showDetail('keyio')">
+      <div class="card-tag">Launch Strategy</div>
+      <div class="card-name">KeyIO</div>
+      <div class="card-cat">PropTech / AI Launch</div>
+      <div class="card-teaser">A launch video proposal built on the idea that launches are won in the first 48 hours of narrative framing, not the feature list.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">03 — Range Across Categories</div>
+    <h2 class="sec-title">Healthcare. F&amp;B. SaaS. Real estate. Same rigour, every time.</h2>
+    <p class="sec-desc">The fastest way to test real strategic thinking versus playbook execution: watch how it adapts across categories with completely different risk profiles.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card" onclick="showDetail('nandos')">
+      <div class="card-tag">F&amp;B / Culture Strategy</div>
+      <div class="card-name">Nando's India</div>
+      <div class="card-cat">QSR · Cultural Positioning</div>
+      <div class="card-teaser">A SWOT honest enough to name KFC and McDonald's as direct threats, with five campaign concepts rooted in Indian cultural fluency.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+    <div class="card" onclick="showDetail('triloke')">
+      <div class="card-tag">Agency Self-Pitch</div>
+      <div class="card-name">Triloke — Agency Credentials</div>
+      <div class="card-cat">Meta: The Agency Pitching Itself</div>
+      <div class="card-teaser">Built to a recruiter's exact brief — "not a 40-slide deck." Proof of writing tight under a hard format constraint, not just producing volume.</div>
+      <div class="card-cta">Read the thinking</div>
+    </div>
+  </div>
+
+  <footer id="contact">
+    <h2 class="footer-title">Looking to talk <em>strategy.</em></h2>
+    <p class="footer-sub">Open to strategy roles — happy to walk through the thinking behind any deck above.</p>
+    <div class="footer-links">
+      <a href="mailto:akshay15502@gmail.com" class="flink primary">akshay15502@gmail.com</a>
+      <a href="tel:+919364772548" class="flink">+91 93647 72548</a>
+      <a href="https://substack.com/@akfam15" target="_blank" class="flink">Substack Writing</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ DETAIL VIEWS ============ -->
+
+<div class="view" id="view-visilean">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 01 — Strategic SaaS Pitch</div>
+    <h1 class="detail-title">VisiLean —<br>the deck that became <em>the system.</em></h1>
+    <div class="detail-cat">B2B SaaS / Construction Tech</div>
+    <a href="decks/visilean.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>VisiLean needed a strategic pitch deck capable of carrying a construction-tech SaaS narrative to enterprise buyers — a category where the product is genuinely complex (BIM integration, lean construction methodology, site-level workflow software) and the audience has very little patience for fluff.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The first version of this deck taught me something that shaped every deck after it: <strong>dense technical content needs more visual breathing room, not less.</strong> The instinct with B2B SaaS is to cram in every feature and integration point. The actual unlock was the opposite — large display typography, sparse text per screen, and data visualised as bars and stat grids instead of paragraphs of justification.</p>
+        <p>This deck went through multiple full rebuilds, not just copy edits. Each version pushed the GSAP scroll interactivity further — hover states on every element, scroll-triggered reveals that pace the narrative instead of dumping it all at once. By the final version, the structure itself (numbered sections, consistent rhythm between text and data) became the house style I carried into every subsequent deck.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Iteration discipline</h4>
+          <p>Willing to rebuild a deck multiple times rather than ship the first version that "worked," because the difference between adequate and excellent was visible.</p>
+        </div>
+        <div class="think-card">
+          <h4>Systems thinking</h4>
+          <p>The output wasn't just one good deck — it was a reusable visual and structural language that made every future deck faster and more consistent.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">Positioning</span>
+      <span class="dtag">GSAP Animation</span>
+      <span class="dtag">Multi-version Iteration</span>
+      <span class="dtag">SaaS Strategy</span>
+    </div>
+
+    <div class="detail-nav">
+      <div></div>
+      <div class="dn-link next" onclick="showDetail('ripples')"><span>Next</span><span class="dn-name">Ripples Water Technology →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-ripples">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 02 — B2B Pitch</div>
+    <h1 class="detail-title">Ripples —<br>citing the source on <em>every number.</em></h1>
+    <div class="detail-cat">36-Year Legacy Brand, Zero Digital Presence</div>
+    <a href="decks/ripples.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>A 36-year-old water-feature engineering company — government clients, international exhibitions, real engineering credibility — had almost no digital footprint. The ask was a full strategy proposal covering content, brand management, and platform strategy, with a request for a SWOT and an honest read on where the current approach was falling short.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The biggest risk in a deck like this is treating "B2B" as one audience. It almost never is. I split this into three genuinely distinct segments — government procurement officers, architects and designers, and hospitality/commercial developers — because each group makes decisions on different criteria, at different speeds, influenced by different proof points.</p>
+        <p>The SWOT mattered more than the visuals here. <strong>Stating the weaknesses plainly</strong> — outdated digital presence, inconsistent brand voice, underused case study material — earned more credibility than a deck that only talked about opportunity. And every engagement benchmark cited in the deck (response times, conversion expectations, content cadence) is tied to a real published source rather than an invented number, because this is the kind of client who will ask where a stat came from.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Audience segmentation discipline</h4>
+          <p>Refused to flatten "B2B" into a single persona — built distinct messaging logic for three different buyer types within the same deck.</p>
+        </div>
+        <div class="think-card">
+          <h4>Intellectual honesty under pressure</h4>
+          <p>Named real weaknesses in a client-facing pitch deck instead of only flattering the brand, because credibility compounds and false positivity doesn't.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">SWOT Analysis</span>
+      <span class="dtag">Cited Benchmarks</span>
+      <span class="dtag">B2B Audience Segmentation</span>
+      <span class="dtag">Brand Voice Matching</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('visilean')"><span>Previous</span><span class="dn-name">← VisiLean</span></div>
+      <div class="dn-link next" onclick="showDetail('maharaja')"><span>Next</span><span class="dn-name">Maharaja Agrasen Hospital →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-maharaja">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 03 — Healthcare Strategy</div>
+    <h1 class="detail-title">Maharaja Agrasen —<br>strategy that survives <em>scrutiny.</em></h1>
+    <div class="detail-cat">150-Bed Multispeciality Hospital</div>
+    <a href="decks/maharaja-agrasen.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>A full-funnel digital marketing strategy for a multispeciality hospital. Healthcare marketing carries real regulatory weight — claims that overpromise, targeting that's ethically loose, or KPIs that are quietly impossible all create risk for a client whose business depends on trust.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The original draft of this deck had KPIs that looked impressive but wouldn't survive a real CMO sitting across the table doing mental math. I rebuilt every projection to be defensible against scrutiny — patient acquisition cost ranges, conversion benchmarks, and timeline expectations that a hospital administrator with actual healthcare marketing experience could read and nod at, rather than wince at.</p>
+        <p>The part I'm most glad I included unprompted: <strong>a dedicated compliance section</strong> covering NMC advertising guidelines and DPDP Act 2023 data handling. Most creative strategy decks skip this because it's not "the fun part." But for a hospital client, getting this wrong isn't a creative miss — it's a legal one. Building it in from the start signals the kind of strategic thinking that protects the client, not just the kind that wins the pitch.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Realistic over impressive</h4>
+          <p>Chose defensible numbers over flashy ones, understanding that a strategist's credibility is worth more long-term than a single impressive-looking slide.</p>
+        </div>
+        <div class="think-card">
+          <h4>Regulatory awareness</h4>
+          <p>Proactively built compliance considerations into the strategy itself, rather than treating legal/regulatory thinking as someone else's problem.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">Healthcare Compliance</span>
+      <span class="dtag">Patient Journey Mapping</span>
+      <span class="dtag">Realistic KPI Modelling</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('ripples')"><span>Previous</span><span class="dn-name">← Ripples Water Technology</span></div>
+      <div class="dn-link next" onclick="showDetail('space')"><span>Next</span><span class="dn-name">Space Advisors →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-space">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 04 — Social Strategy</div>
+    <h1 class="detail-title">Space Advisors —<br>"not a broker" <em>does the work.</em></h1>
+    <div class="detail-cat">Commercial Real Estate · 2026</div>
+    <a href="decks/space-advisors.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>A social media strategy for India's retail real estate advisory leader for 2026. Commercial real estate advisory is a category most people glaze over on social — the brief was to make a genuinely boring-sounding category feel like a content engine.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The single most important decision in this deck happens before any content calendar gets built: the positioning line <strong>"not a broker."</strong> Most real estate advisory firms get lumped in with transactional brokers in the audience's mind. Drawing that distinction explicitly — and building every subsequent content pillar around expertise and market intelligence rather than listings — reframes the entire brand before a single post gets planned.</p>
+        <p>From there, the strategy splits LinkedIn and Instagram deliberately rather than cross-posting the same content. LinkedIn becomes the credibility engine — market reports, deal commentary, executive visibility. Instagram becomes the discovery engine — visual space transformations, city-level retail trends. Five content pillars total, each mapped to a specific business outcome rather than "engagement" as a vague catch-all goal.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Positioning before content</h4>
+          <p>Solved the strategic problem (how the brand is perceived) before touching the tactical problem (what to post), in the correct order.</p>
+        </div>
+        <div class="think-card">
+          <h4>Platform-specific logic</h4>
+          <p>Refused to treat every platform the same — built distinct purposes for LinkedIn vs. Instagram instead of one content plan stretched across both.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">Content Pillars</span>
+      <span class="dtag">Platform Strategy</span>
+      <span class="dtag">B2B Real Estate</span>
+      <span class="dtag">Positioning</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('maharaja')"><span>Previous</span><span class="dn-name">← Maharaja Agrasen Hospital</span></div>
+      <div class="dn-link next" onclick="showDetail('savaari')"><span>Next</span><span class="dn-name">Savaari — Backseat Banter →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-savaari">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 05 — Content Format Pitch</div>
+    <h1 class="detail-title">Savaari —<br>the asset isn't the app, <em>it's the backseat.</em></h1>
+    <div class="detail-cat">Travel-Tech · 2-Episode Standalone Format</div>
+    <a href="decks/savaari.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>Savaari is an outstation cab booking platform — the kind of product category where "the brief" usually defaults to performance marketing and discount codes. This pitch deliberately went the opposite direction: a content format pitch, not a campaign brief.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The strategic bet here is the whole pitch: <strong>the most interesting thing about a long-distance cab ride isn't the booking flow, it's the conversation that happens in the backseat.</strong> Strangers, families, old friends — road trips produce a specific, unscripted kind of honesty that doesn't happen anywhere else. "Backseat Banter" reframes Savaari not as a transport utility but as the platform that makes those conversations possible.</p>
+        <p>Structuring it as two standalone episodes around one recurring driver — calm, funny, never the centre of attention — was deliberate. Every cab brand runs the same film: happy passengers, a smiling driver, a voiceover explaining convenience. Audiences scroll past it in under two seconds because they've seen it a hundred times. The bet here is that people don't remember being told to feel something — they remember a driver who felt real. The script is built to sound unwritten, not to actually be unwritten.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Format invention</h4>
+          <p>Didn't just fill in a campaign template — invented an original content format as the strategic answer to the brief.</p>
+        </div>
+        <div class="think-card">
+          <h4>Insight over feature list</h4>
+          <p>Built the entire pitch around a human insight (backseat conversations) rather than product features (booking, pricing, fleet size).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">Format Invention</span>
+      <span class="dtag">Docuseries Structure</span>
+      <span class="dtag">Travel-Tech</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('space')"><span>Previous</span><span class="dn-name">← Space Advisors</span></div>
+      <div class="dn-link next" onclick="showDetail('keyio')"><span>Next</span><span class="dn-name">KeyIO →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-keyio">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 06 — Launch Strategy</div>
+    <h1 class="detail-title">KeyIO —<br>won or lost in the <em>first 48 hours.</em></h1>
+    <div class="detail-cat">PropTech / AI Launch</div>
+    <a href="decks/keyio.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>A launch video and creative direction proposal for an AI-powered hospitality product. The product itself had genuine technical depth — the risk was a launch that buried the human story under feature explanation.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The governing idea: <strong>launches are won or lost in the narrative framing of the first 48 hours, not the feature list.</strong> Most AI product launches default to a demo-reel structure — show the interface, list the capabilities, end on a logo. This proposal argued for leading with the problem the product erases (the friction and guesswork hotels deal with before AI assistance) before ever showing the product solving it.</p>
+        <p>The deck covers film concept, motion graphics direction, and — deliberately — a case for producing it in-house rather than outsourcing to a production house. That last argument mattered: it's not just creative direction, it's a commercial recommendation about how the work should actually get made, which is a different kind of thinking than pure concept pitching.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Narrative sequencing</h4>
+          <p>Made a deliberate case for problem-before-product structure in the launch film, rather than defaulting to a standard feature-led demo format.</p>
+        </div>
+        <div class="think-card">
+          <h4>Production-aware strategy</h4>
+          <p>Thought beyond the creative concept into how and where the work should be made — a commercial argument, not just a creative one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">Launch Narrative</span>
+      <span class="dtag">Film Concept</span>
+      <span class="dtag">Motion Direction</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('savaari')"><span>Previous</span><span class="dn-name">← Savaari — Backseat Banter</span></div>
+      <div class="dn-link next" onclick="showDetail('nandos')"><span>Next</span><span class="dn-name">Nando's India →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-nandos">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 07 — F&amp;B / Culture Strategy</div>
+    <h1 class="detail-title">Nando's India —<br>naming the threat <em>directly.</em></h1>
+    <div class="detail-cat">QSR · Cultural Positioning</div>
+    <a href="decks/nandos.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>A creative agency pitch for Nando's India's national expansion. The challenge: Nando's brand voice abroad is built on a specific Anglo-South African irreverence that doesn't automatically translate, and the brand is entering a market where KFC, McDonald's, and Domino's have decades of head start and infrastructure.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The SWOT in this deck names the competitive threat from KFC and McDonald's explicitly, with real numbers on their scale advantage, rather than the soft-pedaled "competitive landscape" language most pitch decks default to. <strong>A client paying for strategy can tell when a SWOT is performative</strong> — naming the actual threat directly builds more trust than hedging it.</p>
+        <p>The five campaign concepts are all built around Indian cultural fluency rather than imported brand voice — leaning into things like cricket season behavior, regional spice tolerance as identity, and the specific social dynamics of Indian QSR dining (groups, not solo diners) instead of repackaging UK-market Nando's humor for an Indian audience and hoping it lands.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Honest competitive analysis</h4>
+          <p>Named real competitive disadvantages with real numbers, trusting that direct analysis builds more credibility than soft language.</p>
+        </div>
+        <div class="think-card">
+          <h4>Cultural translation, not import</h4>
+          <p>Built original campaign concepts rooted in Indian cultural context rather than translating the brand's existing UK voice and hoping it transfers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">SWOT Analysis</span>
+      <span class="dtag">Cultural Strategy</span>
+      <span class="dtag">Campaign Concepting</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('keyio')"><span>Previous</span><span class="dn-name">← KeyIO</span></div>
+      <div class="dn-link next" onclick="showDetail('triloke')"><span>Next</span><span class="dn-name">Triloke — Agency Credentials →</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-triloke">
+  <div class="detail-wrap">
+    <a class="back-btn" onclick="showHome()">Back to all work</a>
+    <div class="detail-tag">Deck 08 — Agency Self-Pitch</div>
+    <h1 class="detail-title">Triloke —<br>writing tight under a <em>hard constraint.</em></h1>
+    <div class="detail-cat">Meta: The Agency Pitching Itself</div>
+    <a href="decks/triloke-pitch.html" target="_blank" class="detail-open-btn">Open the Deck</a>
+
+    <div class="detail-section">
+      <div class="ds-label">The Brief</div>
+      <div class="ds-body"><p>A recruiter posted an explicit, unusually specific brief: "Not a 40-slide deck. Not a credentials presentation that takes 45 minutes. Just 10 slides. Who you are, what you do best, who you've done it for, and why it worked." This deck is Triloke's response — the agency I work at, pitching itself.</p></div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">The Thinking</div>
+      <div class="ds-body">
+        <p>The temptation with agency credential decks is always to include everything — every client, every award, every capability. This brief explicitly punished that instinct. <strong>The discipline here was cutting, not adding</strong> — choosing the handful of proof points (enterprise clients like Cisco and NetApp given prominent placement, a tight set of case studies with real numbers) that did the most work in the fewest slides, and being ruthless about everything else.</p>
+        <p>This deck is the clearest example in the portfolio of strategy as constraint-satisfaction rather than open-ended creativity. Good strategic work often isn't about generating more options — it's about making sharp cuts under a real limit and still landing the point.</p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="ds-label">What This Proves</div>
+      <div class="think-grid">
+        <div class="think-card">
+          <h4>Editing discipline</h4>
+          <p>Cut aggressively to meet a hard format constraint instead of quietly ignoring it or padding the brief's intent.</p>
+        </div>
+        <div class="think-card">
+          <h4>Self-aware positioning</h4>
+          <p>Applied the same rigour to pitching the agency itself as to any paying client — no double standard for "easier" internal work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tags">
+      <span class="dtag">Constraint-Led Design</span>
+      <span class="dtag">Self-Positioning</span>
+      <span class="dtag">Enterprise Proof</span>
+    </div>
+
+    <div class="detail-nav">
+      <div class="dn-link" onclick="showDetail('nandos')"><span>Previous</span><span class="dn-name">← Nando's India</span></div>
+      <div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showHome(){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-home').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDetail(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+// allow back/forward-ish behavior with hash
+window.addEventListener('load',()=>{
+  const h=window.location.hash.replace('#','');
+  if(h && document.getElementById('view-'+h)){ showDetail(h); }
+});
+</script>
+</body>
+</html>
